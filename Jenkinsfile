@@ -45,6 +45,7 @@ pipeline {
     choice(
       name: 'TEST_SUITE',
       choices: [
+        'test:smoke-workflow',
         'test:master',
         'test:smoke',
         'test:sanity',
@@ -56,7 +57,7 @@ pipeline {
         'testcases',
         'test:platform'
       ],
-      description: 'Select the test suite to run'
+      description: 'test:smoke-workflow = fast smoke checks plus the one-university role workflow.'
     )
     choice(
       name: 'BROWSER',
@@ -72,6 +73,11 @@ pipeline {
       name: 'PROVISION_UNIVERSITY',
       defaultValue: true,
       description: 'Create a brand-new university before the run. Needed by every tenant suite.'
+    )
+    booleanParam(
+      name: 'REUSE_UNIVERSITY',
+      defaultValue: false,
+      description: 'Use the university already in .env instead of creating a new one. Skips blanking and provisioning.'
     )
     booleanParam(
       name: 'PROVISION_ROLES',
@@ -92,6 +98,21 @@ pipeline {
       name: 'TEAM_LEAD_TO',
       defaultValue: 'nikita.s.0804@gmail.com',
       description: 'Team lead recipient. Always notified alongside NOTIFY_TO (blank disables email)'
+    )
+    booleanParam(
+      name: 'RUN_AI_TRIAGE',
+      defaultValue: false,
+      description: 'Attach an AI reading to every recorded defect (needs DVS_AI_API_KEY)'
+    )
+    booleanParam(
+      name: 'RUN_PERF',
+      defaultValue: false,
+      description: 'Run the performance baseline (PSL-001) after the suite'
+    )
+    booleanParam(
+      name: 'MAIL_DEFECTS',
+      defaultValue: true,
+      description: 'Email the defects found in this run, with their AI suggestions'
     )
   }
   environment {
@@ -149,14 +170,23 @@ Fix one of these, then rebuild:
 
           // A previous run left another university's URL and logins behind. They
           // must be blanked, or this run would test that university instead of
-          // the one about to be provisioned.
-          powershell 'node scripts/ci-blank-tenant.mjs'
+          // the one about to be provisioned. Skipped when the build is told to
+          // reuse the university already recorded in .env.
+          if (params.REUSE_UNIVERSITY) {
+            echo 'REUSE_UNIVERSITY is set, so the existing tenant in .env is kept.'
+          } else {
+            powershell 'node scripts/ci-blank-tenant.mjs'
+          }
         }
-        // Fails now, before any test starts, if the platform values are missing.
+        // Fails now, before any test starts, if the required values are missing.
         // `test:db` reads the database only, so it needs no platform or tenant keys.
+        // When an existing university is reused, its tenant values must already be
+        // present, because no provisioning stage will write them.
         script {
           if (params.TEST_SUITE == 'test:db') {
             powershell "node scripts/ci-preflight.mjs ${params.TEST_SUITE} --require=db"
+          } else if (params.REUSE_UNIVERSITY) {
+            powershell "node scripts/ci-preflight.mjs ${params.TEST_SUITE} --require=tenant"
           } else {
             powershell "node scripts/ci-preflight.mjs ${params.TEST_SUITE} --require=platform"
           }
@@ -168,7 +198,9 @@ Fix one of these, then rebuild:
       when {
         expression {
           // `test:platform` provisions by itself and `test:db` needs no tenant.
-          return params.PROVISION_UNIVERSITY &&
+          // `REUSE_UNIVERSITY` runs against the tenant already in .env.
+          return !params.REUSE_UNIVERSITY &&
+            params.PROVISION_UNIVERSITY &&
             !(params.TEST_SUITE in ['test:platform', 'test:db'])
         }
       }
@@ -179,10 +211,12 @@ Fix one of these, then rebuild:
           // WEB_APP_URL + the Admin credentials into .env.
           powershell 'npm run test:platform -- --bootstrap-only'
 
-          if (params.PROVISION_ROLES && params.TEST_SUITE != 'test:api') {
+          if (params.PROVISION_ROLES && !(params.TEST_SUITE in ['test:api', 'test:smoke', 'test:smoke-workflow'])) {
             // The five role accounts are created by the API role workflow, which
             // writes their logins back into .env. Without this the role specs
-            // skip themselves. `test:api` runs it again in the test stage.
+            // skip themselves. `test:api` runs it again in the test stage, the
+            // fast smoke project signs in anonymously, and `workflow-api` creates
+            // its own accounts, so none of those three need this extra step.
             powershell 'npm run test:api'
           }
         }
@@ -192,7 +226,8 @@ Fix one of these, then rebuild:
           script {
             // A skipped stage still runs its `post`, so only validate when this
             // stage actually provisioned something.
-            def ran = params.PROVISION_UNIVERSITY &&
+            def ran = !params.REUSE_UNIVERSITY &&
+              params.PROVISION_UNIVERSITY &&
               !(params.TEST_SUITE in ['test:platform', 'test:db'])
             if (ran) {
               // Fails loudly when provisioning wrote nothing, so the suite cannot
@@ -222,8 +257,15 @@ Fix one of these, then rebuild:
           // parsed as a splat variable, not a literal argument.
           def uiSuites = [
             'test:web'       : '--project=chromium',
+            // Fast smoke has its own project. The `@smoke` tag also sits on
+            // workflow-api, first-login and the DB workflow, so listing every
+            // project here made smoke take minutes instead of seconds.
+            'test:smoke'     : '--project=smoke --grep "@smoke"',
+            // Fast smoke plus the one-university role workflow. Kept apart from
+            // `test:smoke` so the presentation run includes the workflow while a
+            // plain smoke check stays quick.
+            'test:smoke-workflow': '--project=smoke --project=workflow-api --grep "@smoke"',
             'test:master'    : "${uiProjects} --grep \"@master\"",
-            'test:smoke'     : "${uiProjects} --grep \"@smoke\"",
             'test:sanity'    : "${uiProjects} --grep \"@sanity\"",
             'test:regression': "${uiProjects} --grep \"@regression\"",
             'test:datadriven': '--project=chromium --grep "@datadriven"'
@@ -265,9 +307,38 @@ Fix one of these, then rebuild:
 
           withEnv([
             "PLAYWRIGHT_HEADLESS=${headless}",
-            'FACE_ENROLLMENT_TIMEOUT_MS=600000'
+            'FACE_ENROLLMENT_TIMEOUT_MS=600000',
+            // AI triage writes one advisory line into each recorded defect.
+            // Off unless the checkbox is set and a key is supplied.
+            "DVS_AI_TRIAGE=${params.RUN_AI_TRIAGE ? 'true' : 'false'}",
+            "DVS_AI_API_KEY=${env.DVS_AI_API_KEY ?: ''}",
+            "DVS_AI_MODEL=${env.DVS_AI_MODEL ?: 'gpt-4o-mini'}",
+            "DVS_AI_BASE_URL=${env.DVS_AI_BASE_URL ?: 'https://api.openai.com/v1'}"
           ]) {
             powershell command
+          }
+        }
+      }
+    }
+
+    stage('⏱️ Performance Baseline') {
+      when {
+        expression { return params.RUN_PERF }
+      }
+      options { timeout(time: 20, unit: 'MINUTES') }
+      steps {
+        script {
+          // Read-only load driver: no writes, so it is safe on any provisioned
+          // tenant. Reports p50/p95/p99 against the CSV budgets.
+          def status = powershell(
+            returnStatus: true,
+            script: 'node scripts/perf-run.mjs --scenario=baseline --duration=10'
+          )
+          if (status != 0) {
+            // A budget breach is a finding, not a broken build; the archived
+            // performance.md carries the verdict.
+            echo "Performance baseline exceeded budget (exit ${status}). See docs/reports/performance.md."
+            currentBuild.result = currentBuild.result ?: 'UNSTABLE'
           }
         }
       }
@@ -305,6 +376,30 @@ Fix one of these, then rebuild:
         reportFiles: 'workflow-summary.html',
         reportName: 'Workflow Milestones'
       ])
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'docs/reports',
+        reportFiles: 'performance.md',
+        reportName: 'Performance Baseline'
+      ])
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'docs/reports',
+        reportFiles: 'ai-triage.md',
+        reportName: 'AI Failure Triage'
+      ])
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'docs/reports',
+        reportFiles: 'defect-mail.html',
+        reportName: 'Defects Emailed'
+      ])
       // Fails the build when every case skipped itself, which is what happened
       // before .env was supplied. Runs last so reports publish first.
       script {
@@ -322,6 +417,47 @@ Fix one of these, then rebuild:
       // The summary is emailed on failure as well as success. A regression run
       // that breaks is exactly when the team needs the mail, so this cannot live
       // in the `success` block.
+      // The defect mail goes out before the summary: the individual defects with
+      // their AI suggestions are what the tester acts on, and they must still be
+      // sent when the build failed.
+      script {
+        // Review and mail the findings in that order: a defect is verified
+        // against its own evidence BEFORE it is called a bug, so the mail never
+        // lists a blocked network or a test mistake as a product defect.
+        def reviewStatus = powershell(returnStatus: true, script: 'node scripts/review-defects.mjs')
+        if (reviewStatus != 0) {
+          echo "Defect review exited ${reviewStatus}; see docs/reports/defect-review.md"
+        }
+
+        if (params.MAIL_DEFECTS) {
+          // The recipient is fixed in scripts/mail-bug-report.mjs
+          // (keligevinayak869@gmail.com) and can be overridden with --to=.
+          // No SMTP host means a dry run that writes
+          // docs/reports/bug-report-mail.html, so a mail failure never fails
+          // the build.
+          def mailStatus = powershell(returnStatus: true, script: 'node scripts/mail-bug-report.mjs')
+          if (mailStatus != 0) {
+            echo "Bug report mail exited ${mailStatus}; see docs/reports/bug-report-mail.html"
+          }
+        }
+
+        if (params.MAIL_DEFECTS) {
+          def recipients = [params.NOTIFY_TO, params.TEAM_LEAD_TO]
+            .findAll { it?.trim() }
+            .collect { it.trim() }
+            .unique()
+            .join(',')
+          if (recipients) {
+            withEnv(["NOTIFY_TO=${recipients}", "DVS_MAIL_FROM=${env.DVS_MAIL_FROM ?: 'dvs-automation@example.invalid'}"]) {
+              def status = powershell(returnStatus: true, script: 'node scripts/notify-bugs.mjs')
+              if (status != 0) {
+                echo "Defect mail exited ${status}; see docs/reports/defect-mail.html"
+              }
+            }
+          }
+        }
+      }
+
       script {
         // Both the primary recipient and the team lead get the summary. Blanks
         // are dropped and duplicates collapsed, so NOTIFY_TO can repeat the lead.

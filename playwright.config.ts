@@ -39,7 +39,9 @@ export default defineConfig({
     [
       "allure-playwright",
       {
-        outputFolder: allureDir,
+        // allure-playwright v3 reads `resultsDir`. The previous `outputFolder`
+        // key was silently ignored, so every run wrote to the default folder.
+        resultsDir: allureDir,
         // Populates the "Environment" block of the Allure report. Without this the
         // panel renders "There are no environment variables".
         environmentInfo: {
@@ -86,9 +88,16 @@ export default defineConfig({
     // only the explicit face polling loops are unbounded.
     actionTimeout: 60_000,
     navigationTimeout: 60_000,
-    trace: "on-first-retry",
+    trace: "retain-on-failure",
     screenshot: "only-on-failure",
-    video: "retain-on-failure",
+    // A defect recorded by `check()` leaves the Playwright test passing, so the
+    // suite keeps its own copy of the recording at defect time. `on` guarantees a
+    // recording exists for every test; the size and resolution keep it readable
+    // when a reviewer needs to watch what the page did.
+    video: {
+      mode: "on",
+      size: { width: 1280, height: 720 },
+    },
     headless: (process.env.PLAYWRIGHT_HEADLESS ?? "true") !== "false",
     viewport: { width: 1280, height: 720 }, // Set default viewport size for consistency
     ignoreHTTPSErrors: true, // Ignore SSL errors if necessary
@@ -150,10 +159,11 @@ export default defineConfig({
     {
       // Per-role test-case suites: each spec signs in as its own role, records
       // any defect in docs/BUG_DVS.md and keeps running.
+      // Headless by default: these suites are API-driven, and a headed window on
+      // an unattended agent is where a run stalls. `--headed` still works.
       name: "testcases",
       fullyParallel: false,
       testMatch: /tests[\\/]web[\\/]testcases[\\/].*\.spec\.ts/,
-      use: { ...devices["Desktop Chrome"], headless: false },
     },
     {
       // Parallel multi-university runner: provisions N tenants and drives each
@@ -184,13 +194,24 @@ export default defineConfig({
       },
     },
     {
+      // Fast smoke suite: read-only sign-in checks that need no setup login, no
+      // role accounts and no provisioning, so it finishes in seconds. Runs as its
+      // own project because `@smoke` also tags `workflow-api`, `first-login` and
+      // the DB workflow, which made `npm run test:smoke` take minutes.
+      name: "smoke",
+      testMatch: /tests[\\/]web[\\/]smoke[\\/].*\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
       name: "chromium",
       testIgnore: [
+        /tests[\\/]generated[\\/]/,
         /tests[\\/]matrix[\\/]/,
         /tests[\\/]web[\\/]authentication[\\/]first-login.*\.spec\.ts/,
         /tests[\\/]web[\\/]workflow[\\/]/,
         /tests[\\/]web[\\/]platform[\\/]/,
         /tests[\\/]web[\\/]testcases[\\/]/,
+        /tests[\\/]web[\\/]smoke[\\/]/,
         /tests[\\/]api[\\/]/,
         /tests[\\/]db[\\/]/,
       ],
