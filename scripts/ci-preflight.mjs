@@ -70,13 +70,16 @@ const ROLE_KEYS = [
   "DVS_SCANNER_EMAIL",
   "DVS_SCANNER_PASSWORD",
 ];
-// `@master`, `@smoke` and `@datadriven` all include role-login-matrix, which
-// skips itself when a role's email/password pair is missing.
-const roleSuites = ["test:master", "test:smoke", "test:datadriven", "testcases"];
+// `@master` and `@datadriven` include role-login-matrix, which skips itself when
+// a role's email/password pair is missing. `test:smoke` runs only the fast smoke
+// project, which signs in anonymously, and `test:smoke-workflow` creates its own
+// role accounts in the API workflow, so neither needs the pairs up front.
+const roleSuites = ["test:master", "test:datadriven", "testcases"];
 
 const platformSuites = ["test:platform", "test:platform-bootstrap", "test:matrix"];
 const tenantSuites = [
   "test:smoke",
+  "test:smoke-workflow",
   "test:sanity",
   "test:regression",
   "test:master",
@@ -90,8 +93,9 @@ const dbSuites = ["test:db", "test:db:debug"];
 if (!platformSuites.includes(suite) && !tenantSuites.includes(suite) && !dbSuites.includes(suite)) {
   fail([
     `✖ Unknown suite "${suite}".`,
-    "  Use one of: test:smoke, test:sanity, test:regression, test:master, test:web, test:api,",
-    "  test:db, test:datadriven, test:platform, test:platform-bootstrap, test:matrix, testcases.",
+    "  Use one of: test:smoke, test:smoke-workflow, test:sanity, test:regression, test:master,",
+    "  test:web, test:api, test:db, test:datadriven, test:platform, test:platform-bootstrap,",
+    "  test:matrix, testcases.",
   ]);
 }
 

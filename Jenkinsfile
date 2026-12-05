@@ -144,16 +144,32 @@ pipeline {
     stage('🔐 Seed .env') {
       steps {
         script {
-          try {
-            withCredentials([file(credentialsId: params.ENV_CREDENTIAL_ID, variable: 'DVS_ENV_FILE_SOURCE')]) {
-              powershell 'Copy-Item -LiteralPath $env:DVS_ENV_FILE_SOURCE -Destination .env -Force'
-              echo "Loaded the platform section of .env from credential '${params.ENV_CREDENTIAL_ID}'"
-            }
-          } catch (err) {
-            echo "Credential '${params.ENV_CREDENTIAL_ID}' is unavailable: ${err.message}"
+          // When an existing university is reused, the tenant values live only in
+          // the workspace `.env`. Overwriting it from the platform credential would
+          // erase WEB_APP_URL and every role login, so the file is kept as it is.
+          if (params.REUSE_UNIVERSITY) {
             def hasEnv = powershell(returnStatus: true, script: 'if (Test-Path .env) { exit 0 } else { exit 1 }') == 0
             if (!hasEnv) {
               error """
+REUSE_UNIVERSITY is set, but no .env exists in '${env.WORKSPACE}'.
+
+That file is where the existing university is recorded. Either:
+  1. Uncheck REUSE_UNIVERSITY so this build provisions a new university, or
+  2. Put the .env of the university you want to test into the workspace.
+"""
+            }
+            echo 'REUSE_UNIVERSITY is set, so the existing workspace .env is kept as it is.'
+          } else {
+            try {
+              withCredentials([file(credentialsId: params.ENV_CREDENTIAL_ID, variable: 'DVS_ENV_FILE_SOURCE')]) {
+                powershell 'Copy-Item -LiteralPath $env:DVS_ENV_FILE_SOURCE -Destination .env -Force'
+                echo "Loaded the platform section of .env from credential '${params.ENV_CREDENTIAL_ID}'"
+              }
+            } catch (err) {
+              echo "Credential '${params.ENV_CREDENTIAL_ID}' is unavailable: ${err.message}"
+              def hasEnv = powershell(returnStatus: true, script: 'if (Test-Path .env) { exit 0 } else { exit 1 }') == 0
+              if (!hasEnv) {
+                error """
 .env is missing and credential '${params.ENV_CREDENTIAL_ID}' could not be read.
 
 Every spec in this suite skips itself when the environment is absent, which is
@@ -165,6 +181,7 @@ Fix one of these, then rebuild:
      ENV_CREDENTIAL_ID at it.
   2. Or place a filled .env in '${env.WORKSPACE}' on the agent.
 """
+              }
             }
           }
 
