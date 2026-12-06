@@ -80,6 +80,11 @@ pipeline {
       defaultValue: false,
       description: 'Use the university already in .env instead of creating a new one. Skips blanking and provisioning.'
     )
+    string(
+      name: 'WORKFLOW_SHAPE',
+      defaultValue: 'single',
+      description: 'Shape for test:workflow-full. "single" = 1 programme, 1 regulation, 1 academic year, 1 course, 1 subject, 1 paper, 1 script. "plan" = use testdata/scale-plan.json.'
+    )
     booleanParam(
       name: 'PROVISION_ROLES',
       defaultValue: true,
@@ -330,6 +335,24 @@ Fix one of these, then rebuild:
           echo "Suite: ${suite}"
           echo "Command: ${command}"
 
+          // The workflow's shape. "single" pins exactly one of each so a build
+          // demonstrates the whole chain with one programme, one regulation, one
+          // academic year, one course, one subject and one paper. "plan" leaves it
+          // to testdata/scale-plan.json (what `npm run scale` last planned).
+          def shapeEnv = params.WORKFLOW_SHAPE == 'plan'
+            ? []
+            : [
+                'DVS_PLAN_PROGRAMMES=1',
+                'DVS_PLAN_ACADEMIC_YEARS=1',
+                'DVS_PLAN_EXAM_SESSIONS=1',
+                'DVS_PLAN_COURSES=1',
+                'DVS_PLAN_SUBJECTS=1',
+                'DVS_PLAN_CHAIRMEN=1',
+                'DVS_PLAN_CHIEFS=1',
+                'DVS_PLAN_EVALUATORS_PER_CHIEF=1',
+                'DVS_PLAN_SCRIPTS_PER_PAPER=1'
+              ]
+
           withEnv([
             "PLAYWRIGHT_HEADLESS=${headless}",
             'FACE_ENROLLMENT_TIMEOUT_MS=600000',
@@ -339,7 +362,7 @@ Fix one of these, then rebuild:
             "DVS_AI_API_KEY=${env.DVS_AI_API_KEY ?: ''}",
             "DVS_AI_MODEL=${env.DVS_AI_MODEL ?: 'gpt-4o-mini'}",
             "DVS_AI_BASE_URL=${env.DVS_AI_BASE_URL ?: 'https://api.openai.com/v1'}"
-          ]) {
+          ] + shapeEnv) {
             powershell command
           }
         }

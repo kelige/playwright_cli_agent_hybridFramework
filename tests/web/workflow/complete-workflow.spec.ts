@@ -48,16 +48,38 @@ const planFile = path.resolve(process.cwd(), "testdata", "scale-plan.json");
 const savedPlan = fs.existsSync(planFile)
   ? (JSON.parse(fs.readFileSync(planFile, "utf-8")) as Record<string, number>)
   : {};
+
+/**
+ * One planned count, resolved in this order: the environment, then the saved
+ * plan file, then a minimum of one of each.
+ *
+ * The environment comes first because a pipeline needs to request a specific
+ * shape — for example "one programme, one regulation, one academic year, one
+ * course, one subject, one paper" for a single demonstrable run — without editing
+ * a file in the repository. The saved file remains the fallback so a local run
+ * keeps whatever `npm run scale` last planned.
+ * @param key - Plan key
+ * @param fallback - Used when neither the environment nor the file supplies it
+ */
+function planCount(key: string, fallback = 1): number {
+  const fromEnv = process.env[`DVS_PLAN_${key.replace(/[A-Z]/g, (c) => `_${c}`).toUpperCase()}`];
+  const chosen = fromEnv ?? savedPlan[key] ?? fallback;
+  return Math.max(1, Number(chosen));
+}
+
 const plan = {
-  programmes: Math.max(1, Number(savedPlan.programmes ?? 1)),
-  academicYears: Math.max(1, Number(savedPlan.academicYears ?? 1)),
-  examSessions: Math.max(1, Number(savedPlan.examSessions ?? 1)),
-  courses: Math.max(1, Number(savedPlan.courses ?? 1)),
-  subjects: Math.max(1, Number(savedPlan.subjects ?? 1)),
-  chairmen: Math.max(1, Number(savedPlan.chairmen ?? 1)),
-  chiefs: Math.max(1, Number(savedPlan.chiefs ?? 1)),
-  evaluatorsPerChief: Math.max(1, Number(savedPlan.evaluatorsPerChief ?? 1)),
-  scriptsPerPaper: Math.max(1, Number(savedPlan.scriptsPerPaper ?? Number(process.env.DVS_SCRIPTS_PER_PAPER ?? 1))),
+  programmes: planCount("programmes"),
+  academicYears: planCount("academicYears"),
+  examSessions: planCount("examSessions"),
+  courses: planCount("courses"),
+  subjects: planCount("subjects"),
+  chairmen: planCount("chairmen"),
+  chiefs: planCount("chiefs"),
+  evaluatorsPerChief: planCount("evaluatorsPerChief"),
+  scriptsPerPaper: planCount(
+    "scriptsPerPaper",
+    Number(process.env.DVS_SCRIPTS_PER_PAPER ?? 1),
+  ),
 };
 
 /** Scripts (student results) per paper: the planned count wins. */
