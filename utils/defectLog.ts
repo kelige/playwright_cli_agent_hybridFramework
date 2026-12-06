@@ -1,6 +1,8 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { getCase } from "./caseManifest";
+import { captureDefectEvidence, writeTriageFile } from "./defectEvidence";
+import { formatTriage, publishTriage, triageFailure } from "./aiTriage";
 
 /** Severity of a recorded defect. */
 export type DefectSeverity = "S1" | "S2" | "S3" | "S4";
@@ -16,6 +18,8 @@ export type DefectRecord = {
   actual: string;
   test?: string;
   evidence?: string;
+  triage?: string;
+  triageStatus?: string;
 };
 
 const DEFECT_FILE = path.resolve(
@@ -91,6 +95,8 @@ export function recordDefect(defect: DefectRecord): string {
     `- Expected: ${defect.expected}`,
     `- Actual: ${actual}`,
     `- Evidence: ${defect.evidence ?? "(none captured)"}`,
+    ...(defect.triage ? [`- AI triage: ${plain(defect.triage)}`] : []),
+    ...(defect.triageStatus ? [`- AI triage status: ${plain(defect.triageStatus)}`] : []),
     "- Status: Open",
     "",
   ].join("\n");
@@ -149,8 +155,47 @@ export async function check(
     return true;
   } catch (error) {
     const actual = defect.actual ?? (error instanceof Error ? error.message : String(error));
-    recordCase(testCase, "failed", actual);
-    recordDefect({ ...defect, testCase, actual });
+    // Capture the recording, screenshot and DOM while the page is still open.
+    // The test itself still passes, so Playwright would otherwise discard them.
+    const evidence = await captureDefectEvidence(testCase, defect.title, actual);
+    // Optional: a first opinion beside the raw evidence. Never alters the verdict.
+    const triageAttempt = await triageFailure({
+      testCase,
+      title: defect.title,
+      expected: defect.expected,
+      actual,
+      test: defect.test,
+      role: defect.role,
+      area: defect.area,
+    }).catch((error) => ({
+      result: null,
+      reason: error instanceof Error ? error.message : String(error),
+    }));
+    const triage = triageAttempt.result;
+    const triageStatus = triageAttempt.reason ?? (triage ? undefined : "No result returned.");
+    if (triage) {
+      // The same reading in every place a reviewer looks: the evidence folder,
+      // the run reports (HTML/Allure/console) and the defect record below.
+      writeTriageFile(testCase, triage);
+      publishTriage(triage, testCase, defect.title);
+    }
+    // The per-case results page renders this reason, so the triage sentence
+    // appears beside the failure instead of only in docs/BUG_DVS.md.
+    recordCase(
+      testCase,
+      "failed",
+      triage
+        ? `${actual}\n\nAI triage: ${formatTriage(triage)}`
+        : `${actual}\n\nAI triage unavailable: ${triageStatus}`,
+    );
+    recordDefect({
+      ...defect,
+      testCase,
+      actual,
+      evidence: defect.evidence ?? evidence.summary,
+      triage: defect.triage ?? (triage ? formatTriage(triage) : undefined),
+      triageStatus: defect.triageStatus ?? triageStatus,
+    });
     return false;
   }
 }

@@ -430,6 +430,13 @@ export async function openEvaluatorWorkspace(
     geolocation,
   });
   const page = await context.newPage();
+  // The workflow opens several pages (Admin, Chairman, Chief, Evaluator, Scanner)
+  // in one browser. Without this the Evaluator window can sit behind the last one,
+  // so the person watching never sees the live camera step they are asked to
+  // complete. The browser is headed for this project, so raising the page is what
+  // puts the face gate on screen.
+  await page.bringToFront().catch(() => {});
+  logProgress("evaluator window opened and brought to the front");
   // This context is created manually, so the config's actionTimeout does not
   // apply to it. Without these bounds a click covered by a gate waits forever.
   context.setDefaultTimeout(60_000);
