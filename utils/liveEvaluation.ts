@@ -188,7 +188,10 @@ export type CapturedMark = { questionNumber: number; awardedMarks: number };
  * @param page - Evaluator page showing the identity verification dialog
  */
 async function acceptFaceVerification(page: Page): Promise<void> {
-  const verify = page.getByRole("dialog").getByRole("button", { name: /^Verify$/i }).first();
+  // The enrollment dialog and the desk attendance screen present the same action
+  // but different containers: enrollment is a dialog, the "Verify your face"
+  // attendance screen is a region. Scope to the page so either one is pressed.
+  const verify = page.getByRole("button", { name: /^Verify$/i }).first();
   if (await verify.isEnabled().catch(() => false)) {
     await verify.click({ timeout: 5_000 }).catch(() => {});
   }
@@ -437,6 +440,50 @@ export async function openEvaluatorWorkspace(
   // puts the face gate on screen.
   await page.bringToFront().catch(() => {});
   logProgress("evaluator window opened and brought to the front");
+
+  // The face detector (BlazeFace) is fetched by the app with `credentials:
+  // "include"`. tfhub.dev redirects to kaggle.com, which answers
+  // `Access-Control-Allow-Origin: *` with `Access-Control-Allow-Credentials:
+  // false` — a combination browsers must reject. The model never loads, so
+  // "Single face" and "Liveness" stay unsupported and Enroll can never enable.
+  //
+  // This restates the same response with CORS headers that are valid for a
+  // credentialed request, scoped to this Evaluator context only. Nothing is
+  // mocked and no check is bypassed: the real model, the real camera frames and
+  // the real liveness verdict still decide the outcome. It only removes the
+  // header combination the browser refuses.
+  const modelHosts = ["https://tfhub.dev/", "https://www.kaggle.com/", "https://storage.googleapis.com/"];
+  // The tenant origin is the only origin allowed to read these responses, so the
+  // fallback is the configured application URL rather than a wildcard.
+  const tenantOrigin = new URL(
+    process.env.WEB_APP_URL ?? process.env.DVS_WEB_BASE_URL ?? "https://localhost",
+  ).origin;
+
+  await context.route(
+    (url) => modelHosts.some((host) => url.href.startsWith(host)),
+    async (route) => {
+      const request = route.request();
+      const response = await route.fetch({ headers: { ...request.headers() } }).catch(() => null);
+      if (!response) {
+        await route.abort();
+        return;
+      }
+      const headers = { ...response.headers() };
+      // Echo the page's own origin and allow credentials, which is what a
+      // credentialed cross-origin read requires. A wildcard cannot be used here.
+      const requestOrigin = request.headers()["origin"];
+      headers["access-control-allow-origin"] = requestOrigin || tenantOrigin;
+      headers["access-control-allow-credentials"] = "true";
+      delete headers["content-encoding"];
+      delete headers["content-length"];
+      await route.fulfill({
+        status: response.status(),
+        headers,
+        body: await response.body(),
+      });
+    },
+  );
+  logProgress("face-model CORS restated for the evaluator context");
   // This context is created manually, so the config's actionTimeout does not
   // apply to it. Without these bounds a click covered by a gate waits forever.
   context.setDefaultTimeout(60_000);
@@ -515,6 +562,38 @@ export async function openEvaluatorWorkspace(
 
   await dismissGuidance(page);
   logProgress(`evaluation desk opened (${page.url()})`);
+
+  // Opening the desk raises a second, separate gate: attendance for today. The
+  // enrollment check only proves who the evaluator is; until attendance is
+  // recorded the API refuses allocation with `428 face_login_required` and the
+  // desk shows "0 script assignments". It is a live face step of its own, so it
+  // is completed here rather than left for a caller to notice.
+  const attendanceDone = async (): Promise<boolean> => {
+    const verifyHeading = page.getByRole("heading", { name: /Verify your face/i });
+    const verificationRegion = page.getByRole("region", { name: /Verify your face/i });
+    const dialog = page
+      .getByRole("dialog")
+      .filter({ hasText: /Verify your face|Identity verification|Attendance/i });
+    const blocking =
+      (await verifyHeading.isVisible().catch(() => false)) ||
+      (await verificationRegion.isVisible().catch(() => false)) ||
+      (await dialog.isVisible().catch(() => false));
+    return !blocking;
+  };
+
+  if (!(await attendanceDone())) {
+    logProgress("attendance gate detected; waiting for the live face check");
+    await waitForLiveFace(
+      page,
+      "Evaluator attendance face check",
+      faceTimeoutMs,
+      attendanceDone,
+    );
+    logProgress("attendance recorded");
+  } else {
+    logProgress("no attendance gate on the desk");
+  }
+
   return { page, context };
 }
 

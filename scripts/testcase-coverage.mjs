@@ -61,10 +61,59 @@ function walk(root, filter) {
   return found;
 }
 
-/** All spec source text, concatenated. */
-const specText = walk(path.resolve(process.cwd(), "tests"), (file) => file.endsWith(".spec.ts"))
-  .map((file) => fs.readFileSync(file, "utf-8"))
-  .join("\n");
+/**
+ * All EXECUTABLE spec text.
+ *
+ * Only the bodies of real `test(...)` calls are scanned. The previous version
+ * concatenated every spec file, so a case ID written in a comment, a header or
+ * a helper string counted as covered even when no test referenced it. That
+ * inflated the reported coverage by roughly three times and hid the true gap.
+ *
+ * A case is now counted only when its ID appears inside a test that actually
+ * executes.
+ * @returns {string} Test bodies, concatenated
+ */
+function executableTestBodies() {
+  const files = walk(path.resolve(process.cwd(), "tests"), (file) => file.endsWith(".spec.ts"));
+  const bodies = [];
+
+  for (const file of files) {
+    const source = fs.readFileSync(file, "utf-8");
+
+    // Find each `test(` / `test.skip(` / `test.describe(` start, then capture a
+    // balanced argument list. A simple depth counter is enough: the specs do
+    // not contain unbalanced braces inside strings.
+    const pattern = /\btest(?:\.(?:skip|fixme|only|fail|slow))?\s*\(/g;
+    let match;
+    while ((match = pattern.exec(source)) !== null) {
+      const start = pattern.lastIndex;
+      let depth = 1;
+      let index = start;
+      let inString = null;
+
+      while (index < source.length && depth > 0) {
+        const char = source[index];
+        if (inString) {
+          if (char === "\\") index += 1;
+          else if (char === inString) inString = null;
+        } else if (char === '"' || char === "'" || char === "`") {
+          inString = char;
+        } else if (char === "(") {
+          depth += 1;
+        } else if (char === ")") {
+          depth -= 1;
+        }
+        index += 1;
+      }
+
+      bodies.push(source.slice(start, index));
+    }
+  }
+
+  return bodies.join("\n");
+}
+
+const specText = executableTestBodies();
 
 /**
  * Extracts every case number referenced for one prefix, including ranges and
@@ -153,6 +202,11 @@ for (const [file, role, prefix] of ROLE_FILES) {
         "Test Type": row["Test Type"],
         Severity: row.Severity,
         Title: row.Title,
+        Preconditions: row.Preconditions,
+        Steps: row.Steps,
+        "Expected Result": row["Expected Result"],
+        "Test Data": row["Test Data"],
+        Notes: row.Notes,
         "Automation Status": referenced && !runnable ? "Environment blocked" : row["Automation Status"],
       });
     }
@@ -196,6 +250,12 @@ for (const row of perfRows) {
     "Test Type": row["Test Type"],
     Severity: row.Severity,
     Title: row.Title,
+    Preconditions: row.Preconditions,
+    Steps: row.Steps,
+    "Expected Result": row["Success Criteria"],
+    "Test Data": row["Test Data"],
+    Environment: row.Environment,
+    Notes: row.Notes,
     "Automation Status": row["Automation Status"],
   });
 }
@@ -223,6 +283,12 @@ const pendingHeader = [
   "Test Type",
   "Severity",
   "Title",
+  "Preconditions",
+  "Steps",
+  "Expected Result",
+  "Test Data",
+  "Environment",
+  "Notes",
   "Automation Status",
 ];
 fs.mkdirSync(reportsDir, { recursive: true });

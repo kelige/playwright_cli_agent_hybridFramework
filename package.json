@@ -70,6 +70,8 @@
     "bugs:evidence": "node scripts/review-defects.mjs && node scripts/build-bug-evidence.mjs --include-unproven",
     "bugs:report": "node scripts/review-defects.mjs && node scripts/build-bug-evidence.mjs --include-unproven && node scripts/mail-bug-report.mjs",
     "report": "playwright show-report reports",
+    "docs:workflow:html": "node scripts/workflow-html.mjs",
+    "docs:workflow:pdf": "node scripts/workflow-pdf.mjs",
     "summary": "node scripts/open-summary.mjs",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report",

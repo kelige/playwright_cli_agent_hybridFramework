@@ -16,6 +16,7 @@
  * Options:
  *   --role=<role>          Run one role only
  *   --max-parallel=<n>     Parallel roles per wave (default 4, or TESTCASE_MAX_PARALLEL)
+ *   --no-ai                Disable AI triage for this run
  *   --no-open              Do not open the HTML summary when finished
  */
 import fs from "node:fs";
@@ -34,26 +35,39 @@ const maxParallel =
     ? Math.max(1, Math.floor(requestedParallel))
     : 4;
 const noOpen = args.includes("--no-open");
+const noAi = args.includes("--no-ai");
 const extra = args.filter(
   (argument) =>
     !argument.startsWith("--role=") &&
     !argument.startsWith("--max-parallel=") &&
+    argument !== "--no-ai" &&
     argument !== "--no-open",
 );
 
+// Roles are a dependency chain, not a set of independent suites. Each role's
+// positive cases assert data the previous role created on the same university:
+//
+//   admin        creates programmes, subjects, papers, centre
+//   user-manager provisions the Scanner Operator account
+//   chairman     registers and nominates the Chief Examiner
+//   chief        accepts, registers Evaluators, allocates work
+//   scanner      captures the packet the allocator waits for
+//   evaluator    marks the allocated assignment
+//
+// Running them in parallel (as before) started the Evaluator before the Chief
+// had allocated anything and the Scanner before it existed, so those suites
+// could only ever assert refusals and empty states.
 const ORDER = [
   "platform-admin",
   "admin",
+  "user-manager",
   "chairman",
   "chief",
-  "user-manager",
   "scanner-operator",
   "evaluator",
 ];
-const WAVES = [
-  ["platform-admin", "admin"],
-  ["chairman", "chief", "user-manager", "scanner-operator", "evaluator"],
-];
+// One role per wave so the next role always starts after its producer finished.
+const WAVES = ORDER.map((role) => [role]);
 
 const REPORT_ROOT = path.join("reports", "testcases");
 const CUSTOM_ROOT = path.join("custom-report", "testcases");
@@ -145,6 +159,10 @@ function runRole(role) {
     console.log(`START  ${role}`);
 
     const playwrightCli = path.join(cwd, "node_modules", "playwright", "cli.js");
+    // Headless unless the operator explicitly asks for headed. The role suites are
+    // API-driven, and a headed browser on an unattended machine is where the run
+    // stalls: an unmounted window blocks the camera-driven gates indefinitely.
+    const headed = args.includes("--headed");
     const child = spawn(
       process.execPath,
       [
@@ -155,10 +173,10 @@ function runRole(role) {
         "--project=testcases-db",
         "--grep",
         `@${role}`,
-        "--headed",
+        ...(headed ? ["--headed"] : []),
         "--workers=1",
         `--output=test-results/testcases/${role}`,
-        ...extra,
+        ...extra.filter((argument) => argument !== "--headed"),
       ],
       {
         cwd,
@@ -171,6 +189,7 @@ function runRole(role) {
           CASE_RESULTS_JSONL: path.join("docs", "reports", "testcase-results", `${role}.cases.jsonl`),
           CASE_RESULTS_OPEN: "false",
           DVS_DEFECT_FILE: defectFile,
+          ...(noAi ? { DVS_AI_TRIAGE: "false" } : {}),
         },
       },
     );
@@ -184,6 +203,14 @@ function runRole(role) {
       const defects = defectCount(defectFile);
       const details = defectDetails(defectFile);
       const status = (code ?? 1) === 0 && defects === 0 ? "PASS" : "FAIL";
+      // Defect evidence (recording, screenshot, DOM) is written per case id.
+      const evidenceCount = details.filter((defect) => {
+        const dir = path.join(cwd, "test-results", "evidence");
+        if (!fs.existsSync(dir)) return false;
+        return fs
+          .readdirSync(dir)
+          .some((entry) => entry.replace(/[^a-zA-Z0-9._-]+/g, "-").startsWith(defect.id));
+      }).length;
       log.write(`\n# Finished: ${new Date().toISOString()}\n# Exit: ${code}\n# Defects: ${defects}\n`);
       log.end();
 
@@ -411,12 +438,15 @@ const rows = results
       result.defects > 0
         ? `<a class="defect" href="./defects/${result.role}.md">${result.defects}</a>`
         : "0";
+    const evidenceLink = result.evidenceCount
+      ? ` <a class="link" href="../../test-results/evidence/">evidence (${result.evidenceCount})</a>`
+      : "";
     return `<tr>
       <td><span class="role">${escape(result.role)}</span></td>
       <td><span class="pill ${statusClass}">${result.status}</span></td>
       <td class="num">${formatDuration(result.duration)}</td>
       <td class="num">${defects}</td>
-      <td class="actions">${report} ${custom} ${junit} <a class="link" href="./logs/${result.role}.log">log</a></td>
+      <td class="actions">${report} ${custom} ${junit} <a class="link" href="./logs/${result.role}.log">log</a>${evidenceLink}</td>
     </tr>`;
   })
   .join("\n");

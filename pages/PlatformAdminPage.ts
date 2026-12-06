@@ -66,9 +66,7 @@ export class PlatformAdminPage {
       await this.signInButton.click();
     }
 
-    await expect(this.universitiesNavItem.or(this.universityManagementHeading)).toBeVisible({
-      timeout: 30_000,
-    });
+    await expect(this.universitiesNavItem).toBeVisible({ timeout: 30_000 });
   }
 
   /** Opens Platform -> Universities. */

@@ -92,6 +92,10 @@ export class EvaluationDeskPage {
 
     const stage = this.page.locator(".document-stage").first();
     const next = this.page.getByRole("button", { name: "Next page" });
+    // The app marks a page reviewed once its scroll handler fires. A short settle
+    // is enough; the previous 1.2s per page made a multi-page script needlessly
+    // slow. DVS_PAGE_SETTLE_MS raises it if a slower build needs more time.
+    const settleMs = Number(process.env.DVS_PAGE_SETTLE_MS ?? 400);
     for (let page = 1; page <= total; page += 1) {
       if (page > 1) await next.click();
       await expect(pageInput).toHaveValue(String(page));
@@ -99,15 +103,19 @@ export class EvaluationDeskPage {
       await stage.evaluate((element) => {
         element.scrollTop += 1;
       });
-      await this.page.waitForTimeout(1_200);
+      await this.page.waitForTimeout(settleMs);
     }
     console.log(`  covered ${total} script page${total === 1 ? "" : "s"}`);
   }
 
   /**
-   * Waits for the evaluation timer to reach 00:00:00. The app disables
-   * submission while any time remains ("Submission is available after the
-   * timer ends.").
+   * Waits for the evaluation timer to reach 00:00:00.
+   *
+   * This is the remaining length of the evaluation session (180 minutes by
+   * default), NOT the minimum time before submitting, so it is only waited on
+   * when the application itself refuses a submission because time remains.
+   * Waiting on it unconditionally stalls a run for hours even when the policy's
+   * minimum submission time is already zero.
    */
   async waitForTimer(): Promise<void> {
     const timer = this.page.locator(".viewer-timer").first();
@@ -124,12 +132,15 @@ export class EvaluationDeskPage {
   }
 
   /**
-   * Submits the evaluation: covers every page, waits for the timer, confirms
-   * the valuation review and the final confirmation dialog.
+   * Submits the evaluation: covers every page, then submits immediately.
+   *
+   * The timer is only waited on when the application refuses with a
+   * wait-before-submit message. That is what lets a run whose policy has a zero
+   * minimum submission time finish at once instead of sitting on the 180-minute
+   * session countdown.
    */
   async submitEvaluation(): Promise<void> {
     await this.coverAllPages();
-    await this.waitForTimer();
 
     const alert = this.page.getByRole("alertdialog", { name: "Evaluation alert" });
     const review = this.page.getByRole("dialog", { name: "Valuation details" });
@@ -139,6 +150,8 @@ export class EvaluationDeskPage {
     // first "Marks have not finished saving" alert.
     const saveDeadline =
       Date.now() + Number(process.env.DVS_MARKS_SAVE_WAIT_MS ?? 20_000);
+    let waitedForTimer = false;
+
     for (;;) {
       await expect(this.submitButton).toBeVisible({ timeout: 30_000 });
       await expect(this.submitButton).toBeEnabled({ timeout: 30_000 });
@@ -149,6 +162,25 @@ export class EvaluationDeskPage {
 
       const message = await alert.innerText();
       const stillSaving = /not finished saving/i.test(message);
+      // The one case that legitimately needs a wait: the application says time
+      // must pass first. Waited on once, then the submission is retried.
+      const needsTime =
+        /available after the timer|wait .*before submitting|minimum .*time/i.test(message);
+
+      if (needsTime && !waitedForTimer) {
+        console.log(`  submission deferred by the application: ${message.trim()}`);
+        const dismiss = alert.getByRole("button", { name: /^(OK|Close)$/i }).first();
+        if (await dismiss.isVisible().catch(() => false)) {
+          await dismiss.click({ timeout: 5_000 }).catch(() => {});
+        } else {
+          await this.page.keyboard.press("Escape").catch(() => {});
+        }
+        await expect(alert).toBeHidden({ timeout: 10_000 }).catch(() => {});
+        waitedForTimer = true;
+        await this.waitForTimer();
+        continue;
+      }
+
       if (!stillSaving || Date.now() >= saveDeadline) {
         throw new Error(`Submission blocked at valuation review: ${message}`);
       }

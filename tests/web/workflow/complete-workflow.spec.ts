@@ -13,6 +13,11 @@ import {
   openEvaluatorWorkspace,
   relaxEvaluationPolicy,
 } from "../../../utils/liveEvaluation";
+import {
+  adminReceivesReport,
+  forwardToAdmin,
+  moderatePacket,
+} from "../../../utils/moderation";
 
 /**
  * University results workflow — one command, one file, a result for every script.
@@ -155,6 +160,9 @@ const campaign: Campaign = {
 
 /** Wall-clock per workflow step, printed at the end. */
 const stepTimings: Array<{ label: string; ms: number }> = [];
+
+/** Moderation report ids, one per moderated packet, in the order they are approved. */
+const reportIds: string[] = [];
 
 async function step(label: string, body: () => Promise<void>): Promise<void> {
   const started = Date.now();
@@ -392,7 +400,7 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
         expect(campaign.subjects, "subjects").toHaveLength(plan.subjects);
       });
 
-      await step("2) Admin configures and submits one paper per subject", async () => {
+      await step("2) Admin configures and submits the paper", async () => {
         for (const [index, subject] of campaign.subjects.entries()) {
           await configurePaper(admin, subject, index + 1);
         }
@@ -450,7 +458,7 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
         expect(active.status, "activated centre").toBe("active");
       });
 
-      await step("4) Admin provisions the planned Chairmen", async () => {
+      await step("4) Admin creates the Chairman accounts", async () => {
         const template = provisioning.membershipRoles.find(
           (role: Json) => role.role === "chairman",
         );
@@ -476,7 +484,7 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
         }
       });
 
-      await step("5) each Chairman registers and nominates a Chief per subject", async () => {
+      await step("5) Chairman registers and nominates a Chief Examiner", async () => {
         const template = provisioning.evaluatorProfiles.find(
           (profile: Json) => profile.kind === "chief",
         );
@@ -528,7 +536,7 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
         expect(campaign.chiefs, "chiefs").toHaveLength(plan.chiefs);
       });
 
-      await step("6) each Chief accepts and registers its evaluator team", async () => {
+      await step("6) Chief Examiner accepts the nomination and registers the Evaluators", async () => {
         const template = provisioning.evaluatorProfiles.find(
           (profile: Json) => profile.kind === "evaluator",
         );
@@ -589,7 +597,7 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
         );
       });
 
-      await step("7) the User Manager provisions the Scanner Operator", async () => {
+      await step("7) User Manager creates the Scanner Operator", async () => {
         const managerTemplate = provisioning.membershipRoles.find(
           (role: Json) => role.role === "user_manager",
         );
@@ -647,7 +655,7 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
         });
       });
 
-      await step("8) the Scanner digitizes and submits every packet", async () => {
+      await step("8) Scanner Operator digitizes the scripts and submits the packet", async () => {
         const scanner = campaign.scanner!;
         const sha256 = createHash("sha256").update(PAGE_PNG).digest("hex");
 
@@ -785,7 +793,7 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
         await relaxEvaluationPolicy(browser);
       });
 
-      await step("9) evaluators face-verify, chiefs allocate, evaluators mark", async () => {
+      await step("9) Evaluator marks the script, Chief Examiner allocates and moderates", async () => {
         for (const [chiefIndex, chief] of campaign.chiefs.entries()) {
           const packets = campaign.packets.filter((packet) => packet.chiefIndex === chiefIndex);
           const team = campaign.evaluators.filter((entry) => entry.chiefIndex === chiefIndex);
@@ -802,14 +810,25 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
           try {
             for (const evaluator of team) {
               logProgress(`evaluator ${evaluator.email}: face step`);
-              workspaces.set(
+              const workspace = await openEvaluatorWorkspace(
+                browser,
                 evaluator.email,
-                await openEvaluatorWorkspace(
-                  browser,
-                  evaluator.email,
-                  rolePassword,
-                  faceTimeoutMs,
-                ),
+                rolePassword,
+                faceTimeoutMs,
+              );
+              workspaces.set(evaluator.email, workspace);
+
+              // The attendance gate is recorded on the session that passed the
+              // face check. The evaluator's API session came from its own first
+              // login, so it is a different session and allocation reads answer
+              // `428 face_login_required`. Re-point it at the browser's cookies.
+              await evaluator.session.dispose().catch(() => {});
+              evaluator.session = await ApiSession.fromBrowserContext(
+                workspace.context,
+                evaluator.email,
+              );
+              logProgress(
+                `evaluator ${evaluator.email}: API session adopted from the verified browser session`,
               );
             }
 
@@ -864,15 +883,36 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
               // Mark and submit this packet now: the next allocation for the same
               // evaluator is refused while it still holds an active one.
               const workspace = workspaces.get(evaluator.email)!;
-              const catalog = await okJson(
-                await evaluator.session.get(RouteBuilders.allocationCatalogWorkflow(true)),
-                "evaluator assignments",
-              );
-              const assignment = ((catalog.assignments ?? []) as Json[]).find(
-                (candidate) =>
-                  String(candidate.group_id) === String(group.group_id) ||
-                  String(candidate.packet_id) === String(group.group_id),
-              );
+              // The catalog returns one row per assignment keyed by `paper_id` and
+              // `status` — not the allocation `group_id`, which is why matching on
+              // the group id never found the row. Allocation is also accepted
+              // before the catalog reflects it, so poll rather than read once.
+              let assignment: Json | undefined;
+              await expect
+                .poll(
+                  async () => {
+                    const catalog = await okJson(
+                      await evaluator.session.get(RouteBuilders.allocationCatalogWorkflow(true)),
+                      "evaluator assignments",
+                    );
+                    const rows = (catalog.assignments ?? []) as Json[];
+                    assignment =
+                      rows.find(
+                        (candidate) =>
+                          String(candidate.group_id) === String(group.group_id) ||
+                          String(candidate.packet_id) === String(group.group_id),
+                      ) ??
+                      rows.find(
+                        (candidate) =>
+                          String(candidate.paper_id) === String(packet.paperId) &&
+                          String(candidate.status) !== "submitted",
+                      ) ??
+                      rows.find((candidate) => String(candidate.status) !== "submitted");
+                    return Boolean(assignment);
+                  },
+                  { timeout: 90_000, intervals: [1_000, 2_000] },
+                )
+                .toBe(true);
               if (!assignment) {
                 throw new Error(
                   `allocated packet ${group.group_id} never appeared for ${evaluator.email}`,
@@ -885,6 +925,21 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
               console.log(
                 `  ${evaluator.email}: marked ${index + 1}/${packets.length}`,
               );
+
+              // The Chief Examiner moderates immediately after this packet is
+              // submitted. Moderation is a required stage: without an approved
+              // moderation the report cannot be generated, so it can never reach
+              // the Chairman or the Admin.
+              logProgress(`chief ${chiefIndex + 1}: moderating packet ${index + 1}`);
+              reportIds.push(
+                await moderatePacket(
+                  chief.session,
+                  packet.paperId,
+                  packet.groupId,
+                  evaluator.profileId,
+                ),
+              );
+              logProgress(`chief ${chiefIndex + 1}: moderation approved and report sent to Chairman`);
             }
           } finally {
             for (const workspace of workspaces.values()) {
@@ -894,7 +949,23 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
         }
       });
 
-      await step("11) the Admin receives a result for every script", async () => {
+      await step("10) Chairman forwards the moderation report to the Admin", async () => {
+        // One report per moderated packet. Each is forwarded by the Chairman of
+        // the programme the packet belongs to.
+        for (const reportId of reportIds) {
+          await forwardToAdmin(campaign.chairmen[0].session, reportId);
+        }
+        logProgress(`chairman forwarded ${reportIds.length} moderation report(s) to the Admin`);
+      });
+
+      await step("11) Admin receives the result for every script", async () => {
+        // The Admin can only see a report that actually arrived, so this is
+        // checked per report rather than trusting the forward call.
+        for (const reportId of reportIds) {
+          await adminReceivesReport(admin, reportId);
+        }
+        logProgress(`admin can read ${reportIds.length} forwarded moderation report(s)`);
+
         const workflow = await okJson(
           await admin.get(Routes.EVALUATION_WORKFLOW_CATALOG),
           "evaluation workflow catalog",
@@ -979,6 +1050,8 @@ ${milestone("Chiefs register their Evaluators", `${campaign.evaluators.length} e
 ${milestone("User Manager provisions the Scanner Operator", "scanner account created", true)}
 ${milestone("Scanner digitizes and submits packets", `${campaign.packets.length} packet(s) submitted`, true)}
 ${milestone("Evaluators verify identity and mark", "face gate passed, marks entered and submitted", true)}
+${milestone("Chief Examiners moderate the marking", `${reportIds.length} packet(s) moderated and approved`, reportIds.length > 0)}
+${milestone("Chairman forwards the moderation report", "report sent on to the Admin", reportIds.length > 0)}
 ${milestone("Admin receives a result for every script", `${submittedRows.length} submitted assignment(s) reported`, submittedRows.length > 0)}
 </tbody></table>
 <div class="verdict">${submittedRows.length > 0

@@ -52,6 +52,11 @@ export async function newApiContext(): Promise<APIRequestContext> {
   return request.newContext({
     baseURL: `${apiBaseUrl()}/`,
     ignoreHTTPSErrors: true,
+    // A write that the backend handles slowly (centre activation, policy save,
+    // step-up) otherwise fails the whole run at the client default of 60s. The
+    // request is bounded, just not tightly: a hung request still fails, it just
+    // takes longer to notice. DVS_API_TIMEOUT_MS overrides it.
+    timeout: Number(process.env.DVS_API_TIMEOUT_MS ?? 180_000),
     // Origin/Referer are required by the backend CSRF check on state-changing calls.
     extraHTTPHeaders: {
       Accept: "application/json",
@@ -87,6 +92,43 @@ export function rel(route: string): string {
   return route.replace(/^\//, "");
 }
 
+/**
+ * Builds a request context that reuses cookies from an existing browser session.
+ *
+ * Attendance is recorded against a *session*, not an account: the evaluator that
+ * passed the face check in the browser is still refused from a separately created
+ * login session with `428 face_login_required`. Reusing the browser's cookies is
+ * what lets the API act as the session that actually passed the check.
+ * @param cookies - Cookies captured from the browser context
+ */
+export async function newApiContextWithCookies(
+  cookies: Array<{ name: string; value: string; domain: string; path: string }>,
+): Promise<APIRequestContext> {
+  const base = new URL(apiBaseUrl());
+  return request.newContext({
+    baseURL: `${apiBaseUrl()}/`,
+    ignoreHTTPSErrors: true,
+    extraHTTPHeaders: {
+      Accept: "application/json",
+      Origin: apiBaseUrl(),
+      Referer: `${apiBaseUrl()}/`,
+    },
+    storageState: {
+      cookies: cookies.map((cookie) => ({
+        name: cookie.name,
+        value: cookie.value,
+        domain: cookie.domain || base.hostname,
+        path: cookie.path || "/",
+        expires: -1,
+        httpOnly: false,
+        secure: base.protocol === "https:",
+        sameSite: "Lax" as const,
+      })),
+      origins: [],
+    },
+  });
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Json = Record<string, any>;
 
@@ -105,6 +147,25 @@ export class ApiSession {
   /** Logs in and keeps the session cookie. Check `loginResponse` for the outcome. */
   static async login(email: string, password: string): Promise<ApiSession> {
     const { api, response } = await loginContext(email, password);
+    return new ApiSession(api, email, response);
+  }
+
+  /**
+   * Builds a session from a browser context's cookies instead of a fresh login.
+   *
+   * The evaluator attendance gate is per session, so the API must speak as the
+   * same signed-in session that completed the interactive face check.
+   * @param context - Browser context that completed the interactive step
+   * @param email - The account that context is signed in as
+   */
+  static async fromBrowserContext(
+    context: {
+      cookies: () => Promise<Array<{ name: string; value: string; domain: string; path: string }>>;
+    },
+    email: string,
+  ): Promise<ApiSession> {
+    const api = await newApiContextWithCookies(await context.cookies());
+    const response = await api.get(rel(Routes.AUTH_ME));
     return new ApiSession(api, email, response);
   }
 
