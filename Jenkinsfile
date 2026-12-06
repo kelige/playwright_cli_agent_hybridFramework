@@ -45,6 +45,7 @@ pipeline {
     choice(
       name: 'TEST_SUITE',
       choices: [
+        'test:workflow-full',
         'test:smoke-workflow',
         'test:master',
         'test:smoke',
@@ -57,7 +58,7 @@ pipeline {
         'testcases',
         'test:platform'
       ],
-      description: 'test:smoke-workflow = fast smoke checks plus the one-university role workflow.'
+      description: 'test:workflow-full = one university, created through to the Admin result.'
     )
     choice(
       name: 'BROWSER',
@@ -214,11 +215,12 @@ Fix one of these, then rebuild:
     stage('🏫 Provision University') {
       when {
         expression {
-          // `test:platform` provisions by itself and `test:db` needs no tenant.
+          // `test:platform` and `test:workflow-full` provision by themselves, and
+          // `test:db` needs no tenant.
           // `REUSE_UNIVERSITY` runs against the tenant already in .env.
           return !params.REUSE_UNIVERSITY &&
             params.PROVISION_UNIVERSITY &&
-            !(params.TEST_SUITE in ['test:platform', 'test:db'])
+            !(params.TEST_SUITE in ['test:platform', 'test:db', 'test:workflow-full'])
         }
       }
       options { timeout(time: 90, unit: 'MINUTES') }
@@ -245,7 +247,7 @@ Fix one of these, then rebuild:
             // stage actually provisioned something.
             def ran = !params.REUSE_UNIVERSITY &&
               params.PROVISION_UNIVERSITY &&
-              !(params.TEST_SUITE in ['test:platform', 'test:db'])
+              !(params.TEST_SUITE in ['test:platform', 'test:db', 'test:workflow-full'])
             if (ran) {
               // Fails loudly when provisioning wrote nothing, so the suite cannot
               // silently fall back to all-skipped.
@@ -294,6 +296,10 @@ Fix one of these, then rebuild:
             'test:api'     : 'npm run test:api',
             'test:db'      : 'npm run test:db',
             'test:platform': 'npm run test:platform',
+            // One university, created through to the Admin result. `--reuse` keeps
+            // the university already in `.env` when REUSE_UNIVERSITY is set, so a
+            // presentation run does not create a new tenant each time.
+            'test:workflow-full': 'npm run test:workflow-full' + (params.REUSE_UNIVERSITY ? ' -- --reuse' : ''),
             'testcases'    : 'npm run testcases -- --no-open'
           ]
 
@@ -308,9 +314,11 @@ Fix one of these, then rebuild:
                  "Installing '${params.BROWSER}' but the run still uses Chromium."
           }
 
-          // `platform` and `testcases` set headless:false inside the config, so
-          // they need an interactive desktop even when MODE is headless.
-          if (suite in ['test:platform', 'testcases'] && headless) {
+          // `platform`, `workflow-full` and `testcases` open a headed browser
+          // (headless:false in playwright.config.ts), so they need an interactive
+          // desktop even when MODE is headless. The workflow's Evaluator face gate
+          // is human-in-the-loop: without a desktop the run stalls at the camera.
+          if (suite in ['test:platform', 'test:workflow-full', 'testcases'] && headless) {
             echo "NOTE: '${suite}' opens a headed browser (headless:false in playwright.config.ts). " +
                  "Run it on an agent with a desktop session."
           }

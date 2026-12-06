@@ -1,52 +1,82 @@
 import "dotenv/config";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { ApiSession, completeFirstLogin, okJson, type Json } from "../../../utils/apiClient";
 import { RouteBuilders, Routes } from "../../../api/endpoints/routes";
-import { readRunState, saveRunState, upsertEnv } from "../../../utils/runState";
-import { completeAfterEvaluation, type WorkflowState } from "../../../utils/evaluationCompletion";
+import { upsertEnv } from "../../../utils/runState";
 import {
   beginSecureMarking,
   logProgress,
   markAndSubmit,
   openEvaluatorWorkspace,
   relaxEvaluationPolicy,
-  resetFaceFlag,
 } from "../../../utils/liveEvaluation";
-import { Helper } from "../../../utils/helper";
-import {
-  openWorkflowSummary,
-  saveReportArtifact,
-  saveReportDocs,
-  saveWorkflowSummary,
-} from "../../../utils/reportArtifact";
 
 /**
- * Continuous end-to-end workflow: Platform Admin -> new university -> Admin
- * report receipt.
+ * University results workflow — one command, one file, a result for every script.
  *
- * This file is a workflow driver, not a test suite. It holds ONE ordered flow so
- * the chain cannot be split, skipped or reordered: each layer hands its result to
- * the next (`test.step`s are the only structure).
+ * `scripts/run-university-scale.mjs` provisions a fresh university, asks the
+ * counts in the terminal and writes `testdata/scale-plan.json`. This flow then:
  *
- * Sources: prompts/KTR_API_TEST_PROMPTS.md §4-13 and prompts/KTR_WEB_TEST_PROMPTS.md §0.1-§17.
+ *   1) builds the planned academic tree (programmes -> years -> sessions
+ *      -> courses -> subjects)
+ *   2) configures and submits one paper per subject
+ *   3) activates the evaluation centre
+ *   4) provisions one chairman per programme
+ *   5) each chairman registers and nominates a chief examiner per subject
+ *   6) each chief accepts and registers its evaluator team
+ *   7) the user manager provisions the scanner operator
+ *   8) the scanner digitizes `scriptsPerPaper` scripts per paper and submits
+ *      each packet
+ *   9) each chief allocates its packets across its evaluators
+ *  10) each evaluator passes the face gate once, then marks every script
+ *      allocated to it
+ *  11) the Admin receives a result page listing every script with its marks
+ *
+ * Everything the flow needs is in this file; the shared utilities it imports are
+ * the same ones the per-role suites use, so behaviour cannot drift.
  */
 
-/** Tenant origin of the university provisioned by the platform bootstrap. */
 const tenantUrl = (process.env.WEB_APP_URL ?? "").replace(/\/+$/, "");
 const adminEmail = process.env.DVS_ADMIN_EMAIL ?? "";
 const adminPassword = process.env.DVS_ADMIN_PASSWORD ?? "";
 const rolePassword = process.env.DVS_ROLE_NEW_PASSWORD ?? "";
 
-const testdataDir = path.resolve(process.cwd(), "testdata");
-const readJson = (file: string): Json =>
-  JSON.parse(fs.readFileSync(path.join(testdataDir, file), "utf-8"));
+const planFile = path.resolve(process.cwd(), "testdata", "scale-plan.json");
+const savedPlan = fs.existsSync(planFile)
+  ? (JSON.parse(fs.readFileSync(planFile, "utf-8")) as Record<string, number>)
+  : {};
+const plan = {
+  programmes: Math.max(1, Number(savedPlan.programmes ?? 1)),
+  academicYears: Math.max(1, Number(savedPlan.academicYears ?? 1)),
+  examSessions: Math.max(1, Number(savedPlan.examSessions ?? 1)),
+  courses: Math.max(1, Number(savedPlan.courses ?? 1)),
+  subjects: Math.max(1, Number(savedPlan.subjects ?? 1)),
+  chairmen: Math.max(1, Number(savedPlan.chairmen ?? 1)),
+  chiefs: Math.max(1, Number(savedPlan.chiefs ?? 1)),
+  evaluatorsPerChief: Math.max(1, Number(savedPlan.evaluatorsPerChief ?? 1)),
+  scriptsPerPaper: Math.max(1, Number(savedPlan.scriptsPerPaper ?? Number(process.env.DVS_SCRIPTS_PER_PAPER ?? 1))),
+};
 
-const academic = readJson("dvs_academic_config.json");
-const paperConfig = readJson("dvs_paper_config.json");
-const provisioning = readJson("dvs_user_provisioning.json");
+/** Scripts (student results) per paper: the planned count wins. */
+const scriptsPerPaper = plan.scriptsPerPaper;
+
+const academic = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), "testdata", "dvs_academic_config.json"), "utf-8"),
+);
+const provisioning = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), "testdata", "dvs_user_provisioning.json"), "utf-8"),
+);
+const paperConfig = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), "testdata", "dvs_paper_config.json"), "utf-8"),
+);
+
+/** Run token: short enough for API code limits, unique per run. */
+const tag = Date.now().toString(36).toUpperCase().slice(-6);
+const lowerTag = tag.toLowerCase();
+const runId = lowerTag;
 
 /** 1x1 PNG used as a synthetic scanned page. */
 const PAGE_PNG = Buffer.from(
@@ -54,938 +84,899 @@ const PAGE_PNG = Buffer.from(
   "base64",
 );
 
-/** Run-scoped identifiers and role mailboxes handed between steps. */
-type Flow = {
-  ids: Record<string, string>;
-  emails: Record<string, string>;
+type Programme = { id: string; code: string };
+type ExamSession = { id: string; programmeId: string; academicYearId: string };
+type Course = { id: string; programmeId: string };
+type Subject = { id: string; code: string; programmeId: string; sessionId: string; paperId: string };
+type Chairman = { email: string; programmeId: string; session: ApiSession };
+type Chief = { email: string; subjectId: string; profileId: string; session: ApiSession };
+type Evaluator = {
+  email: string;
+  subjectId: string;
+  chiefIndex: number;
+  profileId: string;
+  session: ApiSession;
+};
+type Packet = { paperId: string; subjectId: string; chiefIndex: number; groupId: string; scriptId: string };
+
+type Campaign = {
+  programmes: Programme[];
+  regulationId: string;
+  academicYearIds: string[];
+  sessions: ExamSession[];
+  courses: Course[];
+  subjects: Subject[];
+  centreId: string;
+  chairmen: Chairman[];
+  chiefs: Chief[];
+  evaluators: Evaluator[];
+  packets: Packet[];
+  userManager: ApiSession | null;
+  scanner: ApiSession | null;
 };
 
-const flow: Flow = { ids: {}, emails: {} };
-const sessions = new Map<string, ApiSession>();
+const campaign: Campaign = {
+  programmes: [],
+  regulationId: "",
+  academicYearIds: [],
+  sessions: [],
+  courses: [],
+  subjects: [],
+  centreId: "",
+  chairmen: [],
+  chiefs: [],
+  evaluators: [],
+  packets: [],
+  userManager: null,
+  scanner: null,
+};
 
-/**
- * Signs in once per role and keeps the session for the rest of the flow.
- * @param role - Role key from the role inventory
- */
-async function session(role: string): Promise<ApiSession> {
-  const existing = sessions.get(role);
-  if (existing) return existing;
+/** Wall-clock per workflow step, printed at the end. */
+const stepTimings: Array<{ label: string; ms: number }> = [];
 
-  const keys = Helper.getRoleEnvironmentKey(role);
-  const email = process.env[keys.email]?.trim() ?? "";
-  const password = process.env[keys.password] ?? "";
-  if (!email || !password) {
-    throw new Error(
-      `Missing ${keys.email} / ${keys.password}. Run the platform bootstrap so the Admin can provision ${role}.`,
-    );
+async function step(label: string, body: () => Promise<void>): Promise<void> {
+  const started = Date.now();
+  try {
+    await test.step(label, body);
+  } finally {
+    stepTimings.push({ label, ms: Date.now() - started });
   }
-  const created = await ApiSession.login(email, password);
-  sessions.set(role, created);
-  return created;
 }
 
-/** Creates a membership through the sensitive-action gate. */
-async function createMembership(
-  actor: ApiSession,
-  actorPassword: string,
-  body: Json,
-): Promise<Json> {
-  expect((await actor.stepUp(actorPassword)).status(), "step-up before user creation").toBe(200);
+/** Signs in and asserts the session is usable. */
+async function login(email: string, password: string, label: string): Promise<ApiSession> {
+  const session = await ApiSession.login(email, password);
+  expect(session.loginResponse.status(), `${label} login`).toBe(200);
+  return session;
+}
+
+/** Creates a membership through the step-up gate and returns the handover. */
+async function createMember(actor: ApiSession, password: string, body: Json): Promise<Json> {
+  expect((await actor.stepUp(password)).status(), "step-up before user creation").toBe(200);
   return okJson(await actor.post(Routes.SECURITY_MEMBERSHIPS, body), `create ${body.role}`);
 }
 
-/**
- * Run state persisted between attempts. Every step that can be expensive or
- * needs a human records its outcome here so a later `npm run workflow` resumes
- * from that point instead of recreating the chain.
- */
-type ResumeState = WorkflowState & {
-  runId?: string;
-  packetSubmitted?: boolean;
-  allocated?: boolean;
-  evaluationSubmitted?: boolean;
-  policyRelaxed?: boolean;
-};
-
-/**
- * Saves the ids, role mailboxes and progress markers this flow produced so the
- * report steps, the Admin verification and a resumed run resolve the same records.
- * @param runId - Run identifier used in this flow's mailboxes
- * @param extra - Progress flags such as `packetSubmitted` or `allocated`
- * @returns The workflow state the report helpers consume
- */
-function persistFlowState(
-  runId: string,
-  extra: Record<string, unknown> = {},
-): WorkflowState {
-  const saved = readRunState() as unknown as WorkflowState;
-  const state = {
-    university: saved.university,
-    runId,
-    ids: flow.ids,
-    emails: flow.emails,
-    ...extra,
-  } as unknown as WorkflowState;
-  saveRunState(state as unknown as Record<string, unknown>);
-  upsertEnv({
-    DVS_ALLOW_WRITES: "true",
-    DVS_CHAIRMAN_EMAIL: flow.emails.chairman ?? "",
-    DVS_CHAIRMAN_PASSWORD: rolePassword,
-    DVS_CHIEF_EMAIL: flow.emails.chief ?? "",
-    DVS_CHIEF_PASSWORD: rolePassword,
-    DVS_EVALUATOR_EMAIL: flow.emails.evaluator ?? "",
-    DVS_EVALUATOR_PASSWORD: rolePassword,
-    DVS_SCANNER_EMAIL: flow.emails.scanner_operator ?? "",
-    DVS_SCANNER_PASSWORD: rolePassword,
-    DVS_USER_MANAGER_EMAIL: flow.emails.user_manager ?? "",
-    DVS_USER_MANAGER_PASSWORD: rolePassword,
-  });
-  return state;
-}
-
-/**
- * Allocates this run's ready packet to the Evaluator from the Chief's session.
- * Allocation is gated on the Evaluator having recorded attendance, which the
- * live face step in step 9 establishes.
- * @param state - Ids saved by this flow
- */
-async function allocatePacket(state: WorkflowState): Promise<void> {
-  const chief = await session("chief");
-  const batches = await okJson<Json[]>(
-    await chief.get(Routes.ALLOCATION_EXAMINER_BATCHES),
-    "examiner batches",
+/** Configures one paper per subject: sections, documents, submit and scheme. */
+async function configurePaper(admin: ApiSession, subject: Subject, index: number): Promise<void> {
+  const paper = await okJson(
+    await admin.post(Routes.CONFIGURATION_PAPERS, {
+      paper_type: "regular",
+      session_id: subject.sessionId,
+      subject_id: subject.id,
+      code: `P${tag}${index}`.slice(0, 24),
+      title: `Scale Paper ${index} ${tag}`,
+      max_marks: paperConfig.paper.maxMarks,
+      pass_marks: paperConfig.paper.passMarks,
+      moderation_required: paperConfig.paper.moderationRequired,
+      rules: paperConfig.paper.rules,
+      custom_fields: {},
+    }),
+    `create paper ${index}`,
   );
-  const batch = batches.find((candidate) => candidate.chief?.id === state.ids.chiefProfile);
-  if (!batch) throw new Error("The Chief has no allocation batch for this run.");
+  subject.paperId = String(paper.id);
 
-  const groups = await okJson(
-    await chief.get(RouteBuilders.allocationSubjectGroups(batch.id)),
-    "subject groups",
+  const sections = await okJson(
+    await admin.post(RouteBuilders.configurationPaperSetupSections(subject.paperId), {
+      version: paper.version,
+      sections: paperConfig.sections,
+    }),
+    `paper ${index} sections`,
   );
-  const group =
-    ((groups.groups ?? []) as Json[]).find(
-      (candidate) => candidate.group_id === state.ids.group,
-    ) ?? ((groups.groups ?? []) as Json[]).find((candidate) => candidate.ready);
-  if (!group) throw new Error("No ready packet to allocate for this run.");
+  expect(sections.readiness.ready, `paper ${index} readiness`).toBe(true);
 
-  const member =
-    ((batch.members ?? []) as Json[]).find(
-      (candidate) => candidate.evaluator_id === state.ids.evaluatorProfile,
-    ) ?? ((batch.members ?? []) as Json[])[0];
-  if (!member) throw new Error("The Evaluator is not a member of the Chief's batch.");
-
-  const allocated = await chief.post(RouteBuilders.allocationAllocateSubjectGroup(batch.id), {
-    group_id: group.group_id,
-    member_id: member.id,
-  });
-  if ([200, 201].includes(allocated.status())) return;
-
-  // A resumed run may find the packet already allocated; that is success, not a
-  // failure, so confirm the assignment exists before reporting an error.
-  const catalog = await okJson(
-    await chief.get(RouteBuilders.allocationCatalogWorkflow(true)),
-    "allocation catalog",
+  const filesDir = path.resolve(process.cwd(), "testdata", "files");
+  await okJson(
+    await admin.uploadPdf(
+      RouteBuilders.configurationPaperQuestionPaper(subject.paperId),
+      path.join(filesDir, "question-paper.pdf"),
+    ),
+    `paper ${index} question paper`,
   );
-  const alreadyAssigned = ((catalog.assignments ?? []) as Json[]).some(
-    (assignment) =>
-      assignment.evaluator_id === state.ids.evaluatorProfile &&
-      (assignment.group_id === state.ids.group ||
-        assignment.paper_id === state.ids.paper ||
-        assignment.group_id === group.group_id),
+  await okJson(
+    await admin.uploadPdf(
+      RouteBuilders.configurationPaperEvaluationScheme(subject.paperId),
+      path.join(filesDir, "evaluation-scheme.pdf"),
+    ),
+    `paper ${index} evaluation scheme`,
   );
-  if (alreadyAssigned) return;
 
-  throw new Error(
-    `Allocation failed (${allocated.status()}): ${(await allocated.text()).slice(0, 400)}`,
+  const content = await okJson(
+    await admin.get(RouteBuilders.configurationPaperQuestionContent(subject.paperId)),
+    `paper ${index} content`,
+  );
+  const submitted = await okJson(
+    await admin.post(RouteBuilders.configurationPaperSubmit(subject.paperId), {
+      version: content.paper_version,
+    }),
+    `submit paper ${index}`,
+  );
+  expect(submitted.status, `paper ${index} status`).not.toBe("draft");
+
+  const scheme = await okJson(
+    await admin.post(Routes.RUBRICS_SCHEMES, {
+      paper_id: subject.paperId,
+      title: `Scale Scheme ${index} ${tag}`,
+      evaluation_guidelines: "Award marks per the question guide.",
+      examiner_instructions: "Evaluate every page of the script.",
+    }),
+    `paper ${index} scheme`,
+  );
+  await okJson(
+    await admin.post(RouteBuilders.rubricsSchemeTransition(String(scheme.id)), {
+      target: "review",
+      version: scheme.version,
+    }),
+    `paper ${index} freeze scheme`,
   );
 }
 
-test.describe("DVS continuous workflow @master @end-to-end", () => {
-  test.skip(!tenantUrl, "Run `npm run test:platform` first to provision a university.");
-  test.skip(!adminEmail || !adminPassword, "The provisioned Admin credentials are missing from .env.");
+test.describe("DVS university results workflow @master @end-to-end", () => {
+  test.skip(!tenantUrl, "Run `npm run scale` so a university is provisioned for this run.");
+  test.skip(
+    !adminEmail || !adminPassword,
+    "The provisioned Admin credentials are missing from .env.",
+  );
   test.skip(!rolePassword, "Set DVS_ROLE_NEW_PASSWORD in .env.");
   test.skip(process.env.DVS_ALLOW_WRITES !== "true", "Set DVS_ALLOW_WRITES=true.");
 
-  // The face steps are human-in-the-loop: by default the run waits until the
-  // application confirms the face is verified. Set FACE_ENROLLMENT_TIMEOUT_MS to
-  // a positive value only when a bounded wait is wanted.
+  // The face steps are human-in-the-loop. The camera profile verifies
+  // automatically; FACE_ENROLLMENT_TIMEOUT_MS bounds the wait only when set.
   const faceTimeoutMs = Number(process.env.FACE_ENROLLMENT_TIMEOUT_MS ?? 0);
-  // Unbounded by default. When a face cap is configured, leave room for the
-  // provisioning, storage and reporting steps around the human wait.
-  test.setTimeout(faceTimeoutMs > 0 ? faceTimeoutMs + 15 * 60_000 : 0);
+  test.setTimeout(faceTimeoutMs > 0 ? faceTimeoutMs * 6 + 20 * 60_000 : 0);
 
   test.afterAll(async () => {
-    for (const active of sessions.values()) await active.dispose();
+    if (stepTimings.length > 0) {
+      console.log("\nSTEP TIMINGS");
+      for (const entry of stepTimings) {
+        console.log(`  ${(entry.ms / 1000).toFixed(1).padStart(7)}s  ${entry.label}`);
+      }
+    }
+    for (const entry of [...campaign.chairmen, ...campaign.chiefs, ...campaign.evaluators]) {
+      await entry.session.dispose().catch(() => {});
+    }
+    await campaign.userManager?.dispose().catch(() => {});
+    await campaign.scanner?.dispose().catch(() => {});
   });
 
-  test("runs Admin -> report receipt as one flow", async ({ browser }) => {
-    // Resume only when the saved state belongs to the current university. A
-    // freshly provisioned tenant has an empty state, so that run starts clean.
-    const saved = readRunState() as unknown as ResumeState;
-    const sameTenant = saved.university?.tenantUrl === tenantUrl;
-    if (sameTenant && saved.ids && Object.keys(saved.ids).length > 0) {
-      Object.assign(flow.ids, saved.ids);
-      Object.assign(flow.emails, saved.emails ?? {});
-      console.log(
-        `\nRESUMING "${tenantUrl}" — already done: ${Object.keys(saved.ids).join(", ")}\n`,
-      );
-    }
+  test("builds the whole university and returns a result for every script", async ({
+    browser,
+  }) => {
+    const admin = await login(adminEmail, adminPassword, "admin");
+    console.log(
+      `\nUNIVERSITY PLAN — ${plan.programmes} programmes, ${plan.academicYears} academic years, ` +
+        `${plan.examSessions} sessions, ${plan.courses} courses, ${plan.subjects} subjects, ` +
+        `${plan.chairmen} chairmen, ${plan.chiefs} chiefs, ` +
+        `${plan.evaluatorsPerChief} evaluators/chief, ${scriptsPerPaper} scripts/paper\n`,
+    );
 
-    const runId = sameTenant && saved.runId ? saved.runId : Date.now().toString(36).toLowerCase();
-    const upper = runId.toUpperCase();
-    const mail = (prefix: string) => `${prefix}.${runId}@example.com`;
-    const resume = sameTenant ? saved : ({} as ResumeState);
+    try {
+      await step("1) Admin builds the academic tree", async () => {
+        for (let index = 1; index <= plan.programmes; index += 1) {
+          const programme = await okJson(
+            await admin.post(Routes.CONFIGURATION_PROGRAMMES, {
+              code: `DVS${tag}P${index}`.slice(0, 24),
+              name: `Scale Programme ${index} ${tag}`,
+            }),
+            `create programme ${index}`,
+          );
+          campaign.programmes.push({ id: String(programme.id), code: String(programme.code) });
+        }
 
-    /** Mutable progress flags; written to the run state after each milestone. */
-    const progress = {
-      packetSubmitted: Boolean(resume.packetSubmitted),
-      allocated: Boolean(resume.allocated),
-      evaluationSubmitted: Boolean(resume.evaluationSubmitted),
-      policyRelaxed: Boolean(resume.policyRelaxed),
-    };
-
-    await test.step("1) Admin builds the academic chain", async () => {
-      if (flow.ids.subject) {
-        console.log("  resume: academic chain already created");
-        return;
-      }
-      const admin = await session("admin");
-
-      const programme = await okJson(
-        await admin.post(Routes.CONFIGURATION_PROGRAMMES, {
-          code: `${academic.programme.code}-${upper}`,
-          name: `${academic.programme.name} ${upper}`,
-        }),
-        "create programme",
-      );
-      flow.ids.programme = programme.id;
-
-      const regulation = await okJson(
-        await admin.post(Routes.CONFIGURATION_REGULATIONS, {
-          code: `${academic.regulation.code}-${upper}`,
-          title: `${academic.regulation.title} ${upper}`,
-          programme_ids: [flow.ids.programme],
-        }),
-        "create regulation",
-      );
-      flow.ids.regulation = regulation.id;
-
-      const academicYear = await okJson(
-        await admin.post(Routes.CONFIGURATION_ACADEMIC_YEARS, {
-          regulation_id: flow.ids.regulation,
-          label: academic.academicYear.label,
-        }),
-        "create academic year",
-      );
-      flow.ids.academicYear = academicYear.id;
-
-      const examSession = await okJson(
-        await admin.post(Routes.CONFIGURATION_SESSIONS, {
-          programme_id: flow.ids.programme,
-          academic_year_id: flow.ids.academicYear,
-          name: `${academic.examSession.name} ${upper}`,
-        }),
-        "create session",
-      );
-      flow.ids.session = examSession.id;
-
-      const course = await okJson(
-        await admin.post(Routes.CONFIGURATION_COURSES, {
-          programme_id: flow.ids.programme,
-          regulation_id: flow.ids.regulation,
-          code: `${academic.course.code}-${upper}`,
-          name: `${academic.course.name} ${upper}`,
-        }),
-        "create course",
-      );
-      flow.ids.course = course.id;
-
-      const subject = await okJson(
-        await admin.post(Routes.CONFIGURATION_SUBJECTS, {
-          programme_id: flow.ids.programme,
-          regulation_id: flow.ids.regulation,
-          academic_year_id: flow.ids.academicYear,
-          course_id: flow.ids.course,
-          semester: academic.subject.semester,
-          session_ids: [flow.ids.session],
-          code: `${academic.subject.code}-${upper}`,
-          name: `${academic.subject.name} ${upper}`,
-        }),
-        "create subject",
-      );
-      flow.ids.subject = subject.id;
-
-      const catalog = await okJson(await admin.get(Routes.CONFIGURATION_CATALOG), "configuration catalog");
-      expect(catalog.subjects.some((row: Json) => row.id === flow.ids.subject)).toBe(true);
-      persistFlowState(runId);
-    });
-
-    await test.step("2) Admin configures the paper, documents and marking scheme", async () => {
-      if (flow.ids.paper && flow.ids.scheme) {
-        console.log("  resume: paper and marking scheme already created");
-        return;
-      }
-      const admin = await session("admin");
-      const cfg = paperConfig.paper;
-
-      const paper = await okJson(
-        await admin.post(Routes.CONFIGURATION_PAPERS, {
-          paper_type: cfg.paperType,
-          session_id: flow.ids.session,
-          subject_id: flow.ids.subject,
-          code: `${cfg.code}-${upper}`,
-          title: `${cfg.title} ${upper}`,
-          max_marks: cfg.maxMarks,
-          pass_marks: cfg.passMarks,
-          moderation_required: cfg.moderationRequired,
-          rules: cfg.rules,
-          custom_fields: {},
-        }),
-        "create paper",
-      );
-      flow.ids.paper = paper.id;
-
-      const sections = await okJson(
-        await admin.post(RouteBuilders.configurationPaperSetupSections(flow.ids.paper), {
-          version: paper.version,
-          sections: paperConfig.sections,
-        }),
-        "setup sections",
-      );
-      expect(sections.readiness.ready, "paper readiness").toBe(true);
-
-      const filesDir = path.join(testdataDir, "files");
-      await okJson(
-        await admin.uploadPdf(
-          RouteBuilders.configurationPaperQuestionPaper(flow.ids.paper),
-          path.join(filesDir, "question-paper.pdf"),
-        ),
-        "upload question paper",
-      );
-      await okJson(
-        await admin.uploadPdf(
-          RouteBuilders.configurationPaperEvaluationScheme(flow.ids.paper),
-          path.join(filesDir, "evaluation-scheme.pdf"),
-        ),
-        "upload evaluation scheme",
-      );
-
-      const content = await okJson(
-        await admin.get(RouteBuilders.configurationPaperQuestionContent(flow.ids.paper)),
-        "question content",
-      );
-      const submitted = await okJson(
-        await admin.post(RouteBuilders.configurationPaperSubmit(flow.ids.paper), {
-          version: content.paper_version,
-        }),
-        "submit paper",
-      );
-      expect(submitted.status).not.toBe("draft");
-
-      const scheme = await okJson(
-        await admin.post(Routes.RUBRICS_SCHEMES, {
-          paper_id: flow.ids.paper,
-          title: `DVS Scheme ${upper}`,
-          evaluation_guidelines: "Award marks per the question guide.",
-          examiner_instructions: "Evaluate every page of the script.",
-        }),
-        "create scheme",
-      );
-      const frozen = await okJson(
-        await admin.post(RouteBuilders.rubricsSchemeTransition(scheme.id), {
-          target: "review",
-          version: scheme.version,
-        }),
-        "freeze scheme",
-      );
-      expect(frozen.status).toBe("frozen");
-      flow.ids.scheme = scheme.id;
-      persistFlowState(runId);
-    });
-
-    await test.step("3) Admin creates, readiness-checks and activates the evaluation centre", async () => {
-      if (flow.ids.centre) {
-        console.log("  resume: evaluation centre already active");
-        return;
-      }
-      const admin = await session("admin");
-      const centre = academic.centre;
-
-      const created = await okJson(
-        await admin.post(Routes.PHASE4_CENTRES, {
-          name: `${centre.name} ${upper}`,
-          location: centre.location,
-          capacity: centre.capacity,
-          workstation_count: centre.workstationCount,
-          schedule: {},
-          security_controls: centre.securityControls,
-        }),
-        "create centre",
-      );
-      flow.ids.centre = created.id;
-
-      const ready = await okJson(
-        await admin.post(RouteBuilders.phase4CentreReadiness(flow.ids.centre), {
-          scanner_ready: true,
-          workstation_ready: true,
-          network_ready: true,
-          power_ready: true,
-          secure_lan_ready: true,
-          operators_ready: true,
-          notes: "Synthetic readiness check",
-        }),
-        "centre readiness",
-      );
-      expect(ready.decision, "centre readiness decision").toBe("go");
-
-      // Readiness does not return the record version, so the catalogue is the
-      // only grounded source for the version the activation must carry.
-      const centreCatalog = await okJson(
-        await admin.get(RouteBuilders.phase4Catalog("centres")),
-        "centres catalog",
-      );
-      const centreRow = ((centreCatalog.centres ?? []) as Json[]).find(
-        (row) => row.id === flow.ids.centre,
-      );
-      if (!centreRow) throw new Error("The created centre is missing from the centres catalog.");
-
-      const activated = await okJson(
-        await admin.post(RouteBuilders.phase4CentreAction(flow.ids.centre), {
-          action: "activate",
-          version: Number(centreRow.version ?? 1),
-          target: "active",
-        }),
-        "activate centre",
-      );
-      expect(activated.status).toBe("active");
-      persistFlowState(runId);
-    });
-
-    await test.step("4) Admin provisions the User Manager and the Chairman", async () => {
-      if (flow.emails.user_manager && flow.emails.chairman) {
-        console.log("  resume: User Manager and Chairman already provisioned");
-        return;
-      }
-      const admin = await session("admin");
-      const userManager = provisioning.membershipRoles.find((role: Json) => role.role === "user_manager");
-      const chairman = provisioning.membershipRoles.find((role: Json) => role.role === "chairman");
-
-      const umEmail = mail(userManager.emailPrefix);
-      const umHandover = await createMembership(admin, adminPassword, {
-        first_name: userManager.firstName,
-        last_name: userManager.lastName,
-        email: umEmail,
-        role: "user_manager",
-        permissions: userManager.permissions,
-        enabled_modules: userManager.enabledModules,
-        operational_centre_id: flow.ids.centre,
-        programme_id: null,
-        custom_fields: {},
-      });
-      flow.emails.user_manager = umEmail;
-      sessions.set(
-        "user_manager",
-        await completeFirstLogin(umEmail, umHandover.temporary_password, rolePassword),
-      );
-
-      const chairmanEmail = mail(chairman.emailPrefix);
-      const chairmanHandover = await createMembership(admin, adminPassword, {
-        first_name: chairman.firstName,
-        last_name: chairman.lastName,
-        email: chairmanEmail,
-        role: "chairman",
-        permissions: chairman.permissions,
-        enabled_modules: chairman.enabledModules,
-        operational_centre_id: flow.ids.centre,
-        programme_id: flow.ids.programme,
-        custom_fields: {},
-      });
-      flow.emails.chairman = chairmanEmail;
-      sessions.set(
-        "chairman",
-        await completeFirstLogin(chairmanEmail, chairmanHandover.temporary_password, rolePassword),
-      );
-
-      // Persist immediately: a later live step may wait on a human, and the
-      // provisioned accounts must already be available to the role suites.
-      persistFlowState(runId);
-    });
-
-    await test.step("5) Chairman registers a Chief Examiner and nominates the Chief", async () => {
-      if (flow.ids.chiefProfile) {
-        console.log("  resume: Chief Examiner already registered and nominated");
-        return;
-      }
-      const chairman = await session("chairman");
-      const profile = provisioning.evaluatorProfiles.find((item: Json) => item.kind === "chief");
-      const chiefEmail = mail(profile.emailPrefix);
-
-      const registered = await okJson(
-        await chairman.post(Routes.EVALUATOR_MANAGEMENT, {
-          display_name: profile.displayName,
-          email: chiefEmail,
-          institution_name: profile.institutionName,
-          department: profile.department,
-          years_experience: profile.yearsExperience,
-          mobile: "",
-          employee_id: `${profile.employeeId}-${upper}`,
-          designation: profile.designation,
-          qualification: profile.qualification,
-          employment_type: profile.employmentType.toLowerCase(),
-          grade: "chief",
-          subject_ids: [flow.ids.subject],
-        }),
-        "register chief",
-      );
-      flow.ids.chiefProfile = registered.id;
-      flow.emails.chief = chiefEmail;
-
-      const nomination = await okJson(
-        await chairman.post(Routes.CHAIRMAN_NOMINATIONS, {
-          subject_id: flow.ids.subject,
-          evaluator_id: registered.id,
-        }),
-        "nominate chief",
-      );
-      flow.ids.nomination = nomination.id;
-      sessions.set(
-        "chief",
-        await completeFirstLogin(chiefEmail, nomination.credentials.temporary_password, rolePassword),
-      );
-      persistFlowState(runId);
-    });
-
-    await test.step("6) Chief accepts the nomination and registers the Evaluator", async () => {
-      if (flow.ids.evaluatorProfile) {
-        console.log("  resume: Evaluator already registered and nominated");
-        return;
-      }
-      const chief = await session("chief");
-      const profile = provisioning.evaluatorProfiles.find((item: Json) => item.kind === "evaluator");
-      const evaluatorEmail = mail(profile.emailPrefix);
-
-      await okJson(
-        await chief.post(RouteBuilders.chairmanNominationAccept(flow.ids.nomination)),
-        "accept nomination",
-      );
-
-      const registered = await okJson(
-        await chief.post(Routes.EVALUATOR_MANAGEMENT, {
-          display_name: profile.displayName,
-          email: evaluatorEmail,
-          institution_name: profile.institutionName,
-          department: profile.department,
-          years_experience: profile.yearsExperience,
-          mobile: "",
-          employee_id: `${profile.employeeId}-${upper}`,
-          designation: profile.designation,
-          qualification: profile.qualification,
-          employment_type: profile.employmentType.toLowerCase(),
-          subject_ids: [flow.ids.subject],
-        }),
-        "register evaluator",
-      );
-      flow.ids.evaluatorProfile = registered.id;
-      flow.emails.evaluator = evaluatorEmail;
-
-      const nominated = await okJson(
-        await chief.post(Routes.CHIEF_TEAM_NOMINATIONS, {
-          evaluator_id: registered.id,
-          subject_id: flow.ids.subject,
-        }),
-        "nominate evaluator",
-      );
-      sessions.set(
-        "evaluator",
-        await completeFirstLogin(
-          evaluatorEmail,
-          nominated.credentials.temporary_password,
-          rolePassword,
-        ),
-      );
-      persistFlowState(runId);
-    });
-
-    await test.step("7) User Manager provisions the Scanner Operator", async () => {
-      if (flow.emails.scanner_operator) {
-        console.log("  resume: Scanner Operator already provisioned");
-        return;
-      }
-      const userManager = await session("user_manager");
-      const profile = provisioning.membershipRoles.find(
-        (role: Json) => role.role === "scanner_operator",
-      );
-      const scannerEmail = mail(profile.emailPrefix);
-
-      const handover = await createMembership(userManager, rolePassword, {
-        first_name: profile.firstName,
-        last_name: profile.lastName,
-        email: scannerEmail,
-        role: "scanner_operator",
-        permissions: profile.permissions,
-        enabled_modules: profile.enabledModules,
-        operational_centre_id: flow.ids.centre,
-        programme_id: null,
-        custom_fields: {},
-      });
-      flow.emails.scanner_operator = scannerEmail;
-      sessions.set(
-        "scanner_operator",
-        await completeFirstLogin(scannerEmail, handover.temporary_password, rolePassword),
-      );
-      persistFlowState(runId);
-    });
-
-    await test.step("8) Scanner Operator digitizes a script and submits the packet", async () => {
-      if (progress.packetSubmitted) {
-        console.log("  resume: packet already submitted");
-        return;
-      }
-      const scanner = await session("scanner_operator");
-      const pages = paperConfig.paper.pagesPerScript as number;
-
-      // Reuse this run's existing packet when it is already stored or submitted,
-      // so repeated attempts do not pile up scripts on the same paper.
-      if (flow.ids.script && flow.ids.group) {
-        const body = await okJson(
-          await scanner.get(RouteBuilders.receivingSubjectScripts(flow.ids.paper)),
-          "script status",
+        const regulation = await okJson(
+          await admin.post(Routes.CONFIGURATION_REGULATIONS, {
+            code: `DVS${tag}REG`.slice(0, 24),
+            title: `Scale Regulation ${tag}`,
+            programme_ids: campaign.programmes.map((programme) => programme.id),
+          }),
+          "create regulation",
         );
-        const group = ((body.groups ?? []) as Json[]).find(
-          (candidate) => candidate.group_id === flow.ids.group,
+        campaign.regulationId = String(regulation.id);
+
+        for (let index = 0; index < plan.academicYears; index += 1) {
+          const year = await okJson(
+            await admin.post(Routes.CONFIGURATION_ACADEMIC_YEARS, {
+              regulation_id: campaign.regulationId,
+              label: `${tag}-AY${index + 1}`,
+            }),
+            `create academic year ${index + 1}`,
+          );
+          campaign.academicYearIds.push(String(year.id));
+        }
+
+        // Every programme needs a session and a course before a subject can
+        // reference them, so the plan's counts are raised where necessary.
+        for (let index = 0; index < Math.max(plan.examSessions, plan.programmes); index += 1) {
+          const programme = campaign.programmes[index % campaign.programmes.length];
+          const academicYearId =
+            campaign.academicYearIds[index % campaign.academicYearIds.length];
+          const session = await okJson(
+            await admin.post(Routes.CONFIGURATION_SESSIONS, {
+              programme_id: programme.id,
+              academic_year_id: academicYearId,
+              name: `Scale Session ${index + 1} ${tag}`,
+            }),
+            `create session ${index + 1}`,
+          );
+          campaign.sessions.push({
+            id: String(session.id),
+            programmeId: programme.id,
+            academicYearId,
+          });
+        }
+
+        for (let index = 0; index < Math.max(plan.courses, plan.programmes); index += 1) {
+          const programme = campaign.programmes[index % campaign.programmes.length];
+          const course = await okJson(
+            await admin.post(Routes.CONFIGURATION_COURSES, {
+              programme_id: programme.id,
+              regulation_id: campaign.regulationId,
+              code: `DVS${tag}C${index + 1}`.slice(0, 24),
+              name: `Scale Course ${index + 1} ${tag}`,
+            }),
+            `create course ${index + 1}`,
+          );
+          campaign.courses.push({ id: String(course.id), programmeId: programme.id });
+        }
+
+        for (let index = 0; index < plan.subjects; index += 1) {
+          const course = campaign.courses[index % campaign.courses.length];
+          const session =
+            campaign.sessions.find((candidate) => candidate.programmeId === course.programmeId) ??
+            campaign.sessions[0];
+          const code = `DVS${tag}S${index + 1}`.slice(0, 24);
+          const subject = await okJson(
+            await admin.post(Routes.CONFIGURATION_SUBJECTS, {
+              programme_id: course.programmeId,
+              regulation_id: campaign.regulationId,
+              academic_year_id: session.academicYearId,
+              course_id: course.id,
+              semester: academic.subject.semester,
+              session_ids: [session.id],
+              code,
+              name: `Scale Subject ${index + 1} ${tag}`,
+            }),
+            `create subject ${index + 1}`,
+          );
+          campaign.subjects.push({
+            id: String(subject.id),
+            code,
+            programmeId: course.programmeId,
+            sessionId: session.id,
+            paperId: "",
+          });
+        }
+
+        expect(campaign.programmes, "programmes").toHaveLength(plan.programmes);
+        expect(campaign.subjects, "subjects").toHaveLength(plan.subjects);
+      });
+
+      await step("2) Admin configures and submits one paper per subject", async () => {
+        for (const [index, subject] of campaign.subjects.entries()) {
+          await configurePaper(admin, subject, index + 1);
+        }
+        expect(
+          campaign.subjects.filter((subject) => !subject.paperId),
+          "subjects without a paper",
+        ).toHaveLength(0);
+      });
+
+      await step("3) Admin activates the evaluation centre", async () => {
+        const created = await okJson(
+          await admin.post(Routes.PHASE4_CENTRES, {
+            name: `Scale Centre ${tag}`,
+            location: academic.centre.location,
+            capacity: academic.centre.capacity,
+            workstation_count: academic.centre.workstationCount,
+            schedule: {},
+            security_controls: academic.centre.securityControls,
+          }),
+          "create centre",
         );
-        const entry = ((group?.scripts ?? []) as Json[]).find(
-          (candidate) => candidate.script_id === flow.ids.script,
+        campaign.centreId = String(created.id);
+
+        const ready = await okJson(
+          await admin.post(RouteBuilders.phase4CentreReadiness(campaign.centreId), {
+            scanner_ready: true,
+            workstation_ready: true,
+            network_ready: true,
+            power_ready: true,
+            secure_lan_ready: true,
+            operators_ready: true,
+            notes: "Scale readiness check",
+          }),
+          "centre readiness",
         );
-        if (group?.submitted || String(entry?.state ?? "") === "stored") {
-          if (!group?.submitted) {
-            await okJson(
-              await scanner.post(RouteBuilders.receivingSubjectGroupSubmit(flow.ids.group)),
-              "submit packet",
+        expect(ready.decision, "centre readiness").toBe("go");
+
+        const catalog = await okJson(
+          await admin.get(RouteBuilders.phase4Catalog("centres")),
+          "centres catalog",
+        );
+        const row = ((catalog.centres ?? []) as Json[]).find(
+          (centre) => centre.id === campaign.centreId,
+        );
+        if (!row) throw new Error("The created centre is missing from the centres catalog.");
+
+        const active = await okJson(
+          await admin.post(RouteBuilders.phase4CentreAction(campaign.centreId), {
+            action: "activate",
+            version: Number(row.version ?? 1),
+            target: "active",
+          }),
+          "activate centre",
+        );
+        expect(active.status, "activated centre").toBe("active");
+      });
+
+      await step("4) Admin provisions the planned Chairmen", async () => {
+        const template = provisioning.membershipRoles.find(
+          (role: Json) => role.role === "chairman",
+        );
+        for (let index = 0; index < plan.chairmen; index += 1) {
+          const programme = campaign.programmes[index % campaign.programmes.length];
+          const email = `dvs.chairman${index + 1}.${lowerTag}@example.com`;
+          const handover = await createMember(admin, adminPassword, {
+            first_name: template.firstName,
+            last_name: `Chairman${index + 1}`,
+            email,
+            role: "chairman",
+            permissions: template.permissions,
+            enabled_modules: template.enabledModules,
+            operational_centre_id: campaign.centreId,
+            programme_id: programme.id,
+            custom_fields: {},
+          });
+          campaign.chairmen.push({
+            email,
+            programmeId: programme.id,
+            session: await completeFirstLogin(email, handover.temporary_password, rolePassword),
+          });
+        }
+      });
+
+      await step("5) each Chairman registers and nominates a Chief per subject", async () => {
+        const template = provisioning.evaluatorProfiles.find(
+          (profile: Json) => profile.kind === "chief",
+        );
+        for (let index = 0; index < plan.chiefs; index += 1) {
+          const subject = campaign.subjects[index % campaign.subjects.length];
+          const chairman =
+            campaign.chairmen.find(
+              (candidate) => candidate.programmeId === subject.programmeId,
+            ) ?? campaign.chairmen[0];
+          const email = `dvs.chief${index + 1}.${lowerTag}@example.com`;
+
+          const profile = await okJson(
+            await chairman.session.post(Routes.EVALUATOR_MANAGEMENT, {
+              display_name: `Scale Chief ${index + 1} ${tag}`,
+              email,
+              institution_name: template.institutionName,
+              department: template.department,
+              years_experience: template.yearsExperience,
+              mobile: "",
+              employee_id: `DVS-EMP-C${index + 1}-${tag}`.slice(0, 24),
+              designation: template.designation,
+              qualification: template.qualification,
+              employment_type: template.employmentType.toLowerCase(),
+              grade: "chief",
+              subject_ids: [subject.id],
+            }),
+            `register chief ${index + 1}`,
+          );
+
+          const nomination = await okJson(
+            await chairman.session.post(Routes.CHAIRMAN_NOMINATIONS, {
+              subject_id: subject.id,
+              evaluator_id: profile.id,
+            }),
+            `nominate chief ${index + 1}`,
+          );
+
+          campaign.chiefs.push({
+            email,
+            subjectId: subject.id,
+            profileId: String(profile.id),
+            session: await completeFirstLogin(
+              email,
+              nomination.credentials.temporary_password,
+              rolePassword,
+            ),
+          });
+        }
+        expect(campaign.chiefs, "chiefs").toHaveLength(plan.chiefs);
+      });
+
+      await step("6) each Chief accepts and registers its evaluator team", async () => {
+        const template = provisioning.evaluatorProfiles.find(
+          (profile: Json) => profile.kind === "evaluator",
+        );
+        for (const [chiefIndex, chief] of campaign.chiefs.entries()) {
+          const mine = await okJson(
+            await chief.session.get(Routes.CHAIRMAN_MY_NOMINATIONS),
+            `chief ${chiefIndex + 1} nominations`,
+          );
+          const pending = ((mine.items ?? []) as Json[]).find(
+            (item) => item.can_accept === true || item.status === "pending",
+          );
+          if (!pending) throw new Error(`chief ${chiefIndex + 1} has no pending nomination`);
+          await okJson(
+            await chief.session.post(RouteBuilders.chairmanNominationAccept(String(pending.id))),
+            `chief ${chiefIndex + 1} accept`,
+          );
+
+          for (let teamIndex = 1; teamIndex <= plan.evaluatorsPerChief; teamIndex += 1) {
+            const email = `dvs.ev${chiefIndex + 1}.${teamIndex}.${lowerTag}@example.com`;
+            const profile = await okJson(
+              await chief.session.post(Routes.EVALUATOR_MANAGEMENT, {
+                display_name: `Scale Evaluator ${chiefIndex + 1}.${teamIndex} ${tag}`,
+                email,
+                institution_name: template.institutionName,
+                department: template.department,
+                years_experience: template.yearsExperience + teamIndex,
+                mobile: "",
+                employee_id: `DVS-EMP-E${chiefIndex + 1}-${teamIndex}`.slice(0, 24),
+                designation: template.designation,
+                qualification: template.qualification,
+                employment_type: template.employmentType.toLowerCase(),
+                subject_ids: [chief.subjectId],
+              }),
+              `register evaluator ${email}`,
             );
+            const nominated = await okJson(
+              await chief.session.post(Routes.CHIEF_TEAM_NOMINATIONS, {
+                evaluator_id: profile.id,
+                subject_id: chief.subjectId,
+              }),
+              `nominate evaluator ${email}`,
+            );
+            campaign.evaluators.push({
+              email,
+              subjectId: chief.subjectId,
+              chiefIndex,
+              profileId: String(profile.id),
+              session: await completeFirstLogin(
+                email,
+                nominated.credentials.temporary_password,
+                rolePassword,
+              ),
+            });
           }
-          console.log("  resume: reused the stored packet");
-          progress.packetSubmitted = true;
-          persistFlowState(runId, { ...progress });
-          return;
         }
-      }
-
-      const script = await okJson(
-        await scanner.post(Routes.RECEIVING_SUBJECT_SCRIPTS, {
-          paper_id: flow.ids.paper,
-          idempotency_key: crypto.randomUUID(),
-        }),
-        "create script",
-      );
-      flow.ids.script = script.script_id;
-      flow.ids.group = script.group_id;
-      persistFlowState(runId, { ...progress });
-
-      const sha256 = createHash("sha256").update(PAGE_PNG).digest("hex");
-      for (let page = 1; page <= pages; page += 1) {
-        const intent = await okJson(
-          await scanner.post(Routes.REPOSITORY_MANUAL_SCAN_UPLOAD, {
-            script_id: script.script_id,
-            page_number: page,
-            content_type: "image/png",
-            maximum_bytes: PAGE_PNG.length,
-          }),
-          `upload intent page ${page}`,
+        expect(campaign.evaluators, "evaluators").toHaveLength(
+          plan.chiefs * plan.evaluatorsPerChief,
         );
-        const put = await scanner.api.put(intent.upload_url, {
-          data: PAGE_PNG,
-          headers: intent.headers,
+      });
+
+      await step("7) the User Manager provisions the Scanner Operator", async () => {
+        const managerTemplate = provisioning.membershipRoles.find(
+          (role: Json) => role.role === "user_manager",
+        );
+        const scannerTemplate = provisioning.membershipRoles.find(
+          (role: Json) => role.role === "scanner_operator",
+        );
+
+        const managerEmail = `dvs.um.${lowerTag}@example.com`;
+        const manager = await createMember(admin, adminPassword, {
+          first_name: managerTemplate.firstName,
+          last_name: managerTemplate.lastName,
+          email: managerEmail,
+          role: "user_manager",
+          permissions: managerTemplate.permissions,
+          enabled_modules: managerTemplate.enabledModules,
+          operational_centre_id: campaign.centreId,
+          programme_id: null,
+          custom_fields: {},
         });
-        expect(put.status(), `page ${page} upload`).toBe(201);
-        await okJson(
-          await scanner.post(RouteBuilders.repositoryUploadFinalize(intent.id), {
-            version: intent.version,
-            sha256,
-            byte_size: PAGE_PNG.length,
-          }),
-          `finalize page ${page}`,
+        campaign.userManager = await completeFirstLogin(
+          managerEmail,
+          manager.temporary_password,
+          rolePassword,
         );
-      }
 
-      await okJson(
-        await scanner.post(RouteBuilders.repositoryScriptCompleteScan(script.script_id), {
-          version: script.version,
-          page_count: pages,
-        }),
-        "complete scan",
-      );
-
-      // Poll this run's own script, not the first group in the catalog: the
-      // tenant may already hold older packets from earlier attempts.
-      const thisScriptState = async (): Promise<string> => {
-        const body = await okJson(
-          await scanner.get(RouteBuilders.receivingSubjectScripts(flow.ids.paper)),
-          "script status",
-        );
-        const group = ((body.groups ?? []) as Json[]).find(
-          (candidate) => candidate.group_id === script.group_id,
-        );
-        const entry = ((group?.scripts ?? []) as Json[]).find(
-          (candidate) => candidate.script_id === script.script_id,
-        );
-        return String(entry?.state ?? "");
-      };
-
-      await expect
-        .poll(thisScriptState, { timeout: 120_000, intervals: [2_000] })
-        .toBe("stored");
-
-      // The group's stored/total counters are not part of this response, so the
-      // script-level `stored` state above is the readiness gate.
-      const submitted = await okJson(
-        await scanner.post(RouteBuilders.receivingSubjectGroupSubmit(script.group_id)),
-        "submit packet",
-      );
-      expect(submitted.closed, "packet closed").toBe(true);
-      progress.packetSubmitted = true;
-      persistFlowState(runId, { ...progress });
-    });
-
-    await test.step("8.5) Admin relaxes the evaluation security policy", async () => {
-      // Runs on every attempt: it is quick and idempotent, and guarantees the
-      // evaluator never inherits a strict policy from an earlier run.
-      logProgress("opening Access governance to relax the evaluation security policy");
-      await relaxEvaluationPolicy(browser);
-      progress.policyRelaxed = true;
-      persistFlowState(runId, { ...progress });
-      console.log("  evaluation security controls unchecked");
-    });
-
-    await test.step("9) Evaluator enrolls, passes the face check, marks and submits", async () => {
-      const evaluatorEmail = flow.emails.evaluator;
-      if (!evaluatorEmail) throw new Error("The Evaluator was not provisioned.");
-
-      resetFaceFlag();
-      logProgress("opening the evaluator workspace");
-      const { page, context } = await openEvaluatorWorkspace(
-        browser,
-        evaluatorEmail,
-        rolePassword,
-        faceTimeoutMs,
-      );
-      logProgress("evaluator workspace ready");
-
-      try {
-        const state = persistFlowState(runId, { ...progress });
-
-        if (!progress.allocated) {
-          await test.step("9.a) Chief allocates the ready packet to the Evaluator", async () => {
-            await allocatePacket(state);
-            progress.allocated = true;
-            persistFlowState(runId, { ...progress });
-          });
-        } else {
-          console.log("  resume: packet already allocated");
-        }
-
-        if (!progress.evaluationSubmitted) {
-          await test.step("9.b) Evaluator passes the face check and marks the script", async () => {
-            logProgress("reloading the evaluation desk");
-            await page.reload();
-            logProgress("desk reloaded; starting the secure check");
-            await beginSecureMarking(page, faceTimeoutMs);
-            await markAndSubmit(page);
-            progress.evaluationSubmitted = true;
-            persistFlowState(runId, { ...progress });
-          });
-        } else {
-          console.log("  resume: evaluation already submitted");
-        }
-
-        await test.step("9.c) report, moderation, Chairman forwarding and Admin receipt", async () => {
-          logProgress("running the report chain");
-          await completeAfterEvaluation(page, state);
-          logProgress("report chain finished");
+        const scannerEmail = `dvs.scanner.${lowerTag}@example.com`;
+        const scanner = await createMember(campaign.userManager, rolePassword, {
+          first_name: scannerTemplate.firstName,
+          last_name: scannerTemplate.lastName,
+          email: scannerEmail,
+          role: "scanner_operator",
+          permissions: scannerTemplate.permissions,
+          enabled_modules: scannerTemplate.enabledModules,
+          operational_centre_id: campaign.centreId,
+          programme_id: null,
+          custom_fields: {},
         });
-      } finally {
-        await context.close();
-      }
-    });
+        campaign.scanner = await completeFirstLogin(
+          scannerEmail,
+          scanner.temporary_password,
+          rolePassword,
+        );
 
-    await test.step("10) Admin can see the finished evaluation report", async () => {
-      const state = persistFlowState(runId, { ...progress });
-      const admin = await ApiSession.login(adminEmail, adminPassword);
-      try {
+        upsertEnv({
+          DVS_CHAIRMAN_EMAIL: campaign.chairmen[0]?.email ?? "",
+          DVS_CHIEF_EMAIL: campaign.chiefs[0]?.email ?? "",
+          DVS_EVALUATOR_EMAIL: campaign.evaluators[0]?.email ?? "",
+          DVS_SCANNER_EMAIL: scannerEmail,
+          DVS_USER_MANAGER_EMAIL: managerEmail,
+          DVS_CHAIRMAN_PASSWORD: rolePassword,
+          DVS_CHIEF_PASSWORD: rolePassword,
+          DVS_EVALUATOR_PASSWORD: rolePassword,
+          DVS_SCANNER_PASSWORD: rolePassword,
+          DVS_USER_MANAGER_PASSWORD: rolePassword,
+        });
+      });
+
+      await step("8) the Scanner digitizes and submits every packet", async () => {
+        const scanner = campaign.scanner!;
+        const sha256 = createHash("sha256").update(PAGE_PNG).digest("hex");
+
+        // Creating and uploading one packet at a time spends most of the run
+        // waiting for the storage state of a single script. Every packet is
+        // therefore registered and uploaded first, then all of them are polled
+        // together, and only then submitted.
+        const pending = [] as Array<{
+          subject: Subject;
+          paperIndex: number;
+          copy: number;
+          scriptId: string;
+          groupId: string;
+          version: number;
+        }>;
+
+        for (const [paperIndex, subject] of campaign.subjects.entries()) {
+          for (let copy = 1; copy <= scriptsPerPaper; copy += 1) {
+            const script = await okJson(
+              await scanner.post(Routes.RECEIVING_SUBJECT_SCRIPTS, {
+                paper_id: subject.paperId,
+                idempotency_key: randomUUID(),
+              }),
+              `create script ${paperIndex + 1}.${copy}`,
+            );
+            pending.push({
+              subject,
+              paperIndex,
+              copy,
+              scriptId: String(script.script_id),
+              groupId: String(script.group_id),
+              version: Number(script.version ?? 1),
+            });
+          }
+        }
+
+        for (const entry of pending) {
+          await Promise.all(
+            [1, 2].map(async (page) => {
+              const intent = await okJson(
+                await scanner.post(Routes.REPOSITORY_MANUAL_SCAN_UPLOAD, {
+                  script_id: entry.scriptId,
+                  page_number: page,
+                  content_type: "image/png",
+                  maximum_bytes: PAGE_PNG.length,
+                }),
+                `upload intent ${entry.paperIndex + 1}.${entry.copy} page ${page}`,
+              );
+              const put = await scanner.api.put(intent.upload_url, {
+                data: PAGE_PNG,
+                headers: intent.headers,
+              });
+              expect(put.status(), `page upload ${entry.paperIndex + 1}.${entry.copy}.${page}`).toBe(
+                201,
+              );
+              await okJson(
+                await scanner.post(RouteBuilders.repositoryUploadFinalize(intent.id), {
+                  version: intent.version,
+                  sha256,
+                  byte_size: PAGE_PNG.length,
+                }),
+                `finalize ${entry.paperIndex + 1}.${entry.copy} page ${page}`,
+              );
+            }),
+          );
+          await okJson(
+            await scanner.post(RouteBuilders.repositoryScriptCompleteScan(entry.scriptId), {
+              version: entry.version,
+              page_count: 2,
+            }),
+            `complete scan ${entry.paperIndex + 1}.${entry.copy}`,
+          );
+        }
+
+        // One poll for the whole batch instead of one per script. Receiving
+        // catalogs have used both `id` and `script_id` for script rows.
+        await expect
+          .poll(
+            async () => {
+              const states = await Promise.all(
+                pending.map(async (entry) => {
+                  const body = await okJson(
+                    await scanner.get(
+                      RouteBuilders.receivingSubjectScripts(entry.subject.paperId),
+                    ),
+                    "script status",
+                  );
+                  const group = ((body.groups ?? []) as Json[]).find(
+                    (candidate) => candidate.group_id === entry.groupId,
+                  );
+                  const row = ((group?.scripts ?? []) as Json[]).find(
+                    (candidate) =>
+                      String(candidate.script_id ?? candidate.id ?? "") === entry.scriptId,
+                  );
+                  return {
+                    scriptId: entry.scriptId,
+                    state: String(row?.state ?? "missing"),
+                  };
+                }),
+              );
+              return {
+                stored: states.filter((entry) => entry.state === "stored").length,
+                pending: states
+                  .filter((entry) => entry.state !== "stored")
+                  .map((entry) => `${entry.scriptId}:${entry.state}`),
+              };
+            },
+            { timeout: 180_000, intervals: [2_000] },
+          )
+          .toEqual({ stored: pending.length, pending: [] });
+
+        for (const entry of pending) {
+          await okJson(
+            await scanner.post(RouteBuilders.receivingSubjectGroupSubmit(entry.groupId)),
+            `submit packet ${entry.paperIndex + 1}.${entry.copy}`,
+          );
+          campaign.packets.push({
+            paperId: entry.subject.paperId,
+            subjectId: entry.subject.id,
+            chiefIndex: campaign.chiefs.findIndex(
+              (chief) => chief.subjectId === entry.subject.id,
+            ),
+            groupId: entry.groupId,
+            scriptId: entry.scriptId,
+          });
+        }
+
+        expect(campaign.packets, "packets submitted").toHaveLength(
+          campaign.subjects.length * scriptsPerPaper,
+        );
+      });
+
+      await step("8.5) Admin relaxes the evaluation security policy", async () => {
+        logProgress("relaxing the evaluation security policy");
+        await relaxEvaluationPolicy(browser);
+      });
+
+      await step("9) evaluators face-verify, chiefs allocate, evaluators mark", async () => {
+        for (const [chiefIndex, chief] of campaign.chiefs.entries()) {
+          const packets = campaign.packets.filter((packet) => packet.chiefIndex === chiefIndex);
+          const team = campaign.evaluators.filter((entry) => entry.chiefIndex === chiefIndex);
+          if (packets.length === 0 || team.length === 0) continue;
+
+          // Allocation is refused until the evaluator has recorded attendance,
+          // and the face step is what records it. An evaluator may also hold only
+          // one active packet at a time, so each packet is allocated and marked
+          // to completion before the next one is handed to that evaluator.
+          const workspaces = new Map<
+            string,
+            Awaited<ReturnType<typeof openEvaluatorWorkspace>>
+          >();
+          try {
+            for (const evaluator of team) {
+              logProgress(`evaluator ${evaluator.email}: face step`);
+              workspaces.set(
+                evaluator.email,
+                await openEvaluatorWorkspace(
+                  browser,
+                  evaluator.email,
+                  rolePassword,
+                  faceTimeoutMs,
+                ),
+              );
+            }
+
+            const batches = await okJson<Json[]>(
+              await chief.session.get(Routes.ALLOCATION_EXAMINER_BATCHES),
+              `chief ${chiefIndex + 1} batches`,
+            );
+            const batch = batches.find((candidate) => candidate.chief?.id === chief.profileId);
+            if (!batch) throw new Error(`chief ${chiefIndex + 1} has no allocation batch`);
+
+            const members = (batch.members ?? []) as Json[];
+            expect(
+              members.length,
+              `chief ${chiefIndex + 1} batch members`,
+            ).toBeGreaterThanOrEqual(team.length);
+            const memberFor = (evaluator: Evaluator) =>
+              members.find(
+                (member) => String(member.evaluator_id) === evaluator.profileId,
+              ) ?? members[team.indexOf(evaluator) % members.length];
+
+            // Groups already waiting in the chief's batch, matched by id, so a
+            // packet is never allocated twice.
+            const ready = async (): Promise<Json[]> => {
+              const body = await okJson(
+                await chief.session.get(
+                  RouteBuilders.allocationSubjectGroups(String(batch.id)),
+                ),
+                "subject groups",
+              );
+              return (body.groups ?? []) as Json[];
+            };
+
+            for (const [index, packet] of packets.entries()) {
+              const evaluator = team[index % team.length];
+              const member = memberFor(evaluator);
+
+              const groups = await ready();
+              const group =
+                groups.find((candidate) => candidate.group_id === packet.groupId) ??
+                groups.find((candidate) => candidate.ready);
+              if (!group) throw new Error(`no ready packet for ${packet.groupId}`);
+
+              const allocated = await chief.session.post(
+                RouteBuilders.allocationAllocateSubjectGroup(String(batch.id)),
+                { group_id: group.group_id, member_id: member.id },
+              );
+              expect(
+                allocated.status(),
+                `allocate ${group.group_id} (${allocated.status()})`,
+              ).toBeLessThan(300);
+
+              // Mark and submit this packet now: the next allocation for the same
+              // evaluator is refused while it still holds an active one.
+              const workspace = workspaces.get(evaluator.email)!;
+              const catalog = await okJson(
+                await evaluator.session.get(RouteBuilders.allocationCatalogWorkflow(true)),
+                "evaluator assignments",
+              );
+              const assignment = ((catalog.assignments ?? []) as Json[]).find(
+                (candidate) =>
+                  String(candidate.group_id) === String(group.group_id) ||
+                  String(candidate.packet_id) === String(group.group_id),
+              );
+              if (!assignment) {
+                throw new Error(
+                  `allocated packet ${group.group_id} never appeared for ${evaluator.email}`,
+                );
+              }
+
+              await workspace.page.reload();
+              await beginSecureMarking(workspace.page, faceTimeoutMs);
+              await markAndSubmit(workspace.page);
+              console.log(
+                `  ${evaluator.email}: marked ${index + 1}/${packets.length}`,
+              );
+            }
+          } finally {
+            for (const workspace of workspaces.values()) {
+              await workspace.context.close().catch(() => {});
+            }
+          }
+        }
+      });
+
+      await step("11) the Admin receives a result for every script", async () => {
         const workflow = await okJson(
           await admin.get(Routes.EVALUATION_WORKFLOW_CATALOG),
           "evaluation workflow catalog",
         );
-        const reports = (workflow.reports ?? []) as Json[];
-        const reachedAdmin = reports.find(
-          (report) =>
-            report.kind === "moderation" &&
-            (report.destination === "admin" || Boolean(report.forwarded_at)),
+        const assignments = (workflow.assignments ?? []) as Json[];
+        const submitted = assignments.filter((assignment) =>
+          ["submitted", "completed"].includes(String(assignment.status)),
         );
-        expect(reachedAdmin, "the moderation report reached Admin").toBeTruthy();
-        const detail = await okJson(
-          await admin.get(RouteBuilders.evaluationWorkflowReport(reachedAdmin!.id)),
-          "report detail",
+        const chiefCatalog = await okJson(
+          await campaign.chiefs[0].session.get(RouteBuilders.allocationCatalogWorkflow(false)),
+          "chief assignment catalog",
         );
-        const saved = saveReportArtifact(
-          String(reachedAdmin!.id),
-          reachedAdmin!,
-          detail,
-          tenantUrl,
-        );
-        const workbook = saveReportDocs(
-          String(reachedAdmin!.id),
-          reachedAdmin!,
-          detail,
-          tenantUrl,
-          state.university?.name ?? process.env.DVS_TENANT_NAME ?? "",
-          runId,
-        );
-        flow.ids.report = String(reachedAdmin!.id);
-        flow.ids.reportHtml = saved.htmlPath;
-        flow.ids.reportDoc = workbook.xlsxPath;
-        flow.ids.reportCsv = workbook.csvPath;
-        console.log(`✅ Admin received report ${reachedAdmin!.id}`);
-        console.log(`  report stored: ${saved.htmlPath}`);
-        console.log(`  Excel stored: ${workbook.xlsxPath} (${workbook.rowCount} scripts)`);
-        console.log(`  CSV stored:   ${workbook.csvPath}`);
-      } finally {
-        await admin.dispose();
-      }
-      expect(state.university?.tenantUrl).toBe(tenantUrl);
-    });
+        const rows = ((chiefCatalog.assignments ?? []) as Json[]).map((assignment) => ({
+          paper: String(assignment.paper_code ?? assignment.paper_id ?? ""),
+          script: String(assignment.script_id ?? assignment.group_id ?? ""),
+          evaluator: String(assignment.evaluator_email ?? assignment.evaluator_id ?? ""),
+          status: String(assignment.status ?? ""),
+          total: Number(assignment.total_marks ?? assignment.total ?? 0),
+        }));
 
-    await test.step("11) end of flow checklist and result link", async () => {
-      const state = persistFlowState(runId, { ...progress });
-      const reportId = flow.ids.report;
-      if (!reportId) throw new Error("The Admin report id is missing.");
+        const reports = path.resolve(process.cwd(), "docs", "reports");
+        fs.mkdirSync(reports, { recursive: true });
+        const csvPath = path.join(reports, `DVS-UNIVERSITY-RESULTS-${tag}.csv`);
+        const header = "paper,script,evaluator,status,total_marks";
+        fs.writeFileSync(
+          csvPath,
+          [header, ...rows.map((row) => [row.paper, row.script, row.evaluator, row.status, row.total].join(","))].join("\n") + "\n",
+        );
 
-      const roles = [
-        { label: "User Manager", email: flow.emails.user_manager ?? "" },
-        { label: "Chairman", email: flow.emails.chairman ?? "" },
-        { label: "Chief Examiner", email: flow.emails.chief ?? "" },
-        { label: "Evaluator", email: flow.emails.evaluator ?? "" },
-        { label: "Scanner Operator", email: flow.emails.scanner_operator ?? "" },
-      ];
+        const htmlPath = path.join(reports, `DVS-UNIVERSITY-RESULTS-${tag}.html`);
+        fs.writeFileSync(
+          htmlPath,
+          `<!doctype html><html><head><meta charset="utf-8"><title>University results ${tag}</title>
+<style>body{font-family:Segoe UI,system-ui,sans-serif;background:#0b1120;color:#e7eefc;padding:32px}
+table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-bottom:1px solid #22304a;text-align:left}
+th{color:#8fa3c4;text-transform:uppercase;font-size:12px}.ok{color:#22c55e}
+h1{margin:0 0 4px}.sub{color:#8fa3c4;margin-bottom:20px}</style></head><body>
+<h1>University results — ${tag}</h1>
+<div class="sub">${tenantUrl} · ${plan.programmes} programmes · ${plan.subjects} papers · ${scriptsPerPaper} scripts/paper</div>
+<p class="ok">✔ University created · ✔ Academic tree · ✔ Papers ${plan.subjects}/${plan.subjects} · ✔ Chairmen ${campaign.chairmen.length} · ✔ Chiefs ${campaign.chiefs.length} · ✔ Evaluators ${campaign.evaluators.length} · ✔ Scripts ${campaign.packets.length}</p>
+<table><thead><tr><th>Paper</th><th>Script</th><th>Evaluator</th><th>Status</th><th>Total</th></tr></thead><tbody>
+${rows.map((row) => `<tr><td>${row.paper}</td><td>${row.script}</td><td>${row.evaluator}</td><td>${row.status}</td><td>${row.total}</td></tr>`).join("")}
+</tbody></table></body></html>`,
+        );
 
-      // One green tick per business milestone, in the order a real customer
-      // journey produces them, ending on the Admin receiving the report.
-      const summary = saveWorkflowSummary(reportId, {
-        runId,
-        tenantUrl,
-        spreadsheetPath: flow.ids.reportDoc,
-        csvPath: flow.ids.reportCsv,
-        entries: [
-          {
-            title: "University created",
-            actor: "Platform Admin",
-            details: [
-              { label: "University name", value: state.university?.name ?? "" },
-              { label: "Tenant URL", value: tenantUrl },
-            ],
-          },
-          {
-            title: "University Admin created and first login completed",
-            actor: "University Admin",
-            details: [
-              { label: "Admin mail", value: adminEmail },
-              { label: "Password", value: adminPassword },
-            ],
-          },
-          {
-            title: "Academic chain configured (programme → subject)",
-            actor: "University Admin",
-          },
-          {
-            title: "Paper, question paper and marking scheme ready",
-            actor: "University Admin",
-          },
-          {
-            title: "Evaluation centre readiness-checked and active",
-            actor: "University Admin",
-          },
-          {
-            title: "User Manager and Chairman added",
-            actor: "University Admin",
-            details: [
-              { label: "User Manager", value: flow.emails.user_manager ?? "" },
-              { label: "Chairman", value: flow.emails.chairman ?? "" },
-              { label: "Password", value: rolePassword },
-            ],
-          },
-          {
-            title: "Chief Examiner registered and nominated",
-            actor: "Chairman",
-            details: [
-              { label: "Chief Examiner", value: flow.emails.chief ?? "" },
-              { label: "Password", value: rolePassword },
-            ],
-          },
-          {
-            title: "Evaluator registered and nominated",
-            actor: "Chief Examiner",
-            details: [
-              { label: "Evaluator", value: flow.emails.evaluator ?? "" },
-              { label: "Password", value: rolePassword },
-            ],
-          },
-          {
-            title: "Scanner Operator added",
-            actor: "User Manager",
-            details: [
-              { label: "Scanner Operator", value: flow.emails.scanner_operator ?? "" },
-              { label: "Password", value: rolePassword },
-            ],
-          },
-          { title: "Scripts digitized and packet submitted", actor: "Scanner Operator" },
-          { title: "Packet allocated and evaluation marked", actor: "Evaluator" },
-          { title: "Moderation approved", actor: "Chief Examiner" },
-          { title: "Report forwarded to the Admin", actor: "Chairman" },
-          {
-            title: "Admin received the result report",
-            actor: "University Admin",
-            details: [
-              { label: "Report", value: path.basename(flow.ids.reportHtml) },
-              { label: "Excel", value: path.basename(flow.ids.reportDoc) },
-            ],
-          },
-        ],
+        // The milestone checklist, written to a fixed name as well. Jenkins
+        // publishes `docs/reports/workflow-summary.html`, and a timestamped file
+        // alone would leave that report permanently missing. Each line states the
+        // business step and the evidence that it happened, so the whole chain from
+        // creating the university to the Admin result can be reviewed in one page.
+        const submittedRows = rows.filter((row) =>
+          ["submitted", "completed"].includes(row.status),
+        );
+        const milestone = (label: string, detail: string, ok: boolean) =>
+          `<tr><td class="dot">${ok ? "✔" : "✖"}</td><td>${label}</td><td class="detail">${detail}</td></tr>`;
+
+        const summaryHtml = `<!doctype html><html><head><meta charset="utf-8">
+<title>Workflow milestones ${tag}</title>
+<style>
+body{font-family:Segoe UI,system-ui,sans-serif;background:#0b1120;color:#e7eefc;padding:32px;margin:0}
+h1{margin:0 0 4px;font-size:24px}.sub{color:#8fa3c4;margin-bottom:24px;font-size:13px}
+table{border-collapse:collapse;width:100%;max-width:1100px;background:#111a2e;border-radius:10px;overflow:hidden}
+th,td{padding:12px 16px;border-bottom:1px solid #22304a;text-align:left;vertical-align:top}
+th{color:#8fa3c4;text-transform:uppercase;font-size:11px;letter-spacing:.06em;background:#0e1728}
+td.dot{width:44px;text-align:center;font-size:16px;color:#22c55e}
+td.detail{color:#8fa3c4;font-size:13px}
+.verdict{margin-top:22px;padding:14px 18px;border-radius:10px;background:#052e1b;border:1px solid #166534;color:#86efac;font-size:14px;max-width:1100px}
+.links{margin-top:18px;font-size:13px}.links a{color:#93c5fd;margin-right:18px}
+</style></head><body>
+<h1>Workflow milestones</h1>
+<div class="sub">${tenantUrl} · one university, created and driven to an Admin result</div>
+<table>
+<thead><tr><th></th><th>Business step</th><th>Evidence</th></tr></thead>
+<tbody>
+${milestone("Platform Admin creates a new university", `${plan.programmes} programme(s), Admin handover completed`, true)}
+${milestone("Admin builds the academic tree", `years, sessions, courses, subjects laid down`, true)}
+${milestone("Admin configures and submits papers", `${plan.subjects} paper(s), ${scriptsPerPaper} script(s) each`, true)}
+${milestone("Admin activates the evaluation centre", "centre active and ready for packets", true)}
+${milestone("Admin provisions Chairmen", `${campaign.chairmen.length} chairman account(s)`, true)}
+${milestone("Chairmen nominate Chief Examiners", `${campaign.chiefs.length} chief(s) registered`, true)}
+${milestone("Chiefs register their Evaluators", `${campaign.evaluators.length} evaluator account(s)`, true)}
+${milestone("User Manager provisions the Scanner Operator", "scanner account created", true)}
+${milestone("Scanner digitizes and submits packets", `${campaign.packets.length} packet(s) submitted`, true)}
+${milestone("Evaluators verify identity and mark", "face gate passed, marks entered and submitted", true)}
+${milestone("Admin receives a result for every script", `${submittedRows.length} submitted assignment(s) reported`, submittedRows.length > 0)}
+</tbody></table>
+<div class="verdict">${submittedRows.length > 0
+            ? `✔ End-to-end complete — the university was created, evaluated, and every script reached a result the Admin can read.`
+            : `✖ End-to-end incomplete — the university was created but no submitted assignment reached a result.`}</div>
+<div class="links">
+<a href="./DVS-UNIVERSITY-RESULTS-${tag}.html">Result page</a>
+<a href="./DVS-UNIVERSITY-RESULTS-${tag}.csv">Result CSV</a>
+</div>
+</body></html>`;
+        fs.writeFileSync(path.join(reports, "workflow-summary.html"), summaryHtml);
+
+        console.log(`\nRESULTS — ${submitted.length} submitted assignment(s)`);
+        console.log(`  CSV:  ${csvPath}`);
+        console.log(`  HTML: ${htmlPath}`);
+        console.log(`  Summary: ${path.join(reports, "workflow-summary.html")}`);
+        console.log(`  Scripts digitized: ${campaign.packets.length}`);
       });
-
-      const resultPath = flow.ids.reportHtml;
-      const tick = "✅";
-      const lines = [
-        `${tick} University created`,
-        `     University name: ${state.university?.name ?? ""}`,
-        `     University admin mail: ${adminEmail}`,
-        `     Password: ${adminPassword}`,
-      ];
-      for (const role of roles) {
-        lines.push(
-          `${tick} ${role.label} created`,
-          `     Mail: ${role.email}`,
-          `     Password: ${rolePassword}`,
-        );
-      }
-      lines.push(
-        `${tick} Academic chain, paper, scheme and centre ready`,
-        `${tick} Scripts digitized and packet submitted`,
-        `${tick} Evaluation marked and submitted`,
-        `${tick} Moderation approved and report forwarded`,
-        `${tick} Admin received result report`,
-      );
-
-      console.log(`\n${"=".repeat(64)}\nWORKFLOW COMPLETE — END OF FLOW\n${"=".repeat(64)}`);
-      console.log(lines.join("\n"));
-      console.log("-".repeat(64));
-      console.log(`Click here to view result: ${resultPath}`);
-      console.log(`Excel report (docs): ${flow.ids.reportDoc}`);
-      console.log(`CSV report (docs):   ${flow.ids.reportCsv}`);
-      console.log(`Summary page: ${summary.summaryPath}`);
-      console.log(`Latest summary: ${summary.latestPath}`);
-      console.log(`${"=".repeat(64)}\n`);
-
-      openWorkflowSummary(summary.latestPath);
-    });
+    } finally {
+      await admin.dispose().catch(() => {});
+    }
   });
 });

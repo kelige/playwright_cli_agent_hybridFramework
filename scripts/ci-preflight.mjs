@@ -80,6 +80,8 @@ const platformSuites = ["test:platform", "test:platform-bootstrap", "test:matrix
 const tenantSuites = [
   "test:smoke",
   "test:smoke-workflow",
+  // Provisions its own university, then needs the tenant values it wrote.
+  "test:workflow-full",
   "test:sanity",
   "test:regression",
   "test:master",
@@ -93,9 +95,9 @@ const dbSuites = ["test:db", "test:db:debug"];
 if (!platformSuites.includes(suite) && !tenantSuites.includes(suite) && !dbSuites.includes(suite)) {
   fail([
     `✖ Unknown suite "${suite}".`,
-    "  Use one of: test:smoke, test:smoke-workflow, test:sanity, test:regression, test:master,",
-    "  test:web, test:api, test:db, test:datadriven, test:platform, test:platform-bootstrap,",
-    "  test:matrix, testcases.",
+    "  Use one of: test:smoke, test:smoke-workflow, test:workflow-full, test:sanity,",
+    "  test:regression, test:master, test:web, test:api, test:db, test:datadriven,",
+    "  test:platform, test:platform-bootstrap, test:matrix, testcases.",
   ]);
 }
 

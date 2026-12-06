@@ -25,6 +25,7 @@
     "test:smoke": "playwright test --project=smoke --grep @smoke",
     "test:smoke:headed": "playwright test --project=smoke --grep @smoke --headed",
     "test:smoke-workflow": "playwright test --project=smoke --project=workflow-api --grep @smoke",
+    "test:workflow-full": "node scripts/run-full-workflow.mjs",
     "test:sanity": "playwright test --grep @sanity",
     "test:regression": "playwright test --grep @regression",
     "test:master": "playwright test --grep @master",
