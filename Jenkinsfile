@@ -394,6 +394,18 @@ Fix one of these, then rebuild:
   }
   post {
     always {
+      // One sign-off page linking every report, built before publishing so the
+      // links point at this run's own files. A reviewer then needs one tab, not
+      // five, and it never links a report that was not produced.
+      script {
+        def indexStatus = powershell(returnStatus: true, script: 'node scripts/report-index.mjs')
+        if (indexStatus != 0) echo "Report index exited ${indexStatus}; reports are still published individually."
+      }
+      // Four result formats, so the run is readable whichever way it is consumed:
+      //   allure-results -> Allure report (trend, suites, attachments)
+      //   reports/results.xml -> JUnit (build gate, test trend)
+      //   reports/index.html -> Playwright HTML (failure detail, traces)
+      //   docs/reports/test-results.json / .html -> machine + custom readable
       archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**,docs/reports/**,test-results/**', allowEmptyArchive: true
       junit testResults: 'reports/**/results.xml', allowEmptyResults: true
       allure includeProperties: false, results: [[path: 'allure-results']]
@@ -401,9 +413,28 @@ Fix one of these, then rebuild:
         allowMissing: true,
         alwaysLinkToLastBuild: true,
         keepAll: true,
+        reportDir: 'docs/reports',
+        reportFiles: 'index.html',
+        reportName: 'Test Report (sign-off)'
+      ])
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
         reportDir: 'reports',
         reportFiles: 'index.html',
         reportName: 'Playwright HTML Report'
+      ])
+      // The JSON sidecar is written next to the case-result HTML. It is published
+      // so the build page links it directly, and archived so a later job can read
+      // counts without parsing HTML.
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'docs/reports',
+        reportFiles: 'test-results.json',
+        reportName: 'Playwright JSON Results'
       ])
       publishHTML([
         allowMissing: true,
