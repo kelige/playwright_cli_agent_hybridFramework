@@ -1003,7 +1003,7 @@ class CustomReporter implements Reporter {
     </style>
 </head>
 <body>
-    <div class="header"><h1>📊 Custom Playwright Report History</h1><p>SDET-QA - Playwright Framework</p></div>
+    <div class="header"><h1>📊 Custom Playwright Report History</h1><p>kelige vinayak - Playwright Framework</p></div>
     <div class="report-list">
         ${files.map((f, i) => {
             const match = f.match(/report_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})\.html/);
@@ -1056,7 +1056,7 @@ class CustomReporter implements Reporter {
     </div>
 
     <footer class="report-footer">
-        <p>Designed by <a href="https://pavanonlinetrainings.com" target="_blank"> Pavan</a> @ <a href="https://youtube.com/@sdetpavan/" target="_blank">SDET-QA</a></p>
+        <p>Designed by kelige vinayak</p>
     </footer>
 
     <script>
