@@ -17,7 +17,8 @@
 // --------------------------
 // Platform values are fixed and safe to store in a credential:
 //   PLATFORM_URL, PLATFORM_ADMIN_EMAIL, PLATFORM_ADMIN_PASSWORD,
-//   PLATFORM_BASE_DOMAIN, DVS_ROLE_NEW_PASSWORD, DVS_ALLOW_WRITES=true
+//   PLATFORM_BASE_DOMAIN, DVS_ROLE_NEW_PASSWORD, DVS_ENV=staging,
+//   DVS_ALLOW_WRITES=true
 //
 // Tenant values belong to one university and change on every run:
 //   WEB_APP_URL, DVS_ADMIN_EMAIL/PASSWORD, DVS_CHAIRMAN_*, DVS_CHIEF_*,
@@ -45,20 +46,21 @@ pipeline {
     choice(
       name: 'TEST_SUITE',
       choices: [
-        'test:workflow-full',
-        'test:smoke-workflow',
         'test:master',
         'test:smoke',
         'test:sanity',
         'test:regression',
-        'test:web',
-        'test:datadriven',
         'test:api',
         'test:db',
+        'test:web',
+        'test:datadriven',
+        'test:smoke-workflow',
+        'test:evidence',
         'testcases',
-        'test:platform'
+        'test:platform',
+        'test:workflow-full'
       ],
-      description: 'test:workflow-full = one university, created through to the Admin result.'
+      description: 'test:master = broad unattended CI run. test:evidence = one demo testcase that records screenshot + video evidence. test:workflow-full = one university through to the Admin result; requires a headed browser and a human camera/face check.'
     )
     choice(
       name: 'BROWSER',
@@ -200,6 +202,11 @@ Fix one of these, then rebuild:
           } else {
             powershell 'node scripts/ci-blank-tenant.mjs'
           }
+
+          // The CI credential normally carries DVS_ENV, but an older credential
+          // may not. Preflight requires it, so add the harmless default instead
+          // of failing every build with a missing-key error.
+          powershell 'if (-not (Select-String -Path .env -Pattern "^DVS_ENV=.+" -Quiet)) { Add-Content -Path .env -Value "`nDVS_ENV=staging" }'
         }
         // Fails now, before any test starts, if the required values are missing.
         // `test:db` reads the database only, so it needs no platform or tenant keys.
@@ -235,13 +242,14 @@ Fix one of these, then rebuild:
           // WEB_APP_URL + the Admin credentials into .env.
           powershell 'npm run test:platform -- --bootstrap-only'
 
-          if (params.PROVISION_ROLES && !(params.TEST_SUITE in ['test:api', 'test:smoke', 'test:smoke-workflow'])) {
+          if (params.PROVISION_ROLES && !(params.TEST_SUITE in ['test:api', 'test:smoke', 'test:smoke-workflow', 'test:evidence'])) {
             // The five role accounts are created by the API role workflow, which
             // writes their logins back into .env. Without this the role specs
-            // skip themselves. `test:api` runs it again in the test stage, the
-            // fast smoke project signs in anonymously, and `workflow-api` creates
-            // its own accounts, so none of those three need this extra step.
-            powershell 'npm run test:api'
+            // skip themselves. Run only the workflow-api project here: the full
+            // `test:api` command also selects the 500+ pending testcases-api
+            // cases, and one failure there would abort provisioning before the
+            // selected suite even starts.
+            powershell 'npx playwright test --project=workflow-api --workers=1'
           }
         }
       }
@@ -274,9 +282,11 @@ Fix one of these, then rebuild:
           // playwright.config.ts defines named projects, so `--browser` is
           // rejected at startup. Tags also span several projects: `@sanity` and
           // `@regression` live in the api/db/first-login projects, while
-          // `@master` additionally covers workflow-api. Selecting one project
-          // would resolve to zero tests, so every non-headed project is listed.
-          def uiProjects = '--project=chromium --project=workflow-api --project=api --project=db --project=first-login'
+          // `@master` additionally covers workflow-api. The major role test-case
+          // suites live in `testcases` and `testcases-api`, so those projects
+          // join the regression run as well. Selecting one project would
+          // resolve to zero tests, so every project needed for the suite is listed.
+          def uiProjects = '--project=chromium --project=workflow-api --project=api --project=db --project=first-login --project=testcases --project=testcases-api'
           // The grep tags are quoted because a bare `@master` in PowerShell is
           // parsed as a splat variable, not a literal argument.
           def uiSuites = [
@@ -300,6 +310,11 @@ Fix one of these, then rebuild:
           def scriptSuites = [
             'test:api'     : 'npm run test:api',
             'test:db'      : 'npm run test:db',
+            // One demo testcase that records a defect with screenshot, video,
+            // DOM and trace evidence under test-results/evidence/SMK-004.
+            'test:evidence': 'npm run test:evidence',
+            // Complete one-university flow: provision the university, then run
+            // the live workflow through to the Admin result.
             'test:platform': 'npm run test:platform',
             // One university, created through to the Admin result. `--reuse` keeps
             // the university already in `.env` when REUSE_UNIVERSITY is set, so a
@@ -562,7 +577,7 @@ Fix one of these, then rebuild:
             returnStatus: true,
             script: 'node scripts/ci-count-results.mjs reports/results.xml'
           )
-          def counts = readFile('ci-counts.env').trim().split('\\n')
+          def counts = readFile('ci-counts.env').readLines()
           counts.each { line ->
             def pair = line.split('=')
             if (pair.size() == 2) {

@@ -108,6 +108,25 @@ export default defineConfig({
       testMatch: /auth\.setup\.ts/,
     },
     {
+      // Runs immediately after `setup`, before the API specs. The API logout
+      // test ends every session of the shared Admin account, so the stored
+      // `admin.json` must be consumed by the browser specs first.
+      name: "chromium",
+      testIgnore: [
+        /tests[\\/]generated[\\/]/,
+        /tests[\\/]matrix[\\/]/,
+        /tests[\\/]web[\\/]authentication[\\/]first-login.*\.spec\.ts/,
+        /tests[\\/]web[\\/]workflow[\\/]/,
+        /tests[\\/]web[\\/]platform[\\/]/,
+        /tests[\\/]web[\\/]testcases[\\/]/,
+        /tests[\\/]web[\\/]smoke[\\/]/,
+        /tests[\\/]api[\\/]/,
+        /tests[\\/]db[\\/]/,
+      ],
+      use: { ...devices["Desktop Chrome"], storageState },
+      dependencies: ["setup"],
+    },
+    {
       // First-login spec consumes the one-time credential, so it runs without the
       // stored Admin session and must execute once per provisioned account.
       name: "first-login",
@@ -115,13 +134,27 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
     {
+      // Student-request import preview. Its own folder and its own project, so it
+      // never joins a workflow, smoke or test-case run, and no existing suite
+      // changes behaviour because it exists. Upload cases need their own opt-in
+      // (DVS_STUDENT_REQUESTS_WRITES) because an upload writes a batch.
+      name: "student-requests",
+      fullyParallel: false,
+      testMatch: /tests[\\/]api[\\/]student-requests[\\/].*\.spec\.ts/,
+    },
+    {
       // Pure HTTP tests: no browser session, so no dependency on the UI `setup` login.
       name: "api",
       // Logout ends every session of the shared Admin account, so API specs run in order.
       fullyParallel: false,
       testMatch: /tests[\\/]api[\\/].*\.spec\.ts/,
-      // Per-case API suites and the full role workflow run as their own projects.
-      testIgnore: [/tests[\\/]api[\\/]workflow[\\/]/, /tests[\\/]api[\\/]testcases[\\/]/],
+      // Per-case API suites, the full role workflow and the isolated
+      // student-request suite run as their own projects.
+      testIgnore: [
+        /tests[\\/]api[\\/]workflow[\\/]/,
+        /tests[\\/]api[\\/]testcases[\\/]/,
+        /tests[\\/]api[\\/]student-requests[\\/]/,
+      ],
     },
     {
       // Full API role workflow: Admin -> User Manager -> Chairman -> Chief -> Evaluator -> Scanner.
@@ -201,22 +234,6 @@ export default defineConfig({
       name: "smoke",
       testMatch: /tests[\\/]web[\\/]smoke[\\/].*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
-    },
-    {
-      name: "chromium",
-      testIgnore: [
-        /tests[\\/]generated[\\/]/,
-        /tests[\\/]matrix[\\/]/,
-        /tests[\\/]web[\\/]authentication[\\/]first-login.*\.spec\.ts/,
-        /tests[\\/]web[\\/]workflow[\\/]/,
-        /tests[\\/]web[\\/]platform[\\/]/,
-        /tests[\\/]web[\\/]testcases[\\/]/,
-        /tests[\\/]web[\\/]smoke[\\/]/,
-        /tests[\\/]api[\\/]/,
-        /tests[\\/]db[\\/]/,
-      ],
-      use: { ...devices["Desktop Chrome"], storageState },
-      dependencies: ["setup"],
     },
     ...(liveWorkflowRequested
       ? [

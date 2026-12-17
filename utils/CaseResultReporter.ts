@@ -45,6 +45,7 @@ export default class CaseResultReporter implements Reporter {
   private outputFile = path.resolve(process.cwd(), "docs", "reports", "test-results.html");
   private sidecar = path.resolve(process.cwd(), "docs", "reports", "test-results.cases.jsonl");
   private config!: FullConfig;
+  private pendingVideos: Array<{ source: string; target: string }> = [];
 
   onBegin(config: FullConfig, _suite: Suite): void {
     this.config = config;
@@ -70,12 +71,22 @@ export default class CaseResultReporter implements Reporter {
    * @param test - The finished test
    * @param result - Its result, including the recorded attachments
    */
+  private copyVideo(source: string, target: string): boolean {
+    try {
+      if (!fs.existsSync(source) || fs.statSync(source).size === 0) return false;
+      fs.copyFileSync(source, target);
+      return fs.statSync(target).size > 0;
+    } catch {
+      return false;
+    }
+  }
+
   private attachRecordings(test: TestCase, result: TestResult): void {
     try {
       const video = result.attachments.find(
         (attachment) => attachment.name === "video" && attachment.path,
       );
-      if (!video?.path || !fs.existsSync(video.path)) return;
+      if (!video?.path) return;
 
       const requests = readVideoQueue().filter((entry) => entry.title === test.title);
       if (requests.length === 0) return;
@@ -85,10 +96,14 @@ export default class CaseResultReporter implements Reporter {
         fs.mkdirSync(dir, { recursive: true });
         const target = path.join(dir, "video.webm");
         if (fs.existsSync(target) && fs.statSync(target).size > 0) continue;
-        fs.copyFileSync(video.path, target);
+        if (!this.copyVideo(video.path, target)) {
+          // Playwright may still be finalising the recording at onTestEnd.
+          // Retry once at onEnd, after every worker has finished.
+          this.pendingVideos.push({ source: video.path, target });
+        }
       }
     } catch {
-      // Evidence is diagnostic: never break reporting over it.
+      // Evidence is diagnostic: never break reporting over this.
     }
   }
 
@@ -108,18 +123,37 @@ export default class CaseResultReporter implements Reporter {
     if (previous && previous.retry > result.retry) return;
 
     const error = result.error?.message ?? "";
+
+    // A skipped test has no error. Playwright records the `test.skip(condition,
+    // reason)` message as an annotation of type "skip", not on `errors`, so it is
+    // read from there. Without this every skip rendered as a blank reason and the
+    // report could not say why a case did not run.
+    let skipReason = "";
+    if (status === "skipped") {
+      const skip = (result.annotations ?? test.annotations ?? []).find(
+        (annotation) => annotation.type === "skip",
+      );
+      skipReason = (skip?.description ?? "").trim();
+    }
+
     this.results.set(test.id, {
       title: test.title,
       file: path.relative(process.cwd(), test.location.file),
       status,
       duration: result.duration,
-      reason: error,
+      reason: status === "skipped" ? skipReason : error,
       retry: result.retry,
       tags: test.tags ?? [],
     });
   }
 
   async onEnd(result: FullResult): Promise<void> {
+    for (const pending of this.pendingVideos) {
+      const target = pending.target;
+      if (fs.existsSync(target) && fs.statSync(target).size > 0) continue;
+      this.copyVideo(pending.source, target);
+    }
+
     const caseRows: CaseResult[] = [];
     if (fs.existsSync(this.sidecar)) {
       for (const line of fs.readFileSync(this.sidecar, "utf-8").split(/\r?\n/)) {

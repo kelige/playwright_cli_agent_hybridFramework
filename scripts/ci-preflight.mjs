@@ -74,12 +74,13 @@ const ROLE_KEYS = [
 // a role's email/password pair is missing. `test:smoke` runs only the fast smoke
 // project, which signs in anonymously, and `test:smoke-workflow` creates its own
 // role accounts in the API workflow, so neither needs the pairs up front.
-const roleSuites = ["test:master", "test:datadriven", "testcases"];
+const roleSuites = ["test:master", "test:regression", "test:sanity", "test:web", "test:datadriven", "testcases"];
 
 const platformSuites = ["test:platform", "test:platform-bootstrap", "test:matrix"];
 const tenantSuites = [
   "test:smoke",
   "test:smoke-workflow",
+  "test:evidence",
   // Provisions its own university, then needs the tenant values it wrote.
   "test:workflow-full",
   "test:sanity",
@@ -95,7 +96,7 @@ const dbSuites = ["test:db", "test:db:debug"];
 if (!platformSuites.includes(suite) && !tenantSuites.includes(suite) && !dbSuites.includes(suite)) {
   fail([
     `✖ Unknown suite "${suite}".`,
-    "  Use one of: test:smoke, test:smoke-workflow, test:workflow-full, test:sanity,",
+    "  Use one of: test:smoke, test:smoke-workflow, test:evidence, test:workflow-full, test:sanity,",
     "  test:regression, test:master, test:web, test:api, test:db, test:datadriven,",
     "  test:platform, test:platform-bootstrap, test:matrix, testcases.",
   ]);
@@ -148,11 +149,12 @@ if (missing.length > 0) {
   ]);
 }
 
-if (need === "platform" && read("DVS_ALLOW_WRITES") !== "true") {
-  console.warn(
-    `⚠ DVS_ALLOW_WRITES is "${read("DVS_ALLOW_WRITES") || "(blank)"}". ` +
-      "State-changing specs (provisioning, programme creation, policy saves) will skip.",
-  );
+if (need !== "db" && read("DVS_ALLOW_WRITES") !== "true") {
+  fail([
+    `✖ DVS_ALLOW_WRITES is "${read("DVS_ALLOW_WRITES") || "(blank)"}" for "${suite}".`,
+    "  Provisioning and state-changing specs skip unless DVS_ALLOW_WRITES=true.",
+    "  Add DVS_ALLOW_WRITES=true to the CI credential or .env and rerun.",
+  ]);
 }
 
 console.log(`✔ .env satisfies "${suite}" at stage "${need}" (${required.length} key(s) present).`);
