@@ -20,7 +20,7 @@ const RELAXED_CONTROLS = [
   "Pause on security issues",
 ] as const;
 
-test("@master @web @admin relaxes the evaluation security policy", async ({
+test("ADM-094/095/115 @master @web @admin @regression relaxes and persists accessible evaluation security controls", async ({
   page,
   loginPage,
   accessGovernancePage,

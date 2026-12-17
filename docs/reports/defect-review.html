@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Defect review</title>
+<style>
+  body{font:15px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1b1f24}
+  header{background:#10161d;color:#fff;padding:26px 34px}
+  header h1{margin:0 0 6px;font-size:22px} header p{margin:0;color:#9fb0c0;font-size:13px}
+  .cards{display:flex;gap:12px;padding:22px 34px;flex-wrap:wrap}
+  .card{background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:14px 20px;min-width:130px}
+  .card b{display:block;font-size:26px} .card span{color:#5d6b7a;font-size:12px;text-transform:uppercase}
+  section{padding:0 34px 26px} h2{font-size:16px;padding-left:12px;margin:22px 0 10px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e6ea;border-radius:10px;overflow:hidden}
+  td{padding:11px 14px;border-top:1px solid #edf0f3;vertical-align:top;font-size:14px}
+  .sev{font-weight:700;color:#b91c1c;white-space:nowrap}
+  .id{font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:nowrap;color:#5d6b7a}
+  .muted{color:#5d6b7a;font-size:13px}
+</style></head><body>
+<header><h1>Defect review — is it really a bug?</h1>
+<p>Generated 2026-12-16T03:26:37.320Z · 70 defects checked against their own evidence</p></header>
+<div class="cards">
+  <div class="card"><b style="color:#b91c1c">2</b><span>Application bugs</span></div>
+  <div class="card"><b style="color:#a16207">5</b><span>Test problems</span></div>
+  <div class="card"><b style="color:#6b7280">28</b><span>Environment</span></div>
+  <div class="card"><b style="color:#1f5fbf">35</b><span>Needs review</span></div>
+</div>
+<section>
+    <h2 style="border-left:5px solid #b91c1c">Application bug — 2</h2>
+    <table><tbody><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX8OQWLH-OT81</td>
+        <td>admin<br><span class="muted">ADM-32/33/34/35/36/044/045/047</span></td>
+        <td><strong>The paper cannot be configured, uploaded and submitted</strong><br><span class="muted">The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX8OQWP1-UEXV</td>
+        <td>admin<br><span class="muted">ADM-37/38/056</span></td>
+        <td><strong>The marking scheme cannot be created and frozen</strong><br><span class="muted">The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception.</span></td>
+      </tr></tbody></table>
+  </section><section>
+    <h2 style="border-left:5px solid #a16207">Test problem (not a bug) — 5</h2>
+    <table><tbody><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6C9DS-02NO</td>
+        <td>admin<br><span class="muted">ADM-30/31</span></td>
+        <td><strong>Paper creation or the pass-marks validation fails</strong><br><span class="muted">The server rejected the request body because a required field was missing or the wrong shape (HTTP 422). The test built an incomplete or incorrect request. The application validated it correctly, so the fix belongs in the test data, not the product.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6CVR0-IJ0R</td>
+        <td>chief<br><span class="muted">CHF-10/11/12/13</span></td>
+        <td><strong>Nomination acceptance does not unlock the Chief scope</strong><br><span class="muted">The record was already in that state, because the test re-used data from a previous run instead of creating fresh data. The application correctly reported a conflict. Re-running on clean data would pass, so this is not a product bug.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6D73D-T9FB</td>
+        <td>chief<br><span class="muted">CHF-40/41/42/43</span></td>
+        <td><strong>The moderation and report chain cannot complete</strong><br><span class="muted">The item the test tried to use was not found. In this suite that almost always means the earlier step that creates it did not run, or a previous test in the chain failed first. Confirm the setup chain before treating this as a product defect.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6D53F-KL52</td>
+        <td>scanner-operator<br><span class="muted">SCN-30/31/32/33/34</span></td>
+        <td><strong>Packet submission or its guards fail</strong><br><span class="muted">The application refused the action because the previous processing step had not finished yet. That is correct behaviour for a pipeline; the test moved on before the work was done. Add a wait for the real completion signal instead of a fixed delay.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX62OWJ9-7O8H</td>
+        <td>user-manager<br><span class="muted">USM-065</span></td>
+        <td><strong>No operational centre creates an exam invigilator without a centre</strong><br><span class="muted">The server rejected the request body because a required field was missing or the wrong shape (HTTP 422). The test built an incomplete or incorrect request. The application validated it correctly, so the fix belongs in the test data, not the product.</span></td>
+      </tr></tbody></table>
+  </section><section>
+    <h2 style="border-left:5px solid #6b7280">Environment problem (not a bug) — 28</h2>
+    <table><tbody><tr>
+        <td class="sev">S3</td>
+        <td class="id">DVS-MWN7FETQ-TAWQ</td>
+        <td>platform-admin<br><span class="muted">PAC-04</span></td>
+        <td><strong>Empty-credential login request is reset by the server</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S3</td>
+        <td class="id">DVS-MX33JL1B-SHJ6</td>
+        <td>platform-admin<br><span class="muted">PAC-055</span></td>
+        <td><strong>Type-confused login payload is accepted</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JLQ0-6OMI</td>
+        <td>platform-admin<br><span class="muted">PAC-086</span></td>
+        <td><strong>Permanent password does not grant the administrator role</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JRTB-4FWA</td>
+        <td>platform-admin<br><span class="muted">PAC-01</span></td>
+        <td><strong>The platform administrator cannot sign in</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JRTT-KX2B</td>
+        <td>platform-admin<br><span class="muted">PAC-05</span></td>
+        <td><strong>The tenant list is not readable</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JRUX-GUGU</td>
+        <td>platform-admin<br><span class="muted">PAC-02</span></td>
+        <td><strong>A wrong platform password is accepted</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX33JRVC-D1CX</td>
+        <td>platform-admin<br><span class="muted">PAC-03</span></td>
+        <td><strong>An unknown platform account is disclosed or accepted</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX33JRVV-A57N</td>
+        <td>platform-admin<br><span class="muted">PAC-04</span></td>
+        <td><strong>Empty credentials reach the authentication layer</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JRY4-AFDE</td>
+        <td>platform-admin<br><span class="muted">PAC-16</span></td>
+        <td><strong>A university can be provisioned without a session</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JS2N-4QT0</td>
+        <td>platform-admin<br><span class="muted">PAC-17</span></td>
+        <td><strong>A tenant session can read another tenant from the control plane</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S3</td>
+        <td class="id">DVS-MX33JS49-P1NM</td>
+        <td>platform-admin<br><span class="muted">PAC-29</span></td>
+        <td><strong>Malformed JSON returns a server error</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JTLB-E2F7</td>
+        <td>admin<br><span class="muted">ADM-008</span></td>
+        <td><strong>A wrong password is not refused</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JYKY-ID6M</td>
+        <td>admin<br><span class="muted">ADM-01</span></td>
+        <td><strong>Admin cannot sign in with the permanent password</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JYLC-JDS3</td>
+        <td>admin<br><span class="muted">ADM-03</span></td>
+        <td><strong>A wrong password is not rejected</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX33JYLN-RTQX</td>
+        <td>admin<br><span class="muted">ADM-04</span></td>
+        <td><strong>An unknown account does not get the same refusal</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33JYN8-DKID</td>
+        <td>admin<br><span class="muted">ADM-06</span></td>
+        <td><strong>The configuration catalog is readable without a session</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33K4RL-V91R</td>
+        <td>user-manager<br><span class="muted">USM-001</span></td>
+        <td><strong>User Manager signs in and reaches the User management workspace</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX33KD62-7772</td>
+        <td>user-manager<br><span class="muted">USM-003</span></td>
+        <td><strong>Identity endpoint reports the User Manager role</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33KD6G-9RN9</td>
+        <td>user-manager<br><span class="muted">USM-083</span></td>
+        <td><strong>User Manager cannot read the exam configuration catalog</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33KD7D-LW22</td>
+        <td>user-manager<br><span class="muted">USM-004</span></td>
+        <td><strong>Sign out revokes access to the user management API</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33KD8C-JO1C</td>
+        <td>user-manager<br><span class="muted">USM-010</span></td>
+        <td><strong>Security catalog is readable by the User Manager with members, centres and role rules</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX33KD9C-DX11</td>
+        <td>user-manager<br><span class="muted">USM-084</span></td>
+        <td><strong>User Manager cannot read the scanning and receiving catalogs</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX33KDB3-GH0T</td>
+        <td>user-manager<br><span class="muted">USM-088</span></td>
+        <td><strong>Catalog reports no policy-management capability for the User Manager</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX33KHYF-B6EY</td>
+        <td>chairman<br><span class="muted">CHM-04/05</span></td>
+        <td><strong>The Chairman identity or subject scope is wrong</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33KHZW-JKDD</td>
+        <td>chairman<br><span class="muted">CHM-07</span></td>
+        <td><strong>The Chairman catalog is readable without a session</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33KI08-YQ9S</td>
+        <td>chairman<br><span class="muted">CHM-08</span></td>
+        <td><strong>The Chairman can read admin-only governance data</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX33KL3X-IKK6</td>
+        <td>chief<br><span class="muted">CHF-04</span></td>
+        <td><strong>The Chief grade is not reported</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33KL59-EDPA</td>
+        <td>chief<br><span class="muted">CHF-05</span></td>
+        <td><strong>The chief summary is readable without a session</strong><br><span class="muted">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</span></td>
+      </tr></tbody></table>
+  </section><section>
+    <h2 style="border-left:5px solid #1f5fbf">Unproven — needs review — 35</h2>
+    <table><tbody><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN647X2-KME7</td>
+        <td>platform-admin<br><span class="muted">PAC-17</span></td>
+        <td><strong>A tenant session can read the control plane</strong><br><span class="muted">The title states the behaviour that was expected rather than the fault that was observed, so the record cannot be understood without the raw log. Rewrite it as what actually went wrong, then re-check it against the evidence.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6C9LK-P7KE</td>
+        <td>admin<br><span class="muted">ADM-32/33/34/35/36</span></td>
+        <td><strong>The paper cannot be configured, uploaded and submitted</strong><br><span class="muted">This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception. Re-run the case so a screenshot or recording is attached before this is filed.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6C9PQ-6QEJ</td>
+        <td>admin<br><span class="muted">ADM-37/38</span></td>
+        <td><strong>The marking scheme cannot be created and frozen</strong><br><span class="muted">This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception. Re-run the case so a screenshot or recording is attached before this is filed.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6D3X3-CH2U</td>
+        <td>chief<br><span class="muted">CHF-30/31/32/33/34</span></td>
+        <td><strong>Allocation does not enforce attendance or does not assign the packet</strong><br><span class="muted">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6CYCA-C1WY</td>
+        <td>user-manager<br><span class="muted">USM-02</span></td>
+        <td><strong>The User Manager sidebar is wrong</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6DCEO-U1R2</td>
+        <td>evaluator<br><span class="muted">EVL-06</span></td>
+        <td><strong>The assignment catalog does not list this evaluator's work</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6DCMQ-EMO6</td>
+        <td>evaluator<br><span class="muted">EVL-04/07</span></td>
+        <td><strong>An anonymous or foreign assignment request is accepted</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN6I49M-10O5</td>
+        <td>evaluator<br><span class="muted">EVL-20/21/22/23</span></td>
+        <td><strong>The secure evaluation check does not open the workspace</strong><br><span class="muted">A dialog or overlay was still covering the control when the test clicked it. This is either a UI defect (the overlay never closed) or a test that moved on before the previous step finished. The recording shows which.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN72J5Z-G846</td>
+        <td>evaluator<br><span class="muted">EVL-30/31/32/33/34/35</span></td>
+        <td><strong>Marks cannot be entered or the totals are wrong</strong><br><span class="muted">A dialog or overlay was still covering the control when the test clicked it. This is either a UI defect (the overlay never closed) or a test that moved on before the previous step finished. The recording shows which.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MWN76INL-OAOH</td>
+        <td>evaluator<br><span class="muted">EVL-36/37/38</span></td>
+        <td><strong>Out-of-range marks are stored</strong><br><span class="muted">A dialog or overlay was still covering the control when the test clicked it. This is either a UI defect (the overlay never closed) or a test that moved on before the previous step finished. The recording shows which.</span></td>
+      </tr><tr>
+        <td class="sev">S3</td>
+        <td class="id">DVS-MWN76JOY-RGMT</td>
+        <td>evaluator<br><span class="muted">EVL-60</span></td>
+        <td><strong>The evaluator catalog is slow</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWN7XMIJ-CCVY</td>
+        <td>platform-admin<br><span class="muted">PAC-118</span></td>
+        <td><strong>Institution estate list is readable from a tenant session</strong><br><span class="muted">The title states the behaviour that was expected rather than the fault that was observed, so the record cannot be understood without the raw log. Rewrite it as what actually went wrong, then re-check it against the evidence.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MWYLXR0R-UVH0</td>
+        <td>admin<br><span class="muted">ADM-030</span></td>
+        <td><strong>A semester outside Sem 1 to Sem 8 is accepted</strong><br><span class="muted">This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The application accepted input that its own rules say should have been refused. This is missing or too-weak server-side validation, which is a real defect. Re-run the case so a screenshot or recording is attached before this is filed.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MWYLYBO2-ZAEA</td>
+        <td>chairman<br><span class="muted">CHM-13/14/15/17</span></td>
+        <td><strong>Chief registration accepts invalid profiles</strong><br><span class="muted">This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The application accepted input that its own rules say should have been refused. This is missing or too-weak server-side validation, which is a real defect. Re-run the case so a screenshot or recording is attached before this is filed.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MWYMCJO8-KITK</td>
+        <td>admin<br><span class="muted">ADM-106</span></td>
+        <td><strong>A Chairman sees subjects from another programme</strong><br><span class="muted">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</span></td>
+      </tr><tr>
+        <td class="sev">S3</td>
+        <td class="id">DVS-MX32KJ5M-W176</td>
+        <td>platform-admin<br><span class="muted">PAC-022</span></td>
+        <td><strong>Back and forward navigation breaks the platform console</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S4</td>
+        <td class="id">DVS-MX32KJ5W-DDMG</td>
+        <td>platform-admin<br><span class="muted">PAC-023</span></td>
+        <td><strong>Platform console title does not identify the control plane</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX338ZA0-8GNO</td>
+        <td>scanner-operator<br><span class="muted">SCN-003</span></td>
+        <td><strong>Scanner operating centre does not match its assignment</strong><br><span class="muted">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX3393QG-AOWG</td>
+        <td>scanner-operator<br><span class="muted">SCN-032</span></td>
+        <td><strong>Submitted paper is missing or its settings differ</strong><br><span class="muted">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX3393QL-H7LP</td>
+        <td>scanner-operator<br><span class="muted">SCN-033</span></td>
+        <td><strong>Subject-script list omits the workflow packet</strong><br><span class="muted">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33959T-8LGB</td>
+        <td>scanner-operator<br><span class="muted">SCN-043</span></td>
+        <td><strong>The workflow paper is not selectable for script creation</strong><br><span class="muted">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX33KCIG-9C32</td>
+        <td>user-manager<br><span class="muted">USM-002</span></td>
+        <td><strong>Sidebar exposes User management only and no foreign role module</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX33ZMSS-JLAH</td>
+        <td>platform-admin<br><span class="muted">PAC-025</span></td>
+        <td><strong>Tenant list contains duplicate ids or codes</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX34FD2J-7AF7</td>
+        <td>chief<br><span class="muted">CHF-20/21/22/23</span></td>
+        <td><strong>Evaluator registration, nomination or team listing fails</strong><br><span class="muted">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX34FTAI-8KHA</td>
+        <td>scanner-operator<br><span class="muted">SCN-049</span></td>
+        <td><strong>A page upload intent is missing</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S3</td>
+        <td class="id">DVS-MX34NGO6-JOWB</td>
+        <td>admin<br><span class="muted">ADM-026</span></td>
+        <td><strong>A duplicate regulation code is accepted</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S1</td>
+        <td class="id">DVS-MX36BFEN-U4D4</td>
+        <td>admin<br><span class="muted">ADM-19</span></td>
+        <td><strong>Created configuration records are missing from the catalog</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX3C2VV6-EMO6</td>
+        <td>user-manager<br><span class="muted">USM-056</span></td>
+        <td><strong>Email local-part boundary accepts 64 characters and rejects 65</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX3C2W5W-2GCO</td>
+        <td>user-manager<br><span class="muted">USM-057</span></td>
+        <td><strong>Full email boundary accepts 254 characters and rejects 255</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S3</td>
+        <td class="id">DVS-MX3DKB8V-NCOE</td>
+        <td>platform-admin<br><span class="muted">PAC-030</span></td>
+        <td><strong>University list cannot be narrowed at scale</strong><br><span class="muted">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX3DKFLV-JMUP</td>
+        <td>platform-admin<br><span class="muted">PAC-026</span></td>
+        <td><strong>A provisioned university appears exactly once in the tenant list</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX63HUSJ-8S08</td>
+        <td>user-manager<br><span class="muted">USM-039</span></td>
+        <td><strong>Scanner operator module access offers digitization only</strong><br><span class="muted">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</span></td>
+      </tr><tr>
+        <td class="sev">S3</td>
+        <td class="id">DVS-MX63NA80-PH5B</td>
+        <td>user-manager<br><span class="muted">USM-041</span></td>
+        <td><strong>Role selector offers Exam invigilator as an optional role</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S2</td>
+        <td class="id">DVS-MX8OQRPS-TTTP</td>
+        <td>admin<br><span class="muted">ADM-009</span></td>
+        <td><strong>Unknown-account and wrong-password alerts reveal no account state</strong><br><span class="muted">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</span></td>
+      </tr><tr>
+        <td class="sev">S3</td>
+        <td class="id">DVS-MXAIANN0-6Y7C</td>
+        <td>Demo<br><span class="muted">DEMO-001</span></td>
+        <td><strong>[DEMO] Sign-in button label differs from the documented wording</strong><br><span class="muted">The captured result is only a value, so the record does not show what the screen displayed versus what the case required. The title claims a specific fault, and that claim needs the test case's expected result checked against a fresh screenshot.</span></td>
+      </tr></tbody></table>
+  </section>
+</body></html>

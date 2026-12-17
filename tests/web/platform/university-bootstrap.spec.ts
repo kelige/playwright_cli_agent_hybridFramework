@@ -70,7 +70,7 @@ test.describe("Platform Admin — provision a new university @master @platform @
 
   test.describe.configure({ mode: "serial", timeout: 5 * 60_000 });
 
-  test("provisions the university, completes the Admin handover and stores the runtime", async () => {
+  test("PAC-034 provisions the full university handover contract and stores runtime", async () => {
     let naming = runNaming(0);
     let handover: PlatformUniversityHandover | undefined;
     let university: ProvisionedUniversity | undefined;
@@ -106,8 +106,13 @@ test.describe("Platform Admin — provision a new university @master @platform @
       }
 
       expect(handover.tenantId, "tenant id").not.toBe("");
+      expect(handover.institutionId, "institution id").not.toBe("");
+      expect(handover.name).toBe(naming.name);
+      expect(handover.code).toBe(naming.code);
+      expect(handover.hostname, "tenant hostname").not.toBe("");
       expect(handover.tenantUrl, "tenant URL").toBe(`https://${handover.hostname}`);
-      expect(handover.adminEmail, "administrator email").toContain("@");
+      expect(handover.adminEmail).toBe(naming.adminEmail);
+      expect(handover.adminUserId, "administrator user id").toBeGreaterThan(0);
       expect(handover.temporaryPassword, "one-time administrator password").not.toBe("");
 
       test.info().annotations.push({

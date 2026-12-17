@@ -1,0 +1,42 @@
+{"case":"USM-001","title":"User Manager signs in and reaches the User management workspace","status":"passed","reason":""}
+{"case":"USM-002","title":"Sidebar exposes User management only and no foreign role module","status":"passed","reason":""}
+{"case":"USM-006","title":"Shell banner controls are available to the User Manager","status":"passed","reason":""}
+{"case":"USM-012","title":"Step-up with the User Manager own password succeeds","status":"passed","reason":""}
+{"case":"USM-021","title":"Handover reports the role, the module list and a temporary password","status":"passed","reason":""}
+{"case":"USM-022","title":"Handover carries an expiry for the temporary password","status":"passed","reason":""}
+{"case":"USM-027","title":"Catalog member row reports onboarding status and active flag","status":"passed","reason":""}
+{"case":"USM-032","title":"Created member is listed exactly once across repeated catalog reads","status":"passed","reason":""}
+{"case":"USM-036","title":"Scanner operator defaults to the digitization module only","status":"passed","reason":""}
+{"case":"USM-096","title":"Catalog reads never expose temporary passwords","status":"passed","reason":""}
+{"case":"USM-076","title":"Temporary password grants only the set-password screen","status":"passed","reason":""}
+{"case":"USM-077","title":"Permanent password lands the provisioned user in the intended role shell","status":"passed","reason":""}
+{"case":"USM-025","title":"Provisioned scanner completes first login and reaches Digitization","status":"passed","reason":""}
+{"case":"USM-074","title":"Temporary password stops working after the permanent password is set","status":"passed","reason":""}
+{"case":"USM-026","title":"Newly provisioned user appears in the security catalog","status":"passed","reason":""}
+{"case":"USM-029","title":"Member row clears the temporary-password flag after first login","status":"passed","reason":""}
+{"case":"USM-030","title":"Created scanner is bound to exactly the selected operational centre","status":"passed","reason":""}
+{"case":"USM-098","title":"Every provisioning response is traceable to a member, a user and an expiry","status":"passed","reason":""}
+{"case":"USM-020","title":"Scanner operator is created with an active centre and a handover","status":"passed","reason":""}
+{"case":"USM-044","title":"Scanner operator without an operational centre is rejected","status":"passed","reason":""}
+{"case":"USM-045","title":"Duplicate email is rejected and one member row remains","status":"passed","reason":""}
+{"case":"USM-046","title":"Duplicate email differing only by letter case is rejected","status":"passed","reason":""}
+{"case":"USM-047","title":"Duplicate email with surrounding spaces is rejected","status":"passed","reason":""}
+{"case":"USM-048","title":"Missing first name is rejected","status":"passed","reason":""}
+{"case":"USM-049","title":"Missing last name is rejected","status":"passed","reason":""}
+{"case":"USM-050","title":"Whitespace-only first name is rejected","status":"passed","reason":""}
+{"case":"USM-051","title":"Malformed email without an at-sign is rejected","status":"passed","reason":""}
+{"case":"USM-052","title":"Empty email is rejected","status":"passed","reason":""}
+{"case":"USM-053","title":"Email with two at-signs is rejected","status":"passed","reason":""}
+{"case":"USM-054","title":"Email without a domain is rejected","status":"passed","reason":""}
+{"case":"USM-055","title":"Email containing an internal space is rejected","status":"passed","reason":""}
+{"case":"USM-060","title":"Missing role is rejected","status":"passed","reason":""}
+{"case":"USM-061","title":"Empty role string is rejected","status":"passed","reason":""}
+{"case":"USM-062","title":"Unrecognised role value is rejected","status":"passed","reason":""}
+{"case":"USM-063","title":"Unknown operational centre id is rejected","status":"passed","reason":""}
+{"case":"USM-069","title":"Over-long first name fails without a server error","status":"passed","reason":""}
+{"case":"USM-056","title":"Email local part accepts 64 characters and rejects 65","status":"failed","reason":"expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 400\nReceived:    200\n\nAI triage unavailable: DVS_AI_TRIAGE is false"}
+{"case":"USM-057","title":"Full email length boundary is enforced at 254 characters","status":"failed","reason":"expect(received).toBeLessThan(expected)\n\nExpected: < 300\nReceived:   500\n\nAI triage unavailable: DVS_AI_TRIAGE is false"}
+{"case":"USM-059","title":"Unicode names are stored intact","status":"passed","reason":""}
+{"case":"USM-067","title":"Unknown payload keys are ignored and not applied","status":"passed","reason":""}
+{"case":"USM-068","title":"Second membership for an existing identity is handled explicitly","status":"passed","reason":""}
+{"case":"USM-034","title":"A rejected create leaves the catalog unchanged","status":"passed","reason":""}

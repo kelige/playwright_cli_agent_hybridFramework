@@ -6,6 +6,7 @@ import { ApiSession, okJson, type Json } from "../../../utils/apiClient";
 import { RouteBuilders, Routes } from "../../../api/endpoints/routes";
 import { check } from "../../../utils/defectLog";
 import { roleCredentials } from "../../../utils/roleSignIn";
+import { LoginPage } from "../../../pages/LoginPage";
 
 /**
  * Admin test cases — docs/testcases/02-admin.csv.
@@ -28,7 +29,7 @@ const paperConfig = JSON.parse(
   fs.readFileSync(path.join(testdataDir, "dvs_paper_config.json"), "utf-8"),
 ) as Json;
 
-test.describe("Admin test cases", () => {
+test.describe("Admin test cases @regression", () => {
   test.skip(!tenant, "Run `npm run test:platform` so the workflow provisions a university.");
   test.skip(!admin.email || !admin.password, "The provisioned Admin credentials are missing.");
 
@@ -98,6 +99,37 @@ test.describe("Admin test cases", () => {
         }
       },
     );
+
+  });
+
+  test("ADM-009 unknown account error matches wrong-password error @admin @testcase", async ({ page }) => {
+    await check(
+      "ADM-009",
+      {
+        role: "admin",
+        area: "authentication",
+        severity: "S2",
+        title: "Unknown-account and wrong-password alerts reveal no account state",
+        expected: "both failures use the generic sign-in alert and remain on the login route",
+      },
+      async () => {
+        await page.context().clearCookies();
+        const loginPage = new LoginPage(page);
+        await loginPage.open(tenant);
+        await loginPage.signIn(admin.email, `${admin.password}-wrong`);
+        const genericError =
+          "Unable to sign in. Check your email and password, or contact your administrator.";
+        await expect(page.locator("body")).toContainText(genericError);
+        const wrongPasswordText = await page.locator("body").innerText();
+        expect(new URL(page.url()).pathname).toBe("/");
+
+        await loginPage.signIn(`dvs.unknown.${runId}@example.invalid`, "WrongPass1!");
+        const unknownAccountText = await page.locator("body").innerText();
+        expect(unknownAccountText).toContain(genericError);
+        expect(wrongPasswordText).toContain(genericError);
+        expect(new URL(page.url()).pathname).toBe("/");
+      },
+    );
   });
 
   test("ADM-06 unauthenticated access is refused @admin @testcase", async () => {
@@ -152,7 +184,7 @@ test.describe("Admin test cases", () => {
       );
 
       await check(
-        "ADM-11",
+        "ADM-11/023",
         {
           role: "admin",
           area: "configuration",
@@ -190,7 +222,7 @@ test.describe("Admin test cases", () => {
       );
 
       await check(
-        "ADM-13",
+        "ADM-13/024",
         {
           role: "admin",
           area: "configuration",
@@ -212,7 +244,7 @@ test.describe("Admin test cases", () => {
       );
 
       await check(
-        "ADM-15/16/17/18",
+        "ADM-15/16/17/18/027/028/029",
         {
           role: "admin",
           area: "configuration",
@@ -287,6 +319,36 @@ test.describe("Admin test cases", () => {
             expect(ids[key], `${key} created`).toBeTruthy();
           }
           expect(catalog.subjects.some((row: Json) => row.id === ids.subject)).toBe(true);
+
+          const savedProgramme = ((catalog.programmes ?? []) as Json[]).find(
+            (row) => row.id === ids.programme,
+          );
+          expect(savedProgramme, "created programme appears after catalog reload").toBeTruthy();
+          expect(savedProgramme?.regulation_record_id).toBe(ids.regulation);
+
+          const yearLink = ((catalog.academic_year_regulations ?? []) as Json[]).find(
+            (row) => row.academic_year_id === ids.academicYear && row.regulation_id === ids.regulation,
+          );
+          expect(yearLink, "academic year remains attached to its regulation").toBeTruthy();
+
+          const savedSession = ((catalog.sessions ?? []) as Json[]).find((row) => row.id === ids.session);
+          expect(savedSession).toMatchObject({
+            programme_id: ids.programme,
+            academic_year_id: ids.academicYear,
+            version: 1,
+          });
+
+          const savedSubject = ((catalog.subjects ?? []) as Json[]).find((row) => row.id === ids.subject);
+          expect(savedSubject).toMatchObject({
+            programme_id: ids.programme,
+            regulation_id: ids.regulation,
+            course_id: ids.course,
+            source_academic_year_id: ids.academicYear,
+          });
+          expect(String(savedSubject?.programme_label)).toContain(academic.programme.name);
+          expect(String(savedSubject?.regulation_label)).toContain(academic.regulation.title);
+          expect(String(savedSubject?.course_label)).toContain(academic.course.name);
+          expect(String(savedSubject?.source_academic_year_label)).toContain(academic.academicYear.label);
         },
       );
 
@@ -386,7 +448,7 @@ test.describe("Admin test cases", () => {
       );
 
       await check(
-        "ADM-32/33/34/35/36",
+        "ADM-32/33/34/35/36/044/045/047",
         {
           role: "admin",
           area: "papers",
@@ -408,20 +470,22 @@ test.describe("Admin test cases", () => {
           );
 
           const filesDir = path.join(testdataDir, "files");
-          await okJson(
+          const questionDocument = await okJson<Json>(
             await adminSession.uploadPdf(
               RouteBuilders.configurationPaperQuestionPaper(paperId),
               path.join(filesDir, "question-paper.pdf"),
             ),
             "upload question paper",
           );
-          await okJson(
+          const schemeDocument = await okJson<Json>(
             await adminSession.uploadPdf(
               RouteBuilders.configurationPaperEvaluationScheme(paperId),
               path.join(filesDir, "evaluation-scheme.pdf"),
             ),
             "upload evaluation scheme",
           );
+          expect(questionDocument.document?.kind).toBe("question_paper");
+          expect(schemeDocument.document?.kind).toBe("evaluation_scheme");
 
           const refreshed = await okJson(
             await adminSession.get(RouteBuilders.configurationPaperQuestionContent(paperId)),
@@ -441,7 +505,7 @@ test.describe("Admin test cases", () => {
       );
 
       await check(
-        "ADM-37/38",
+        "ADM-37/38/056",
         {
           role: "admin",
           area: "marking schemes",
@@ -610,6 +674,26 @@ test.describe("Admin test cases", () => {
           // The sensitive-action gate answers 428 (precondition required) or an
           // authorization refusal; both must stop the creation.
           expect([401, 403, 428]).toContain(response.status());
+
+          await check(
+            "ADM-082",
+            {
+              role: "admin",
+              area: "user provisioning and RBAC",
+              severity: "S1",
+              title: "Membership creation without step-up creates no user",
+              expected: "write is refused and candidate email remains absent",
+            },
+            async () => {
+              expect([401, 403, 428]).toContain(response.status());
+              const after = await okJson(
+                await adminSession.get(Routes.SECURITY_CATALOG),
+                "catalog after missing step-up",
+              );
+              expect(after.members.some((member: Json) => member.email === `dvs.nostep.${runId.toLowerCase()}@example.com`))
+                .toBe(false);
+            },
+          );
         },
       );
 
@@ -647,6 +731,110 @@ test.describe("Admin test cases", () => {
             "security catalog refresh",
           );
           expect(catalog.members.some((member: Json) => member.email === email)).toBe(true);
+
+          await check(
+            "ADM-076",
+            {
+              role: "admin",
+              area: "user provisioning and RBAC",
+              severity: "S2",
+              title: "A duplicate user email is refused",
+              expected: "second create returns 4xx and the catalog keeps one member",
+            },
+            async () => {
+              const duplicate = await adminSession.post(Routes.SECURITY_MEMBERSHIPS, {
+                first_name: "first",
+                last_name: "usermanager",
+                email,
+                role: "user_manager",
+                permissions: [],
+                enabled_modules: ["enterprise", "security"],
+                operational_centre_id: centreId || null,
+                programme_id: null,
+                custom_fields: {},
+              });
+              expect(duplicate.status()).toBeGreaterThanOrEqual(400);
+              expect(duplicate.status()).toBeLessThan(500);
+              const after = await okJson(
+                await adminSession.get(Routes.SECURITY_CATALOG),
+                "catalog after duplicate email",
+              );
+              expect(after.members.filter((member: Json) => member.email === email)).toHaveLength(1);
+            },
+          );
+
+          await check(
+            "ADM-078",
+            {
+              role: "admin",
+              area: "user provisioning and RBAC",
+              severity: "S2",
+              title: "Examination Controller cannot be provisioned",
+              expected: "forged role is refused and no member is created",
+            },
+            async () => {
+              expect((await adminSession.stepUp(admin.password)).status()).toBe(200);
+              const invalidEmail = `dvs.examination-controller.${runId.toLowerCase()}@example.com`;
+              const invalid = await adminSession.post(Routes.SECURITY_MEMBERSHIPS, {
+                first_name: "Legacy",
+                last_name: "Controller",
+                email: invalidEmail,
+                role: "examination_controller",
+                permissions: [],
+                enabled_modules: [],
+                operational_centre_id: centreId || null,
+                programme_id: null,
+                custom_fields: {},
+              });
+              expect(invalid.status()).toBeGreaterThanOrEqual(400);
+              expect(invalid.status()).toBeLessThan(500);
+              const after = await okJson(
+                await adminSession.get(Routes.SECURITY_CATALOG),
+                "catalog after invalid role",
+              );
+              expect(after.members.some((member: Json) => member.email === invalidEmail)).toBe(false);
+            },
+          );
+
+          await check(
+            "ADM-079",
+            {
+              role: "admin",
+              area: "user provisioning and RBAC",
+              severity: "S1",
+              title: "Membership payload cannot widen a Scanner Operator scope",
+              expected: "extra permission and module are refused or dropped by role rules",
+            },
+            async () => {
+              expect((await adminSession.stepUp(admin.password)).status()).toBe(200);
+              const scannerEmail = `dvs.scope-boundary.${runId.toLowerCase()}@example.com`;
+              const response = await adminSession.post(Routes.SECURITY_MEMBERSHIPS, {
+                first_name: "Scope",
+                last_name: "Boundary",
+                email: scannerEmail,
+                role: "scanner_operator",
+                permissions: ["manage_security_policy"],
+                enabled_modules: ["digitization", "security"],
+                operational_centre_id: centreId || null,
+                programme_id: null,
+                custom_fields: {},
+              });
+              expect(response.status()).toBeLessThan(500);
+              if (response.status() < 300) {
+                const after = await okJson(
+                  await adminSession.get(Routes.SECURITY_CATALOG),
+                  "catalog after role-scope create",
+                );
+                const member = (after.members as Json[]).find((row) => row.email === scannerEmail);
+                if (!member) throw new Error("Created Scanner Operator is missing from the catalog.");
+                expect(member.role).toBe("scanner_operator");
+                expect(member.enabled_modules).toEqual(after.role_module_rules.scanner_operator);
+                expect(member.permissions).not.toContain("manage_security_policy");
+              } else {
+                expect(response.status()).toBeGreaterThanOrEqual(400);
+              }
+            },
+          );
         },
       );
 
@@ -673,6 +861,26 @@ test.describe("Admin test cases", () => {
             custom_fields: {},
           });
           expect(missing.status()).toBeGreaterThanOrEqual(400);
+
+          await check(
+            "ADM-025",
+            {
+              role: "admin",
+              area: "academic configuration",
+              severity: "S1",
+              title: "A Chairman membership without a programme is rejected",
+              expected: "request is refused and no Chairman member is created",
+            },
+            async () => {
+              expect(missing.status()).toBeGreaterThanOrEqual(400);
+              const catalog = await okJson(
+                await adminSession.get(Routes.SECURITY_CATALOG),
+                "catalog after Chairman without programme",
+              );
+              expect(catalog.members.some((member: Json) => member.email === `dvs.chairman.noprog.${runId.toLowerCase()}@example.com`))
+                .toBe(false);
+            },
+          );
 
           const created = await okJson(
             await adminSession.post(Routes.SECURITY_MEMBERSHIPS, {
@@ -715,6 +923,26 @@ test.describe("Admin test cases", () => {
             custom_fields: {},
           });
           expect(response.status()).toBeGreaterThanOrEqual(400);
+
+          await check(
+            "ADM-077",
+            {
+              role: "admin",
+              area: "user provisioning and RBAC",
+              severity: "S2",
+              title: "Scanner Operator without an operational centre is refused",
+              expected: "4xx and no scanner membership is created",
+            },
+            async () => {
+              expect(response.status()).toBeGreaterThanOrEqual(400);
+              const catalog = await okJson(
+                await adminSession.get(Routes.SECURITY_CATALOG),
+                "catalog after Scanner without centre",
+              );
+              expect(catalog.members.some((member: Json) => member.email === `dvs.scanner.nocentre.${runId.toLowerCase()}@example.com`))
+                .toBe(false);
+            },
+          );
         },
       );
     } finally {
@@ -744,9 +972,44 @@ test.describe("Admin test cases", () => {
           const policy = catalog.policy as Json;
           expect(typeof policy.version, "policy version").toBe("number");
 
+          await check(
+            "ADM-090",
+            {
+              role: "admin",
+              area: "evaluation security policy",
+              severity: "S2",
+              title: "Evaluation security policy has a numeric version",
+              expected: "security catalog exposes the policy body and numeric version",
+            },
+            async () => {
+              expect(typeof policy.version).toBe("number");
+              expect(Number.isFinite(policy.version)).toBe(true);
+            },
+          );
+
           const noStepUp = await adminSession.put(Routes.SECURITY_POLICY, policy);
           expect([401, 403, 428], "policy save without step-up").toContain(noStepUp.status());
 
+          await check(
+            "ADM-093",
+            {
+              role: "admin",
+              area: "evaluation security policy",
+              severity: "S1",
+              title: "Policy save without step-up is refused without changing version",
+              expected: "write is refused and policy version remains unchanged",
+            },
+            async () => {
+              expect([401, 403, 428]).toContain(noStepUp.status());
+              const afterRefusal = await okJson(
+                await adminSession.get(Routes.SECURITY_CATALOG),
+                "catalog after policy refusal",
+              );
+              expect((afterRefusal.policy as Json).version).toBe(policy.version);
+            },
+          );
+
+          const saveStarted = Date.now();
           expect((await adminSession.stepUp(admin.password)).status()).toBe(200);
           const saved = await okJson(
             await adminSession.put(Routes.SECURITY_POLICY, policy),
@@ -754,8 +1017,56 @@ test.describe("Admin test cases", () => {
           );
           expect(saved.version).toBe(policy.version + 1);
 
+          await check(
+            "ADM-091",
+            {
+              role: "admin",
+              area: "evaluation security policy",
+              severity: "S2",
+              title: "Saving policy with step-up increments its version once",
+              expected: "saved policy version equals the previous version plus one",
+            },
+            async () => {
+              expect(saved.version).toBe(policy.version + 1);
+            },
+          );
+
+          const saveDuration = Date.now() - saveStarted;
+          await check(
+            "ADM-101",
+            {
+              role: "admin",
+              area: "evaluation security policy",
+              severity: "S3",
+              title: "Policy save with step-up completes inside the configured timeout",
+              expected: "step-up and save complete within the test request budget",
+            },
+            async () => {
+              expect(saveDuration).toBeLessThan(test.info().timeout);
+            },
+          );
+
           const stale = await adminSession.put(Routes.SECURITY_POLICY, policy);
           expect(stale.status()).toBe(409);
+
+          await check(
+            "ADM-092",
+            {
+              role: "admin",
+              area: "evaluation security policy",
+              severity: "S1",
+              title: "A stale policy version is refused without reverting current values",
+              expected: "stale write returns 409 and catalog keeps the new version",
+            },
+            async () => {
+              expect(stale.status()).toBe(409);
+              const afterStale = await okJson(
+                await adminSession.get(Routes.SECURITY_CATALOG),
+                "catalog after stale policy write",
+              );
+              expect((afterStale.policy as Json).version).toBe(saved.version);
+            },
+          );
         },
       );
 
@@ -778,6 +1089,177 @@ test.describe("Admin test cases", () => {
       );
     } finally {
       await adminSession.dispose();
+    }
+  });
+
+  test("ADM-088 security catalog reads stay inside the request timeout @admin @testcase", async () => {
+    await check(
+      "ADM-088",
+      {
+        role: "admin",
+        area: "user provisioning and RBAC",
+        severity: "S3",
+        title: "Security catalog returns the full member list inside the timeout",
+        expected: "catalog read succeeds with members and finishes before the configured test timeout",
+      },
+      async () => {
+        const session = await ApiSession.login(admin.email, admin.password);
+        try {
+          const started = Date.now();
+          const catalog = await okJson<Json>(
+            await session.get(Routes.SECURITY_CATALOG),
+            "Admin security catalog",
+          );
+          expect(Array.isArray(catalog.members)).toBe(true);
+          expect(catalog.members.length).toBeGreaterThan(0);
+          expect(Date.now() - started).toBeLessThan(test.info().timeout);
+        } finally {
+          await session.dispose();
+        }
+      },
+    );
+  });
+
+  test("ADM-085 parallel duplicate memberships create one member @admin @testcase", async () => {
+    test.setTimeout(60_000);
+    test.skip(!writes, "Set DVS_ALLOW_WRITES=true to test concurrent membership writes.");
+    const first = await ApiSession.login(admin.email, admin.password);
+    const second = await ApiSession.login(admin.email, admin.password);
+    try {
+      const catalog = await okJson<Json>(await first.get(Routes.SECURITY_CATALOG), "security catalog");
+      const centreId = String(catalog.centres[0]?.id ?? "");
+      expect(centreId).not.toBe("");
+      expect((await Promise.all([first.stepUp(admin.password), second.stepUp(admin.password)])).every((r) => r.status() === 200))
+        .toBe(true);
+
+      await check(
+        "ADM-085",
+        {
+          role: "admin",
+          area: "user provisioning and RBAC",
+          severity: "S2",
+          title: "Concurrent duplicate user creates leave one membership",
+          expected: "exactly one request succeeds and catalog contains one matching member",
+        },
+        async () => {
+          const email = `dvs.admin.parallel.${runId.toLowerCase()}@example.com`;
+          const payload = {
+            first_name: "Parallel",
+            last_name: "Admin",
+            email,
+            role: "scanner_operator",
+            permissions: [],
+            enabled_modules: ["digitization"],
+            operational_centre_id: centreId,
+            programme_id: null,
+            custom_fields: {},
+          };
+          const responses = await Promise.all([
+            first.post(Routes.SECURITY_MEMBERSHIPS, payload),
+            second.post(Routes.SECURITY_MEMBERSHIPS, payload),
+          ]);
+          const statuses = responses.map((response) => response.status());
+          expect(statuses.filter((status) => status >= 200 && status < 300)).toHaveLength(1);
+          expect(statuses.filter((status) => status >= 400 && status < 500)).toHaveLength(1);
+          const after = await okJson<Json>(
+            await first.get(Routes.SECURITY_CATALOG),
+            "catalog after concurrent duplicate",
+          );
+          expect(after.members.filter((member: Json) => member.email === email)).toHaveLength(1);
+        },
+      );
+    } finally {
+      await first.dispose();
+      await second.dispose();
+    }
+  });
+
+  test("ADM-098 concurrent policy updates preserve optimistic locking @admin @testcase", async () => {
+    test.setTimeout(60_000);
+    test.skip(!writes, "Set DVS_ALLOW_WRITES=true to test concurrent policy writes.");
+    const first = await ApiSession.login(admin.email, admin.password);
+    const second = await ApiSession.login(admin.email, admin.password);
+    try {
+      const catalog = await okJson<Json>(await first.get(Routes.SECURITY_CATALOG), "security catalog");
+      const policy = catalog.policy as Json;
+      expect((await Promise.all([first.stepUp(admin.password), second.stepUp(admin.password)])).every((r) => r.status() === 200))
+        .toBe(true);
+
+      await check(
+        "ADM-098",
+        {
+          role: "admin",
+          area: "evaluation security policy",
+          severity: "S2",
+          title: "Concurrent policy saves produce one success and one conflict",
+          expected: "one save returns 2xx, one returns 409 and version advances once",
+        },
+        async () => {
+          const responses = await Promise.all([
+            first.put(Routes.SECURITY_POLICY, policy),
+            second.put(Routes.SECURITY_POLICY, policy),
+          ]);
+          const statuses = responses.map((response) => response.status());
+          expect(statuses.filter((status) => status >= 200 && status < 300)).toHaveLength(1);
+          expect(statuses.filter((status) => status === 409)).toHaveLength(1);
+          const after = await okJson<Json>(
+            await first.get(Routes.SECURITY_CATALOG),
+            "catalog after concurrent policy saves",
+          );
+          expect((after.policy as Json).version).toBe(policy.version + 1);
+        },
+      );
+    } finally {
+      await first.dispose();
+      await second.dispose();
+    }
+  });
+
+  test("ADM-099 policy mass assignment cannot change role or tenant @admin @testcase", async () => {
+    test.skip(!writes, "Set DVS_ALLOW_WRITES=true to test policy payload handling.");
+    const session = await ApiSession.login(admin.email, admin.password);
+    try {
+      const meBefore = await okJson<Json>(await session.get(Routes.AUTH_ME), "auth/me before policy write");
+      const catalog = await okJson<Json>(await session.get(Routes.SECURITY_CATALOG), "security catalog");
+      const policy = catalog.policy as Json;
+      expect((await session.stepUp(admin.password)).status()).toBe(200);
+
+      await check(
+        "ADM-099",
+        {
+          role: "admin",
+          area: "evaluation security policy",
+          severity: "S1",
+          title: "Unexpected policy keys cannot change identity or tenant scope",
+          expected: "unknown keys are dropped and Admin identity remains unchanged",
+        },
+        async () => {
+          const response = await session.put(Routes.SECURITY_POLICY, {
+            ...policy,
+            role: "university_admin",
+            permissions: ["*"],
+            tenant_id: "foreign-tenant",
+          });
+          expect(response.status()).toBeLessThan(500);
+          if (response.status() < 300) {
+            const after = await okJson<Json>(
+              await session.get(Routes.SECURITY_CATALOG),
+              "catalog after unknown policy keys",
+            );
+            const updated = after.policy as Json;
+            expect(updated.role).toBeUndefined();
+            expect(updated.permissions).toBeUndefined();
+            expect(updated.tenant_id).toBeUndefined();
+            const meAfter = await okJson<Json>(await session.get(Routes.AUTH_ME), "auth/me after policy write");
+            expect(meAfter.role).toBe(meBefore.role);
+            expect(meAfter.tenant?.id).toBe(meBefore.tenant?.id);
+          } else {
+            expect(response.status()).toBeGreaterThanOrEqual(400);
+          }
+        },
+      );
+    } finally {
+      await session.dispose();
     }
   });
 

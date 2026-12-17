@@ -1,0 +1,96 @@
+{"case":"CHM-027","title":"Catalog lists only the assigned programme subjects","status":"passed","reason":""}
+{"case":"CHM-028","title":"Subject filter narrows the catalog to one subject","status":"passed","reason":""}
+{"case":"CHM-029","title":"Foreign subject id returns no rows or a refusal","status":"passed","reason":""}
+{"case":"CHM-036","title":"Catalog rows reference only in-programme evaluators","status":"passed","reason":""}
+{"case":"CHM-030","title":"Nomination with a foreign subject is refused","status":"passed","reason":""}
+{"case":"CHM-031","title":"Nomination of an evaluator outside the programme is refused","status":"passed","reason":""}
+{"case":"CHM-032","title":"Registration with an out-of-programme subject is refused","status":"passed","reason":""}
+{"case":"CHM-048","title":"A non-chief profile cannot be registered","status":"passed","reason":""}
+{"case":"CHM-049","title":"A non-chief grade value is refused","status":"passed","reason":""}
+{"case":"CHM-088","title":"The chairman cannot accept a nomination","status":"passed","reason":""}
+{"case":"CHM-090","title":"Accepting an unknown nomination id is refused","status":"passed","reason":""}
+{"case":"CHM-097","title":"Non-uuid evaluator id is refused","status":"passed","reason":""}
+{"case":"CHM-098","title":"Empty subject id in a nomination is refused","status":"passed","reason":""}
+{"case":"CHM-102","title":"An evaluator cannot create chairman nominations","status":"failed","reason":"expect(received).toContain(expected) // indexOf\n\nExpected value: 428\nReceived array: [401, 403, 404, 422]\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"CHM-104","title":"Wrong-typed nomination payload is refused cleanly","status":"passed","reason":""}
+{"case":"CHM-059","title":"Email is normalised and duplicate detection ignores case","status":"failed","reason":"expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 2\nReceived array:  [{\"availability\": [], \"available_from\": null, \"available_to\": null, \"chief_id\": null, \"chief_name\": null, \"custom_fields\": {}, \"daily_capacity\": 20, \"department\": \"CSE\", \"designation\": \"\", \"display_name\": \"Pending Chief mxpo0heb\", \"email\": \"pending.dup.mxpo0heb@example.com\", \"employee_id\": \"\", \"employment_details\": {}, \"employment_type\": \"permanent\", \"evaluator_code\": \"EV-500E4DFC\", \"expertise\": [{\"id\": \"957751e2-a6c5-4380-adec-7ee0b628a208\", \"level\": 3, \"subject_code\": \"DVSOQ0SXMS1\", \"subject_id\": \"799040d2-0726-4e82-9b69-fa0ea74e9016\", \"subject_name\": \"Scale Subject 1 OQ0SXM\", \"verified\": false, \"years_experience\": 10}], \"face_enrolled\": false, \"face_enrolled_at\": null, \"face_model_version\": \"\", \"face_status\": \"not_enrolled\", \"grade\": \"chief\", \"id\": \"19fee1d6-308d-4161-8d8d-b9c1bbf65e6b\", \"institution_name\": \"DVS Automation Institute\", \"is_system_ai\": false, \"last_identity_verified_at\": null, \"login_enabled\": false, \"mobile\": \"\", \"qualification\": \"\", \"status\": \"active\", \"team_count\": 0, \"user_id\": null, \"version\": 1, \"years_experience\": 10}, {\"availability\": [], \"available_from\": null, \"available_to\": null, \"chief_id\": null, \"chief_name\": null, \"custom_fields\": {}, \"daily_capacity\": 20, \"department\": \"CSE\", \"designation\": \"\", \"display_name\": \"Pending Chief mxpo0heb\", \"email\": \"pending.dup.mxpo0heb@example.com\", \"employee_id\": \"\", \"employment_details\": {}, \"employment_type\": \"permanent\", \"evaluator_code\": \"EV-57429165\", \"expertise\": [{\"id\": \"3ba6fc14-db45-4bd0-ac4d-aff6fc852b80\", \"level\": 3, \"subject_code\": \"DVSOQ0SXMS1\", \"subject_id\": \"799040d2-0726-4e82-9b69-fa0ea74e9016\", \"subject_name\": \"Scale Subject 1 OQ0SXM\", \"verified\": false, \"years_experience\": 10}], \"face_enrolled\": false, \"face_enrolled_at\": null, \"face_model_version\": \"\", \"face_status\": \"not_enrolled\", \"grade\": \"chief\", \"id\": \"69a8ca74-a59b-4d3d-b4cc-6627c09d8c4b\", \"institution_name\": \"DVS Automation Institute\", \"is_system_ai\": false, \"last_identity_verified_at\": null, \"login_enabled\": false, \"mobile\": \"\", \"qualification\": \"\", \"status\": \"active\", \"team_count\": 0, \"user_id\": null, \"version\": 1, \"years_experience\": 10}]\n\nAI triage: [data, medium confidence, local-rules] The error text points to missing, duplicate or invalid test data. Next step: Verify the case data and target record before rerunning."}
+{"case":"CHM-103","title":"A nomination burst is bounded and leaves no duplicates","status":"passed","reason":""}
+{"case":"CHM-106","title":"Can_nominate flips to false after a nomination","status":"failed","reason":"expect(received).toBe(expected) // Object.is equality\n\nExpected: \"false\"\nReceived: \"true\"\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"CHM-123","title":"Chief registration responds inside the agreed budget","status":"passed","reason":""}
+{"case":"CHM-109","title":"Chairman can see moderation reports addressed to it","status":"passed","reason":""}
+{"case":"CHM-110","title":"Moderation report is forwarded to Admin","status":"passed","reason":""}
+{"case":"CHM-111","title":"Admin receives the forwarded report","status":"passed","reason":""}
+{"case":"CHM-116","title":"Chairman history matches its schema","status":"passed","reason":""}
+{"case":"CHM-117","title":"History records the run registration and nomination","status":"passed","reason":""}
+{"case":"CHM-118","title":"History is append-only from the chairman surface","status":"passed","reason":""}
+{"case":"CHM-120","title":"Catalog read stays responsive with a large subject list","status":"passed","reason":""}
+{"case":"CHF-007","title":"Chief cannot open the evaluator marking workspace","status":"passed","reason":""}
+{"case":"CHF-008","title":"Chief summary returns every documented counter","status":"passed","reason":""}
+{"case":"CHF-009","title":"Chief summary subject scope equals the accepted nominations exactly","status":"passed","reason":""}
+{"case":"CHF-016","title":"Accepting the nomination unlocks the chief subject scope","status":"passed","reason":""}
+{"case":"CHF-049","title":"Allocation is refused when the evaluator has no recorded attendance","status":"passed","reason":""}
+{"case":"CHF-060","title":"A submitted packet appears ready for allocation","status":"passed","reason":""}
+{"case":"CHF-078","title":"The examiner batch list contains only this chief's batches","status":"passed","reason":""}
+{"case":"CHF-079","title":"Subject groups of a foreign chief's batch are refused","status":"passed","reason":""}
+{"case":"CHF-081","title":"A foreign moderation operation cannot be decided","status":"passed","reason":""}
+{"case":"CHF-082","title":"Moderation selection on a foreign batch is refused","status":"passed","reason":""}
+{"case":"CHF-085","title":"The assignment viewer is scoped to owned assignments","status":"passed","reason":""}
+{"case":"CHF-087","title":"Chairman-only routes are refused to the chief","status":"passed","reason":""}
+{"case":"CHF-090","title":"A submitted evaluation appears as a moderation source","status":"passed","reason":""}
+{"case":"CHF-091","title":"Creating the moderation selection produces an operation","status":"passed","reason":""}
+{"case":"CHF-092","title":"Approving with the current version completes the operation","status":"passed","reason":""}
+{"case":"CHF-104","title":"A moderation report is created for the group and evaluator","status":"passed","reason":""}
+{"case":"CHF-105","title":"Sending the report sets it to submitted and delivers it to the Chairman","status":"passed","reason":""}
+{"case":"CHF-108","title":"The chief moderation report summary returns the documented counters","status":"passed","reason":""}
+{"case":"CHF-113","title":"Live monitoring shows help and blocking evidence per evaluator","status":"passed","reason":""}
+{"case":"CHF-115","title":"Live monitoring is scoped to the chief's own batch","status":"passed","reason":""}
+{"case":"CHF-116","title":"Live monitoring responds inside the timeout for a large batch","status":"passed","reason":""}
+{"case":"CHF-117","title":"Chief evaluator history records the actions with actor and time","status":"passed","reason":""}
+{"case":"EVL-026","title":"Enrollment cannot succeed without a live camera capture","status":"passed","reason":""}
+{"case":"EVL-066","title":"Marks persist as a draft after Save and exit and reopen","status":"passed","reason":""}
+{"case":"EVL-075","title":"Submitting through the API before the timer ends is refused","status":"passed","reason":""}
+{"case":"EVL-083","title":"A duplicate submit of the same evaluation is rejected and creates no second record","status":"passed","reason":""}
+{"case":"EVL-107","title":"Evaluator cannot read another tenant's script","status":"passed","reason":""}
+{"case":"EVL-109","title":"The assignment lock prevents a second concurrent marking session","status":"passed","reason":""}
+{"case":"PAC-006","title":"Device-tagged login body yields a browser-parity session","status":"passed","reason":""}
+{"case":"PAC-036","title":"Provisioning success status is stable","status":"passed","reason":""}
+{"case":"PAC-011","title":"Signing out ends the platform session","status":"passed","reason":""}
+{"case":"PAC-077","title":"Update with an empty body changes nothing","status":"passed","reason":""}
+{"case":"PAC-089","title":"University details can be updated","status":"failed","reason":"expect(received).toBeLessThan(expected)\n\nExpected: < 300\nReceived:   422\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"PAC-094","title":"Administrator password reset issues a new handover","status":"passed","reason":""}
+{"case":"PAC-098","title":"Tenant switch changes the active control-plane context","status":"passed","reason":""}
+{"case":"PAC-101","title":"No decommission path exists in the documented surface","status":"passed","reason":""}
+{"case":"PAC-113","title":"An institution can be created","status":"passed","reason":""}
+{"case":"PAC-079","title":"Handover administrator id identifies the created user","status":"passed","reason":""}
+{"case":"SCN-013","title":"Subject papers are limited to the assigned centre","status":"passed","reason":""}
+{"case":"SCN-014","title":"Scanner cannot create a script for another centre's paper","status":"passed","reason":""}
+{"case":"SCN-017","title":"Scanner cannot submit another centre's subject group","status":"passed","reason":""}
+{"case":"SCN-018","title":"Scanner cannot finalize another centre's upload record","status":"passed","reason":""}
+{"case":"SCN-039","title":"The reports config exposes the five receiving report definitions","status":"passed","reason":""}
+{"case":"SCN-086","title":"Stored page numbers are contiguous 1..N","status":"passed","reason":""}
+{"case":"SCN-096","title":"Catalog reads stay inside the agreed latency budget","status":"passed","reason":""}
+{"case":"SCN-118","title":"The Scanner cannot un-submit or re-open a packet","status":"passed","reason":""}
+{"case":"SCN-120","title":"A submission is attributable to the operator in an audit record","status":"passed","reason":""}
+{"case":"USM-100","title":"Refused escalation attempts leave an auditable trace","status":"passed","reason":""}
+{"case":"PAC-145","title":"Provisioned tenant row exists exactly once","status":"passed","reason":""}
+{"case":"PAC-146","title":"University administrator row is linked to the tenant with the admin role","status":"passed","reason":""}
+{"case":"PAC-147","title":"One-time handover password is stored hashed, never plaintext","status":"passed","reason":""}
+{"case":"PAC-148","title":"Provisioning audit row is appended and immutable","status":"passed","reason":""}
+{"case":"CHM-147","title":"Chief profile and subject link persist with grade chief","status":"passed","reason":""}
+{"case":"CHM-148","title":"Nomination lifecycle has one active row per chief and subject","status":"passed","reason":""}
+{"case":"CHM-149","title":"Report forwarding persists destination and timestamp","status":"passed","reason":""}
+{"case":"CHF-121","title":"Allocation assigns every group script to one evaluator","status":"passed","reason":""}
+{"case":"CHF-122","title":"Attendance row appears only after the face step","status":"passed","reason":""}
+{"case":"CHF-123","title":"Moderation decision and sample reviews persist with version","status":"passed","reason":""}
+{"case":"EVL-069","title":"Re-saving after a reload does not duplicate rows for the same question","status":"passed","reason":""}
+{"case":"EVL-142","title":"Submitted evaluation row is stored exactly once","status":"passed","reason":""}
+{"case":"EVL-143","title":"Marks rows match the workspace totals","status":"passed","reason":""}
+{"case":"EVL-144","title":"Draft marks persist and are replaced on submit","status":"passed","reason":""}
+{"case":"EVL-145","title":"Face enrollment row is single per user","status":"passed","reason":""}
+{"case":"SCN-121","title":"Script row records the configured page count and stored state","status":"passed","reason":""}
+{"case":"SCN-122","title":"Page rows keep checksum, size and content type","status":"passed","reason":""}
+{"case":"SCN-123","title":"Packet counters match the script states","status":"passed","reason":""}
+{"case":"SCN-124","title":"Centre scope prevents foreign paper rows","status":"passed","reason":""}
+{"case":"USM-122","title":"Credential row stores a hash and expiry, then clears the temporary flag","status":"passed","reason":""}
+{"case":"USM-123","title":"Duplicate email cannot create a second active membership","status":"passed","reason":""}
+{"case":"USM-124","title":"Provisioning audit row records actor and target","status":"passed","reason":""}

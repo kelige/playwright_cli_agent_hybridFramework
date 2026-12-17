@@ -1,0 +1,13 @@
+{"case":"PAC-018","title":"Platform Universities nav opens the university management view","status":"passed","reason":""}
+{"case":"PAC-019","title":"Console lands authenticated after sign-in","status":"passed","reason":""}
+{"case":"PAC-020","title":"Reloading the console keeps the session","status":"passed","reason":""}
+{"case":"PAC-021","title":"Tenant workspaces are not exposed on the console","status":"passed","reason":""}
+{"case":"PAC-022","title":"Back and forward navigation keeps the console usable","status":"failed","reason":"expect(locator).toBeVisible() failed\n\nLocator: getByText('University management', { exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('University management', { exact: true }) with timeout 10000ms\n  - waiting for getByText('University management', { exact: true })\n\n\nAI triage unavailable: DVS_AI_TRIAGE is false"}
+{"case":"PAC-023","title":"Console document title identifies the control plane","status":"failed","reason":"expect(received).not.toBe(expected) // Object.is equality\n\nExpected: not \"ADMIEZO | Evaluation Operations\"\n\nAI triage unavailable: DVS_AI_TRIAGE is false"}
+{"case":"PAC-030","title":"University list can be narrowed at scale","status":"failed","reason":"locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Universities', exact: true }).or(getByRole('link', { name: 'Universities', exact: true })).first()\n\n\nAI triage unavailable: DVS_AI_TRIAGE is false"}
+{"case":"PAC-01","title":"PAC-01","status":"passed","reason":""}
+{"case":"PAC-026","title":"A provisioned university appears exactly once","status":"failed","reason":"expect(received).toBe(expected) // Object.is equality\n\nExpected: 317\nReceived: 316\n\nAI triage unavailable: DVS_AI_TRIAGE is false"}
+{"case":"PAC-028","title":"Row scope fields are present and stable","status":"passed","reason":""}
+{"case":"PAC-05","title":"PAC-05","status":"passed","reason":""}
+{"case":"PAC-065","title":"Control plane survives a malformed JSON body","status":"passed","reason":""}
+{"case":"PAC-29","title":"PAC-29","status":"passed","reason":""}

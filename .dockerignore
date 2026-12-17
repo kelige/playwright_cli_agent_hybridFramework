@@ -14,9 +14,16 @@ allure-report
 custom-report
 playwright-report
 
-#  Documentation & prompts (not needed at runtime)
-docs/
-prompts/
+#  Documentation (not needed at runtime)
+#  Exception: docs/testcases holds the case CSVs that utils/caseManifest.ts and the
+#  coverage scan read, and prompts/db.sqlite3 is the verified read-only database
+#  reference. Excluding those folders wholesale made those commands fail in a
+#  standalone container (compose masks this by bind-mounting the project root).
+docs/reports
+docs/*.md
+prompts/*.md
+prompts/*.sqlite
+!prompts/db.sqlite3
 *.md
 
 #  CI/CD & platform-specific config

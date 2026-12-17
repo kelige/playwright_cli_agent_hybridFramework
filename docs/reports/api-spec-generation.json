@@ -1,0 +1,1837 @@
+{
+  "generatedAt": "2026-12-04T07:39:36.300Z",
+  "applied": true,
+  "generated": [
+    {
+      "id": "PAC-007",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/tenants",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "PAC-010",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "PAC-012",
+      "role": "platform-admin",
+      "method": "POST",
+      "path": "/api/v1/enterprise/tenants",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "PAC-017",
+      "role": "platform-admin",
+      "method": "POST",
+      "path": "/api/v1/enterprise/tenants",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "PAC-024",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/tenants",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "PAC-035",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/institutions",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "PAC-055",
+      "role": "platform-admin",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "PAC-086",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "PAC-102",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/control-plane",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "PAC-104",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/control-plane",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "PAC-105",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/control-plane/audit?limit=100",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200,
+          100
+        ]
+      }
+    },
+    {
+      "id": "PAC-111",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/control-plane/audit?limit=100",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "PAC-112",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/institutions",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "PAC-115",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/domain-context",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "PAC-118",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/tenants",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          401,
+          403,
+          404
+        ]
+      }
+    },
+    {
+      "id": "PAC-125",
+      "role": "platform-admin",
+      "method": "GET",
+      "path": "/api/v1/enterprise/tenants?page=2&limit=5&unknown=1",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "ADM-016",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "ADM-019",
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/v1/security/memberships",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "ADM-035",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/v1/configuration/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "ADM-081",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/v1/security/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "ADM-088",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/v1/security/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "CHM-009",
+      "role": "chairman",
+      "method": "GET",
+      "path": "/api/v1/chairman/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          401,
+          403
+        ]
+      }
+    },
+    {
+      "id": "CHM-010",
+      "role": "chairman",
+      "method": "GET",
+      "path": "/api/v1/chairman/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHM-022",
+      "role": "chairman",
+      "method": "POST",
+      "path": "/api/v1/security/memberships",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          401,
+          403
+        ]
+      }
+    },
+    {
+      "id": "CHM-024",
+      "role": "chairman",
+      "method": "GET",
+      "path": "/api/v1/security/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          401,
+          403
+        ]
+      }
+    },
+    {
+      "id": "CHM-062",
+      "role": "chairman",
+      "method": "POST",
+      "path": "/api/v1/evaluator-management",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHM-107",
+      "role": "chairman",
+      "method": "POST",
+      "path": "/api/v1/evaluator-management",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-005",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/chief/summary",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-006",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/security/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          403
+        ]
+      }
+    },
+    {
+      "id": "CHF-010",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/chief/summary",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-011",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/chief/summary",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          401,
+          403
+        ]
+      }
+    },
+    {
+      "id": "CHF-014",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/chief/summary",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-015",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/chairman/my-nominations",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-050",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/allocation/examiner-batches",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-083",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/chief/summary",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-084",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/chief/summary",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          403
+        ]
+      }
+    },
+    {
+      "id": "CHF-086",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/evaluator-management/face/status",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-088",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/configuration/catalog?table_key=papers&table_offset=0&table_limit=10",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-089",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/evaluation-workflow/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "CHF-112",
+      "role": "chief-examiner",
+      "method": "GET",
+      "path": "/api/v1/phase4/hierarchy-monitoring",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "EVL-004",
+      "role": "evaluator",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "EVL-010",
+      "role": "evaluator",
+      "method": "GET",
+      "path": "/api/v1/allocation/catalog?table_workflow=1&evaluator_desk=1",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "EVL-027",
+      "role": "evaluator",
+      "method": "GET",
+      "path": "/api/v1/evaluator-management/face/status",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "EVL-028",
+      "role": "evaluator",
+      "method": "GET",
+      "path": "/api/v1/evaluator-management/enrollment-policy",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          428,
+          200
+        ]
+      }
+    },
+    {
+      "id": "EVL-114",
+      "role": "evaluator",
+      "method": "GET",
+      "path": "/api/v1/allocation/catalog?table_workflow=1&evaluator_desk=1",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "SCN-007",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/receiving/guided/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          401,
+          403
+        ]
+      }
+    },
+    {
+      "id": "SCN-011",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "SCN-015",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/receiving/guided/subject-scripts?paper_id=",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "SCN-016",
+      "role": "scanner-operator",
+      "method": "POST",
+      "path": "/api/v1/repository/manual-scan/uploads",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "SCN-020",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/receiving/guided/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "SCN-021",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/configuration/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          403
+        ]
+      }
+    },
+    {
+      "id": "SCN-022",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/chief/summary",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          403
+        ]
+      }
+    },
+    {
+      "id": "SCN-023",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/security/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          403
+        ]
+      }
+    },
+    {
+      "id": "SCN-030",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/receiving/guided/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "SCN-033",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/receiving/guided/subject-scripts?paper_id=",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "SCN-037",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/scanning/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "SCN-038",
+      "role": "scanner-operator",
+      "method": "GET",
+      "path": "/api/v1/scanning/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "USM-010",
+      "role": "user-manager",
+      "method": "GET",
+      "path": "/api/v1/security/catalog",
+      "status": {
+        "kind": "exact",
+        "codes": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "USM-011",
+      "role": "user-manager",
+      "method": "POST",
+      "path": "/api/v1/security/memberships",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "USM-013",
+      "role": "user-manager",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "USM-014",
+      "role": "user-manager",
+      "method": "POST",
+      "path": "/api/v1/security/memberships",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "USM-044",
+      "role": "user-manager",
+      "method": "POST",
+      "path": "/api/v1/security/memberships",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "USM-066",
+      "role": "user-manager",
+      "method": "GET",
+      "path": "/api/v1/scanning/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "USM-078",
+      "role": "user-manager",
+      "method": "POST",
+      "path": "/api/v1/security/memberships",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "USM-082",
+      "role": "user-manager",
+      "method": "GET",
+      "path": "/api/v1/security/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "USM-083",
+      "role": "user-manager",
+      "method": "GET",
+      "path": "/api/v1/configuration/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    },
+    {
+      "id": "USM-084",
+      "role": "user-manager",
+      "method": "GET",
+      "path": "/api/v1/scanning/catalog",
+      "status": {
+        "kind": "refused",
+        "codes": [
+          400,
+          401,
+          403,
+          404,
+          422
+        ]
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "id": "PAC-006",
+      "role": "platform-admin",
+      "reason": "write expected to succeed needs a hand-written valid body"
+    },
+    {
+      "id": "PAC-011",
+      "role": "platform-admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "PAC-014",
+      "role": "platform-admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "PAC-034",
+      "role": "platform-admin",
+      "reason": "write expected to succeed needs a hand-written valid body"
+    },
+    {
+      "id": "PAC-036",
+      "role": "platform-admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "PAC-059",
+      "role": "platform-admin",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "PAC-077",
+      "role": "platform-admin",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "PAC-079",
+      "role": "platform-admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "PAC-089",
+      "role": "platform-admin",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "PAC-090",
+      "role": "platform-admin",
+      "reason": "ApiSession has no patch() helper; write this case by hand"
+    },
+    {
+      "id": "PAC-093",
+      "role": "platform-admin",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "PAC-094",
+      "role": "platform-admin",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "PAC-098",
+      "role": "platform-admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "PAC-100",
+      "role": "platform-admin",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "PAC-101",
+      "role": "platform-admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "PAC-113",
+      "role": "platform-admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "PAC-119",
+      "role": "platform-admin",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "PAC-120",
+      "role": "platform-admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "PAC-124",
+      "role": "platform-admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "ADM-008",
+      "role": "admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "ADM-014",
+      "role": "admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "ADM-015",
+      "role": "admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "ADM-026",
+      "role": "admin",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "ADM-031",
+      "role": "admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "ADM-032",
+      "role": "admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "ADM-033",
+      "role": "admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "ADM-046",
+      "role": "admin",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "ADM-057",
+      "role": "admin",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "ADM-075",
+      "role": "admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "ADM-091",
+      "role": "admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "ADM-101",
+      "role": "admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "ADM-108",
+      "role": "admin",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-006",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-023",
+      "role": "chairman",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHM-027",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-028",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-029",
+      "role": "chairman",
+      "reason": "needs a record id query parameter the case does not supply"
+    },
+    {
+      "id": "CHM-030",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-031",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-032",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-034",
+      "role": "chairman",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "CHM-036",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-041",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-048",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-049",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-059",
+      "role": "chairman",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "CHM-088",
+      "role": "chairman",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHM-090",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-097",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-098",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-102",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-103",
+      "role": "chairman",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "CHM-104",
+      "role": "chairman",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHM-106",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-109",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-110",
+      "role": "chairman",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHM-111",
+      "role": "chairman",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "CHM-116",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-117",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-118",
+      "role": "chairman",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "CHM-120",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHM-123",
+      "role": "chairman",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-004",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-007",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-008",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-009",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-016",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-021",
+      "role": "chief-examiner",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHF-025",
+      "role": "chief-examiner",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "CHF-040",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-041",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-049",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-053",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-060",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-078",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-079",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-081",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-082",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-085",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-087",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-090",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-091",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-092",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-104",
+      "role": "chief-examiner",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "CHF-105",
+      "role": "chief-examiner",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "CHF-108",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-113",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-115",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-116",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "CHF-117",
+      "role": "chief-examiner",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "EVL-012",
+      "role": "evaluator",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "EVL-016",
+      "role": "evaluator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "EVL-021",
+      "role": "evaluator",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "EVL-026",
+      "role": "evaluator",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "EVL-037",
+      "role": "evaluator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "EVL-041",
+      "role": "evaluator",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "EVL-066",
+      "role": "evaluator",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "EVL-075",
+      "role": "evaluator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "EVL-083",
+      "role": "evaluator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "EVL-107",
+      "role": "evaluator",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "EVL-109",
+      "role": "evaluator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "SCN-003",
+      "role": "scanner-operator",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "SCN-004",
+      "role": "scanner-operator",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "SCN-005",
+      "role": "scanner-operator",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "SCN-013",
+      "role": "scanner-operator",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "SCN-014",
+      "role": "scanner-operator",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "SCN-017",
+      "role": "scanner-operator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "SCN-018",
+      "role": "scanner-operator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "SCN-024",
+      "role": "scanner-operator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "SCN-025",
+      "role": "scanner-operator",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "SCN-027",
+      "role": "scanner-operator",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "SCN-031",
+      "role": "scanner-operator",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "SCN-032",
+      "role": "scanner-operator",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "SCN-039",
+      "role": "scanner-operator",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "SCN-043",
+      "role": "scanner-operator",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "SCN-053",
+      "role": "scanner-operator",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "SCN-069",
+      "role": "scanner-operator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "SCN-079",
+      "role": "scanner-operator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "SCN-086",
+      "role": "scanner-operator",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "SCN-096",
+      "role": "scanner-operator",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "SCN-110",
+      "role": "scanner-operator",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "SCN-118",
+      "role": "scanner-operator",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "SCN-120",
+      "role": "scanner-operator",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-003",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-004",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-009",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-012",
+      "role": "user-manager",
+      "reason": "write expected to succeed needs a hand-written valid body"
+    },
+    {
+      "id": "USM-015",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-019",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-020",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-025",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-026",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-032",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-033",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-042",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-045",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-046",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-047",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-048",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-049",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-050",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-051",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-052",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-053",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-054",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-055",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-056",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-057",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-058",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-060",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-061",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-062",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-063",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-068",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-069",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-076",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-077",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-079",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-080",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-081",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-085",
+      "role": "user-manager",
+      "reason": "route needs a dynamic id the case does not supply"
+    },
+    {
+      "id": "USM-086",
+      "role": "user-manager",
+      "reason": "write expected to be refused, but the case does not state the invalid body"
+    },
+    {
+      "id": "USM-088",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-093",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-094",
+      "role": "user-manager",
+      "reason": "write case does not describe its request body"
+    },
+    {
+      "id": "USM-095",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-096",
+      "role": "user-manager",
+      "reason": "no checkable status in the Expected Result"
+    },
+    {
+      "id": "USM-098",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-100",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-101",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-107",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    },
+    {
+      "id": "USM-108",
+      "role": "user-manager",
+      "reason": "no HTTP method and path in the Steps column"
+    }
+  ]
+}

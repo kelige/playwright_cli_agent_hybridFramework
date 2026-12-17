@@ -16,7 +16,7 @@ const tenantName = process.env.DVS_TENANT_NAME;
 // Temporary-password reuse adds a failed attempt for the Admin account, so it is opt-in.
 const verifyTempReuse = process.env.DVS_VERIFY_TEMP_REUSE === "true";
 
-test.describe("@master @web @authentication login and first-time password set", () => {
+test.describe("@master @web @authentication @regression login and first-time password set", () => {
   test.describe.configure({ mode: "serial" });
 
   test("1) login page exposes the documented controls @smoke @sanity", async ({ loginPage }) => {

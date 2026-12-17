@@ -1,0 +1,7 @@
+case: ADM-30/31
+title: Paper creation or the pass-marks validation fails
+recorded: 2026-12-04T07:56:17.653Z
+url: https://automation-testing-225.35-200-205-253.sslip.io
+
+assertion:
+create paper: expected 200, got 422 - {"detail": "Selected subject does not belong to the exam session programme"}

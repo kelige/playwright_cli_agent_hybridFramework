@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marks Portal — Demo</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(800px 400px at 20% 0%, #e0ecff 0%, transparent 60%), #f4f6f9;
+    color: #16202e;
+  }
+  .card {
+    width: min(520px, 92vw); background: #fff; border: 1px solid #dfe6ef;
+    border-radius: 16px; padding: 28px 30px; box-shadow: 0 18px 40px rgba(16, 32, 46, .08);
+  }
+  h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.01em; }
+  .sub { margin: 0 0 22px; color: #64748b; font-size: 13px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin: 14px 0 6px; letter-spacing: .03em; text-transform: uppercase; }
+  input {
+    width: 100%; padding: 10px 12px; font-size: 15px; border: 1px solid #cbd5e1;
+    border-radius: 9px; outline: none;
+  }
+  input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+  button {
+    margin-top: 22px; width: 100%; padding: 12px; font-size: 15px; font-weight: 700;
+    color: #fff; background: #2563eb; border: 0; border-radius: 10px; cursor: pointer;
+  }
+  button:hover { background: #1d4ed8; }
+  .result {
+    margin-top: 20px; padding: 16px 18px; border-radius: 12px;
+    background: #f1f5f9; border: 1px solid #e2e8f0;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .result .label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #64748b; }
+  .result .value { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .result[data-state="error"] { background: #fef2f2; border-color: #fecaca; }
+  .result[data-state="error"] .value { color: #b91c1c; }
+  .hint { margin-top: 14px; font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1 id="portal-title">Marks Portal</h1>
+    <p class="sub" id="portal-sub">Enter three paper marks and calculate the total.</p>
+
+    <label for="mark-1">Paper 1</label>
+    <input id="mark-1" name="mark1" type="number" min="0" max="100" placeholder="0" />
+
+    <label for="mark-2">Paper 2</label>
+    <input id="mark-2" name="mark2" type="number" min="0" max="100" placeholder="0" />
+
+    <label for="mark-3">Paper 3</label>
+    <input id="mark-3" name="mark3" type="number" min="0" max="100" placeholder="0" />
+
+    <button id="calculate" type="button">Calculate total</button>
+
+    <div class="result" id="result" data-state="idle">
+      <span class="label">Total</span>
+      <span class="value" id="total">—</span>
+    </div>
+
+    <p class="hint">Demo application for the automation framework presentation.</p>
+  </main>
+
+  <script>
+    // Intentionally buggy for the demo: any mark above 50 collapses the total to 0.
+    // Expected behaviour is a plain sum, so a mark of 60/70/80 should total 210 but
+    // renders 0 instead. This is what the failing demo case exercises.
+    const LIMIT = 50;
+
+    document.getElementById("calculate").addEventListener("click", () => {
+      const marks = ["mark-1", "mark-2", "mark-3"].map((id) => {
+        const raw = document.getElementById(id).value.trim();
+        return raw === "" ? 0 : Number(raw);
+      });
+
+      const result = document.getElementById("result");
+      const total = document.getElementById("total");
+
+      if (marks.some((mark) => mark > LIMIT)) {
+        result.dataset.state = "error";
+        total.textContent = "0";
+        return;
+      }
+
+      result.dataset.state = "ok";
+      total.textContent = String(marks.reduce((sum, mark) => sum + mark, 0));
+    });
+  </script>
+</body>
+</html>

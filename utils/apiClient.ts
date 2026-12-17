@@ -195,6 +195,36 @@ export class ApiSession {
     });
   }
 
+  /**
+   * Multipart upload of any file under a chosen field name.
+   *
+   * No `Content-Type` is set, so Playwright generates the multipart boundary.
+   * Sending `application/json` with a file body is what makes this class of
+   * endpoint answer 422.
+   * @param route - Upload route
+   * @param filePath - File to send
+   * @param field - Multipart field name (the importer expects `file`)
+   */
+  async uploadFile(route: string, filePath: string, field = "file"): Promise<APIResponse> {
+    const extension = path.extname(filePath).toLowerCase();
+    const mimeType =
+      extension === ".xlsx"
+        ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        : extension === ".pdf"
+          ? "application/pdf"
+          : "application/octet-stream";
+    return this.api.post(rel(route), {
+      headers: await this.writeHeaders(),
+      multipart: {
+        [field]: {
+          name: path.basename(filePath),
+          mimeType,
+          buffer: fs.readFileSync(filePath),
+        },
+      },
+    });
+  }
+
   /** Re-verifies the account with its own password; required before sensitive actions. */
   stepUp(password: string): Promise<APIResponse> {
     return this.post(Routes.AUTH_STEP_UP, { password });

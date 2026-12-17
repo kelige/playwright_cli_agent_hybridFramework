@@ -55,6 +55,15 @@ export const Routes = {
     '/api/v1/configuration/papers/{paperId}/documents/evaluation_scheme', // POST
 
   // ---------------------------------------------------------------------------
+  // Student requests — anonymisation links and Excel import preview
+  // ---------------------------------------------------------------------------
+  // Read-only catalogue of the identity links an import row must reference.
+  ANONYMISATION_CATALOG: '/api/v1/anonymisation/catalog', // GET
+  // Uploads a filled Excel preview. Saves an import batch, its rows and an audit
+  // event, so it is a write even when every row is invalid.
+  PHASE4_REQUESTS_IMPORT: '/api/v1/phase4/requests/import', // POST (multipart)
+
+  // ---------------------------------------------------------------------------
   // Evaluator management (Chief)
   // ---------------------------------------------------------------------------
   EVALUATOR_MANAGEMENT: '/api/v1/evaluator-management', // GET, POST
@@ -190,6 +199,10 @@ export const RouteBuilders = {
 
   phase4Catalog: (section: 'assessment' | 'centres' | 'operations') =>
     `/api/v1/phase4/catalog?section=${section}`,
+
+  /** Reads back one import preview batch saved by PHASE4_REQUESTS_IMPORT. */
+  phase4RequestImportBatch: (batchId: string) =>
+    `/api/v1/phase4/requests/imports/${encodeURIComponent(batchId)}`,
 
   chiefModerationSummary: '/api/v1/chief/moderation/report?summary=true',
 

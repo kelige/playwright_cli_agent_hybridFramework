@@ -1,0 +1,20 @@
+{"case":"ADM-082","title":"A membership cannot be created without a step-up","status":"passed","reason":""}
+{"case":"ADM-66","title":"ADM-66","status":"passed","reason":""}
+{"case":"ADM-076","title":"A duplicate user email is rejected","status":"passed","reason":""}
+{"case":"ADM-078","title":"The non-provisionable Examination Controller role cannot be created","status":"passed","reason":""}
+{"case":"ADM-079","title":"A membership payload cannot grant permissions beyond the role's module rules","status":"passed","reason":""}
+{"case":"ADM-60/64","title":"ADM-60/64","status":"passed","reason":""}
+{"case":"ADM-025","title":"A regulation without an applicable programme is rejected","status":"passed","reason":""}
+{"case":"ADM-61/62","title":"ADM-61/62","status":"passed","reason":""}
+{"case":"ADM-077","title":"A Scanner operator without an operational centre is refused","status":"passed","reason":""}
+{"case":"ADM-68","title":"ADM-68","status":"passed","reason":""}
+{"case":"ADM-090","title":"The evaluation security policy is readable with a numeric version","status":"passed","reason":""}
+{"case":"ADM-093","title":"Saving the policy without a step-up is refused","status":"passed","reason":""}
+{"case":"ADM-091","title":"Saving the policy with step-up increments the version exactly once","status":"passed","reason":""}
+{"case":"ADM-101","title":"Policy save including re-authentication completes inside the budget","status":"passed","reason":""}
+{"case":"ADM-092","title":"Saving a stale policy version is refused","status":"passed","reason":""}
+{"case":"ADM-70/71/72/74","title":"ADM-70/71/72/74","status":"passed","reason":""}
+{"case":"ADM-73","title":"ADM-73","status":"passed","reason":""}
+{"case":"ADM-085","title":"Concurrent creation of the same email yields exactly one membership","status":"passed","reason":""}
+{"case":"ADM-098","title":"Two concurrent policy saves produce one success and one conflict","status":"passed","reason":""}
+{"case":"ADM-099","title":"Unexpected keys in the policy payload cannot escalate privileges","status":"passed","reason":""}

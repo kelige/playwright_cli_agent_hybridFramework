@@ -224,8 +224,11 @@ export async function moderatePacket(
     .toBe(true);
   if (!report) throw new Error("the moderation report was not created");
 
-  // A generated report must be sent before the Chairman can forward it.
-  if (String(report.status) !== "submitted" && !report.destination) {
+  // A generated report must be sent before the Chairman can see and forward it.
+  // The create response already carries `destination: "chairman"`, so the old
+  // `!report.destination` guard skipped the send entirely and the report stayed
+  // `generated` — invisible to the Chairman even though it was addressed to them.
+  if (String(report.status) === "generated") {
     await chief.post(RouteBuilders.evaluationWorkflowReportSend(String(report.id)), {
       version: Number(report.version ?? 1),
     });
@@ -242,22 +245,31 @@ export async function forwardToAdmin(chairman: ApiSession, reportId: string): Pr
   if (!reportId || reportId === "undefined") {
     throw new Error("no moderation report id to forward; moderation did not return a report");
   }
-  const workflow = await okJson<Json>(
-    await chairman.get(Routes.EVALUATION_WORKFLOW_CATALOG),
-    "evaluation workflow catalog",
-  );
-  const reports = (workflow.reports ?? []) as Json[];
-  const report =
-    reports.find((candidate) => String(candidate.id) === reportId) ??
-    // The Chairman only sees reports addressed to them, so fall back to a
-    // moderation report that is waiting and has not been forwarded yet.
-    reports.find(
-      (candidate) => candidate.kind === "moderation" && !candidate.forwarded_at,
-    );
+  // The report becomes visible to the Chairman a moment after the Chief sends it,
+  // so wait for it to appear instead of reading the catalog once and failing.
+  let report: Json | undefined;
+  await expect
+    .poll(
+      async () => {
+        const workflow = await okJson<Json>(
+          await chairman.get(Routes.EVALUATION_WORKFLOW_CATALOG),
+          "evaluation workflow catalog",
+        );
+        const reports = (workflow.reports ?? []) as Json[];
+        report =
+          reports.find((candidate) => String(candidate.id) === reportId) ??
+          // The Chairman only sees reports addressed to them, so fall back to a
+          // moderation report that is waiting and has not been forwarded yet.
+          reports.find(
+            (candidate) => candidate.kind === "moderation" && !candidate.forwarded_at,
+          );
+        return Boolean(report);
+      },
+      { timeout: 60_000, intervals: [1_000, 2_000] },
+    )
+    .toBe(true);
   if (!report) {
-    throw new Error(
-      `the Chairman cannot see report ${reportId} (reports visible: ${reports.length})`,
-    );
+    throw new Error(`the Chairman cannot see report ${reportId}`);
   }
   if (report.forwarded_at) return;
   await chairman.post(RouteBuilders.evaluationWorkflowReportForwardAdmin(String(report.id)), {});
@@ -272,25 +284,28 @@ export async function adminReceivesReport(admin: ApiSession, reportId: string): 
   if (!reportId || reportId === "undefined") {
     throw new Error("no moderation report id to check; moderation did not return a report");
   }
-  const workflow = await okJson<Json>(
-    await admin.get(Routes.EVALUATION_WORKFLOW_CATALOG),
-    "evaluation workflow catalog",
-  );
-  const reports = (workflow.reports ?? []) as Json[];
-  const report =
-    reports.find((candidate) => String(candidate.id) === reportId) ??
-    reports.find(
-      (candidate) => candidate.kind === "moderation" && Boolean(candidate.forwarded_at),
-    );
+  // Forwarding is asynchronous on the app side, so poll until the report shows as
+  // reached instead of failing on the first read.
+  let report: Json | undefined;
+  await expect
+    .poll(
+      async () => {
+        const workflow = await okJson<Json>(
+          await admin.get(Routes.EVALUATION_WORKFLOW_CATALOG),
+          "evaluation workflow catalog",
+        );
+        const reports = (workflow.reports ?? []) as Json[];
+        report =
+          reports.find((candidate) => String(candidate.id) === reportId) ??
+          reports.find(
+            (candidate) => candidate.kind === "moderation" && Boolean(candidate.forwarded_at),
+          );
+        return Boolean(report?.forwarded_at) || String(report?.destination) === "admin";
+      },
+      { timeout: 60_000, intervals: [1_000, 2_000] },
+    )
+    .toBe(true);
   if (!report) {
-    throw new Error(
-      `the Admin cannot see report ${reportId} (reports visible: ${reports.length})`,
-    );
-  }
-  const reached = Boolean(report.forwarded_at) || String(report.destination) === "admin";
-  if (!reached) {
-    throw new Error(
-      `report ${report.id} did not reach the Admin (status ${report.status}, destination ${report.destination})`,
-    );
+    throw new Error(`the Admin cannot see report ${reportId}`);
   }
 }

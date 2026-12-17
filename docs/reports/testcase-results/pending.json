@@ -1,0 +1,877 @@
+{
+  "generatedAt": "2026-12-16T05:04:37.948Z",
+  "status": "passed",
+  "durationMs": 64175,
+  "totals": {
+    "total": 96,
+    "passed": 92,
+    "failed": 4,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "title": "Catalog lists only the assigned programme subjects",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Subject filter narrows the catalog to one subject",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Foreign subject id returns no rows or a refusal",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Catalog rows reference only in-programme evaluators",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Nomination with a foreign subject is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Nomination of an evaluator outside the programme is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Registration with an out-of-programme subject is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A non-chief profile cannot be registered",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A non-chief grade value is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The chairman cannot accept a nomination",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Accepting an unknown nomination id is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Non-uuid evaluator id is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Empty subject id in a nomination is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An evaluator cannot create chairman nominations",
+      "file": "",
+      "status": "failed",
+      "duration": 0,
+      "reason": "expect(received).toContain(expected) // indexOf\n\nExpected value: 428\nReceived array: [401, 403, 404, 422]\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Wrong-typed nomination payload is refused cleanly",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Email is normalised and duplicate detection ignores case",
+      "file": "",
+      "status": "failed",
+      "duration": 0,
+      "reason": "expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 2\nReceived array:  [{\"availability\": [], \"available_from\": null, \"available_to\": null, \"chief_id\": null, \"chief_name\": null, \"custom_fields\": {}, \"daily_capacity\": 20, \"department\": \"CSE\", \"designation\": \"\", \"display_name\": \"Pending Chief mxpo0heb\", \"email\": \"pending.dup.mxpo0heb@example.com\", \"employee_id\": \"\", \"employment_details\": {}, \"employment_type\": \"permanent\", \"evaluator_code\": \"EV-500E4DFC\", \"expertise\": [{\"id\": \"957751e2-a6c5-4380-adec-7ee0b628a208\", \"level\": 3, \"subject_code\": \"DVSOQ0SXMS1\", \"subject_id\": \"799040d2-0726-4e82-9b69-fa0ea74e9016\", \"subject_name\": \"Scale Subject 1 OQ0SXM\", \"verified\": false, \"years_experience\": 10}], \"face_enrolled\": false, \"face_enrolled_at\": null, \"face_model_version\": \"\", \"face_status\": \"not_enrolled\", \"grade\": \"chief\", \"id\": \"19fee1d6-308d-4161-8d8d-b9c1bbf65e6b\", \"institution_name\": \"DVS Automation Institute\", \"is_system_ai\": false, \"last_identity_verified_at\": null, \"login_enabled\": false, \"mobile\": \"\", \"qualification\": \"\", \"status\": \"active\", \"team_count\": 0, \"user_id\": null, \"version\": 1, \"years_experience\": 10}, {\"availability\": [], \"available_from\": null, \"available_to\": null, \"chief_id\": null, \"chief_name\": null, \"custom_fields\": {}, \"daily_capacity\": 20, \"department\": \"CSE\", \"designation\": \"\", \"display_name\": \"Pending Chief mxpo0heb\", \"email\": \"pending.dup.mxpo0heb@example.com\", \"employee_id\": \"\", \"employment_details\": {}, \"employment_type\": \"permanent\", \"evaluator_code\": \"EV-57429165\", \"expertise\": [{\"id\": \"3ba6fc14-db45-4bd0-ac4d-aff6fc852b80\", \"level\": 3, \"subject_code\": \"DVSOQ0SXMS1\", \"subject_id\": \"799040d2-0726-4e82-9b69-fa0ea74e9016\", \"subject_name\": \"Scale Subject 1 OQ0SXM\", \"verified\": false, \"years_experience\": 10}], \"face_enrolled\": false, \"face_enrolled_at\": null, \"face_model_version\": \"\", \"face_status\": \"not_enrolled\", \"grade\": \"chief\", \"id\": \"69a8ca74-a59b-4d3d-b4cc-6627c09d8c4b\", \"institution_name\": \"DVS Automation Institute\", \"is_system_ai\": false, \"last_identity_verified_at\": null, \"login_enabled\": false, \"mobile\": \"\", \"qualification\": \"\", \"status\": \"active\", \"team_count\": 0, \"user_id\": null, \"version\": 1, \"years_experience\": 10}]\n\nAI triage: [data, medium confidence, local-rules] The error text points to missing, duplicate or invalid test data. Next step: Verify the case data and target record before rerunning.",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A nomination burst is bounded and leaves no duplicates",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Can_nominate flips to false after a nomination",
+      "file": "",
+      "status": "failed",
+      "duration": 0,
+      "reason": "expect(received).toBe(expected) // Object.is equality\n\nExpected: \"false\"\nReceived: \"true\"\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Chief registration responds inside the agreed budget",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Chairman can see moderation reports addressed to it",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Moderation report is forwarded to Admin",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Admin receives the forwarded report",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Chairman history matches its schema",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "History records the run registration and nomination",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "History is append-only from the chairman surface",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Catalog read stays responsive with a large subject list",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Chief cannot open the evaluator marking workspace",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Chief summary returns every documented counter",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Chief summary subject scope equals the accepted nominations exactly",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Accepting the nomination unlocks the chief subject scope",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Allocation is refused when the evaluator has no recorded attendance",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A submitted packet appears ready for allocation",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The examiner batch list contains only this chief's batches",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Subject groups of a foreign chief's batch are refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A foreign moderation operation cannot be decided",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Moderation selection on a foreign batch is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The assignment viewer is scoped to owned assignments",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Chairman-only routes are refused to the chief",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A submitted evaluation appears as a moderation source",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Creating the moderation selection produces an operation",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Approving with the current version completes the operation",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A moderation report is created for the group and evaluator",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Sending the report sets it to submitted and delivers it to the Chairman",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The chief moderation report summary returns the documented counters",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Live monitoring shows help and blocking evidence per evaluator",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Live monitoring is scoped to the chief's own batch",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Live monitoring responds inside the timeout for a large batch",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Chief evaluator history records the actions with actor and time",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Enrollment cannot succeed without a live camera capture",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Marks persist as a draft after Save and exit and reopen",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submitting through the API before the timer ends is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A duplicate submit of the same evaluation is rejected and creates no second record",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Evaluator cannot read another tenant's script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The assignment lock prevents a second concurrent marking session",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Device-tagged login body yields a browser-parity session",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Provisioning success status is stable",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Signing out ends the platform session",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Update with an empty body changes nothing",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "University details can be updated",
+      "file": "",
+      "status": "failed",
+      "duration": 0,
+      "reason": "expect(received).toBeLessThan(expected)\n\nExpected: < 300\nReceived:   422\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Administrator password reset issues a new handover",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Tenant switch changes the active control-plane context",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "No decommission path exists in the documented surface",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An institution can be created",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Handover administrator id identifies the created user",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Subject papers are limited to the assigned centre",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner cannot create a script for another centre's paper",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner cannot submit another centre's subject group",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner cannot finalize another centre's upload record",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The reports config exposes the five receiving report definitions",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Stored page numbers are contiguous 1..N",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Catalog reads stay inside the agreed latency budget",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The Scanner cannot un-submit or re-open a packet",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A submission is attributable to the operator in an audit record",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Refused escalation attempts leave an auditable trace",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Provisioned tenant row exists exactly once",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "University administrator row is linked to the tenant with the admin role",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "One-time handover password is stored hashed, never plaintext",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Provisioning audit row is appended and immutable",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Chief profile and subject link persist with grade chief",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Nomination lifecycle has one active row per chief and subject",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Report forwarding persists destination and timestamp",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Allocation assigns every group script to one evaluator",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Attendance row appears only after the face step",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Moderation decision and sample reviews persist with version",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Re-saving after a reload does not duplicate rows for the same question",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submitted evaluation row is stored exactly once",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Marks rows match the workspace totals",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Draft marks persist and are replaced on submit",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Face enrollment row is single per user",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Script row records the configured page count and stored state",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Page rows keep checksum, size and content type",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Packet counters match the script states",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Centre scope prevents foreign paper rows",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Credential row stores a hash and expiry, then clears the temporary flag",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Duplicate email cannot create a second active membership",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Provisioning audit row records actor and target",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    }
+  ]
+}

@@ -10,6 +10,19 @@ services:
       - .env
     environment:
       CI: "1"
+      # AI assistance stays off unless .env supplies a key. Set DVS_AI_TRIAGE=true
+      # there to add an advisory reading to every recorded defect.
+      DVS_AI_TRIAGE: "${DVS_AI_TRIAGE:-false}"
+      DVS_AI_MODEL: "${DVS_AI_MODEL:-gpt-4o-mini}"
+      DVS_AI_BASE_URL: "${DVS_AI_BASE_URL:-https://api.openai.com/v1}"
+      DVS_AI_API_KEY: "${DVS_AI_API_KEY:-}"
+      # Defect mail transport. Leave DVS_SMTP_HOST blank to get a dry run that
+      # writes docs/reports/defect-mail.html instead of sending.
+      DVS_SMTP_HOST: "${DVS_SMTP_HOST:-}"
+      DVS_SMTP_PORT: "${DVS_SMTP_PORT:-587}"
+      DVS_SMTP_USER: "${DVS_SMTP_USER:-}"
+      DVS_SMTP_PASS: "${DVS_SMTP_PASS:-}"
+      DVS_MAIL_FROM: "${DVS_MAIL_FROM:-dvs-automation@example.invalid}"
     # Lets the container reach a service running on the host (e.g. a local app
     # or PostgreSQL) via host.docker.internal on Linux as well as Docker Desktop.
     extra_hosts:
@@ -25,8 +38,13 @@ services:
       - ./allure-report:/app/allure-report
       - ./custom-report:/app/custom-report
       - ./test-results:/app/test-results
+      # Durable result exports, defect mail preview and AI/performance reports
+      - ./docs/reports:/app/docs/reports
     # Default suite — override via command-line argument
     #   docker compose run --rm playwright-tests api
+    #   docker compose run --rm playwright-tests perf
+    #   docker compose run --rm playwright-tests ai-triage
+    #   docker compose run --rm playwright-tests npx npm run notify:bugs -- --to=you@example.com
     command: [ "all" ]
     stdin_open: true
     tty: true

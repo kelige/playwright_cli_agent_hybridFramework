@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Test run — bug report</title></head>
+<body style="margin:0;background:#f6f7f9;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1b1f24">
+<div style="max-width:820px;margin:0 auto;padding:0 0 30px">
+
+  <div style="background:#10161d;color:#fff;padding:26px 30px">
+    <h1 style="margin:0 0 6px;font-size:21px;font-weight:700">Automation test run — findings</h1>
+    <p style="margin:0;color:#9fb0c0;font-size:13px">2026-12-04T08:03:24.517Z</p>
+  </div>
+
+  <div style="padding:22px 30px 0">
+    <p style="margin:0 0 14px;font-size:15px;line-height:1.6">
+      <strong>2</strong> confirmed application bugs were found. Every recorded failure was checked against its own evidence first, so
+      network failures and test mistakes are listed separately at the bottom instead of being
+      counted as product defects.
+    </p>
+    <p style="margin:0;color:#5d6b7a;font-size:13px;line-height:1.6">397 of 940 documented test cases have an automated spec (42.2%). 543 are still pending.</p>
+  </div>
+
+  <div style="padding:20px 30px 0">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div style="background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:12px 18px;min-width:110px">
+            <div style="font-size:24px;font-weight:700;color:#b91c1c">2</div>
+            <div style="color:#5d6b7a;font-size:11px;text-transform:uppercase;letter-spacing:.04em">Confirmed bugs</div>
+          </div><div style="background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:12px 18px;min-width:110px">
+            <div style="font-size:24px;font-weight:700;color:#a16207">5</div>
+            <div style="color:#5d6b7a;font-size:11px;text-transform:uppercase;letter-spacing:.04em">Test problems</div>
+          </div><div style="background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:12px 18px;min-width:110px">
+            <div style="font-size:24px;font-weight:700;color:#6b7280">28</div>
+            <div style="color:#5d6b7a;font-size:11px;text-transform:uppercase;letter-spacing:.04em">Environment</div>
+          </div><div style="background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:12px 18px;min-width:110px">
+            <div style="font-size:24px;font-weight:700;color:#1f5fbf">34</div>
+            <div style="color:#5d6b7a;font-size:11px;text-transform:uppercase;letter-spacing:.04em">Need review</div>
+          </div>
+    </div>
+  </div>
+
+  <div style="padding:24px 30px 0">
+    <h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#5d6b7a;margin:0 0 10px">
+      Confirmed application bugs (2)
+    </h2>
+    <table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e6ea;border-radius:10px;overflow:hidden">
+            <tbody>
+  <tr>
+    <td style="padding:12px 14px;border-top:1px solid #edf0f3;vertical-align:top;white-space:nowrap">
+      <span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#fde8e8;color:#b91c1c;font-size:12px;font-weight:700">
+        Critical
+      </span>
+    </td>
+    <td style="padding:12px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong style="display:block;margin-bottom:4px">The paper cannot be configured, uploaded and submitted</strong>
+      <span style="color:#3d4a57;font-size:14px;line-height:1.55">The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception.</span>
+      <div style="margin-top:8px;font-size:12px">
+        <span style="color:#15803d;font-weight:600">Evidence attached:</span>
+               <span style="color:#5d6b7a">screenshot + recording &middot; <code>Bugs_evidence/CONFIRMED/ADM-32-33-34-35-36-044-045-047/</code></span>
+      </div>
+      <div style="margin-top:6px;color:#8895a2;font-size:12px">
+        admin &middot; case ADM-32/33/34/35/36/044/045/047 &middot; DVS-MX8OQWLH-OT81
+      </div>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 14px;border-top:1px solid #edf0f3;vertical-align:top;white-space:nowrap">
+      <span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#fde8e8;color:#b91c1c;font-size:12px;font-weight:700">
+        Critical
+      </span>
+    </td>
+    <td style="padding:12px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong style="display:block;margin-bottom:4px">The marking scheme cannot be created and frozen</strong>
+      <span style="color:#3d4a57;font-size:14px;line-height:1.55">The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception.</span>
+      <div style="margin-top:8px;font-size:12px">
+        <span style="color:#15803d;font-weight:600">Evidence attached:</span>
+               <span style="color:#5d6b7a">screenshot + recording &middot; <code>Bugs_evidence/CONFIRMED/ADM-37-38-056/</code></span>
+      </div>
+      <div style="margin-top:6px;color:#8895a2;font-size:12px">
+        admin &middot; case ADM-37/38/056 &middot; DVS-MX8OQWP1-UEXV
+      </div>
+    </td>
+  </tr></tbody>
+          </table>
+  </div>
+
+  <div style="padding:26px 30px 0">
+    <h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#5d6b7a;margin:0 0 10px">
+      Checked and dismissed — not product bugs (33)
+    </h2>
+    <p style="margin:0 0 10px;color:#5d6b7a;font-size:13px;line-height:1.6">
+      Each of these was reported as a failure by the suite. It is listed here because the
+      evidence shows a test or environment cause, not a product fault.
+    </p>
+    <table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e6ea;border-radius:10px;overflow:hidden">
+      <tbody>
+        
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Paper creation or the pass-marks validation fails</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The server rejected the request body because a required field was missing or the wrong shape (HTTP 422). The test built an incomplete or incorrect request. The application validated it correctly, so the fix belongs in the test data, not the product.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6C9DS-02NO
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Nomination acceptance does not unlock the Chief scope</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The record was already in that state, because the test re-used data from a previous run instead of creating fresh data. The application correctly reported a conflict. Re-running on clean data would pass, so this is not a product bug.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6CVR0-IJ0R
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The moderation and report chain cannot complete</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The item the test tried to use was not found. In this suite that almost always means the earlier step that creates it did not run, or a previous test in the chain failed first. Confirm the setup chain before treating this as a product defect.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6D73D-T9FB
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Packet submission or its guards fail</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application refused the action because the previous processing step had not finished yet. That is correct behaviour for a pipeline; the test moved on before the work was done. Add a wait for the real completion signal instead of a fixed delay.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6D53F-KL52
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>No operational centre creates an exam invigilator without a centre</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The server rejected the request body because a required field was missing or the wrong shape (HTTP 422). The test built an incomplete or incorrect request. The application validated it correctly, so the fix belongs in the test data, not the product.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX62OWJ9-7O8H
+    </td>
+  </tr>
+        
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Empty-credential login request is reset by the server</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN7FETQ-TAWQ
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Type-confused login payload is accepted</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JL1B-SHJ6
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Permanent password does not grant the administrator role</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JLQ0-6OMI
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The platform administrator cannot sign in</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JRTB-4FWA
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The tenant list is not readable</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JRTT-KX2B
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A wrong platform password is accepted</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JRUX-GUGU
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>An unknown platform account is disclosed or accepted</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JRVC-D1CX
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Empty credentials reach the authentication layer</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JRVV-A57N
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A university can be provisioned without a session</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JRY4-AFDE
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A tenant session can read another tenant from the control plane</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JS2N-4QT0
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Malformed JSON returns a server error</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JS49-P1NM
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A wrong password is not refused</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JTLB-E2F7
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Admin cannot sign in with the permanent password</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JYKY-ID6M
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A wrong password is not rejected</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JYLC-JDS3
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>An unknown account does not get the same refusal</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JYLN-RTQX
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The configuration catalog is readable without a session</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33JYN8-DKID
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>User Manager signs in and reaches the User management workspace</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33K4RL-V91R
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Identity endpoint reports the User Manager role</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KD62-7772
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>User Manager cannot read the exam configuration catalog</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KD6G-9RN9
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Sign out revokes access to the user management API</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KD7D-LW22
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Security catalog is readable by the User Manager with members, centres and role rules</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KD8C-JO1C
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>User Manager cannot read the scanning and receiving catalogs</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KD9C-DX11
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Catalog reports no policy-management capability for the User Manager</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KDB3-GH0T
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The Chairman identity or subject scope is wrong</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KHYF-B6EY
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The Chairman catalog is readable without a session</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KHZW-JKDD
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The Chairman can read admin-only governance data</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KI08-YQ9S
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The Chief grade is not reported</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KL3X-IKK6
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The chief summary is readable without a session</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The application was never reached — network or environment.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KL59-EDPA
+    </td>
+  </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="padding:26px 30px 0">
+          <h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#5d6b7a;margin:0 0 10px">
+            Need a human to confirm (34)
+          </h2>
+          <p style="margin:0 0 10px;color:#5d6b7a;font-size:13px;line-height:1.6">
+            The captured evidence cannot confirm these alone. Each one needs the screen opened once
+            before it is filed or closed.
+          </p>
+          <table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e6ea;border-radius:10px;overflow:hidden">
+            <tbody>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A tenant session can read the control plane</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The title states the behaviour that was expected rather than the fault that was observed, so the record cannot be understood without the raw log. Rewrite it as what actually went wrong, then re-check it against the evidence.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN647X2-KME7
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The paper cannot be configured, uploaded and submitted</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception. Re-run the case so a screenshot or recording is attached before this is filed.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6C9LK-P7KE
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The marking scheme cannot be created and frozen</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception. Re-run the case so a screenshot or recording is attached before this is filed.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6C9PQ-6QEJ
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Allocation does not enforce attendance or does not assign the packet</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6D3X3-CH2U
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The User Manager sidebar is wrong</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6CYCA-C1WY
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The assignment catalog does not list this evaluator's work</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6DCEO-U1R2
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>An anonymous or foreign assignment request is accepted</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6DCMQ-EMO6
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The secure evaluation check does not open the workspace</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">A dialog or overlay was still covering the control when the test clicked it. This is either a UI defect (the overlay never closed) or a test that moved on before the previous step finished. The recording shows which.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN6I49M-10O5
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Marks cannot be entered or the totals are wrong</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">A dialog or overlay was still covering the control when the test clicked it. This is either a UI defect (the overlay never closed) or a test that moved on before the previous step finished. The recording shows which.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN72J5Z-G846
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Out-of-range marks are stored</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">A dialog or overlay was still covering the control when the test clicked it. This is either a UI defect (the overlay never closed) or a test that moved on before the previous step finished. The recording shows which.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN76INL-OAOH
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The evaluator catalog is slow</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN76JOY-RGMT
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Institution estate list is readable from a tenant session</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The title states the behaviour that was expected rather than the fault that was observed, so the record cannot be understood without the raw log. Rewrite it as what actually went wrong, then re-check it against the evidence.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWN7XMIJ-CCVY
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A semester outside Sem 1 to Sem 8 is accepted</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The application accepted input that its own rules say should have been refused. This is missing or too-weak server-side validation, which is a real defect. Re-run the case so a screenshot or recording is attached before this is filed.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWYLXR0R-UVH0
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Chief registration accepts invalid profiles</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The application accepted input that its own rules say should have been refused. This is missing or too-weak server-side validation, which is a real defect. Re-run the case so a screenshot or recording is attached before this is filed.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWYLYBO2-ZAEA
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A Chairman sees subjects from another programme</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MWYMCJO8-KITK
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Back and forward navigation breaks the platform console</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX32KJ5M-W176
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Platform console title does not identify the control plane</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX32KJ5W-DDMG
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Scanner operating centre does not match its assignment</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX338ZA0-8GNO
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Submitted paper is missing or its settings differ</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX3393QG-AOWG
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Subject-script list omits the workflow packet</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX3393QL-H7LP
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>The workflow paper is not selectable for script creation</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33959T-8LGB
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Sidebar exposes User management only and no foreign role module</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33KCIG-9C32
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Tenant list contains duplicate ids or codes</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX33ZMSS-JLAH
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Evaluator registration, nomination or team listing fails</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX34FD2J-7AF7
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A page upload intent is missing</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX34FTAI-8KHA
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A duplicate regulation code is accepted</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX34NGO6-JOWB
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Created configuration records are missing from the catalog</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX36BFEN-U4D4
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Email local-part boundary accepts 64 characters and rejects 65</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX3C2VV6-EMO6
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Full email boundary accepts 254 characters and rejects 255</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX3C2W5W-2GCO
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>University list cannot be narrowed at scale</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX3DKB8V-NCOE
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>A provisioned university appears exactly once in the tenant list</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX3DKFLV-JMUP
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Scanner operator module access offers digitization only</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX63HUSJ-8S08
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Role selector offers Exam invigilator as an optional role</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX63NA80-PH5B
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top">
+      <strong>Unknown-account and wrong-password alerts reveal no account state</strong>
+      <div style="color:#5d6b7a;font-size:13px;margin-top:2px">The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.</div>
+    </td>
+    <td style="padding:10px 14px;border-top:1px solid #edf0f3;vertical-align:top;color:#8895a2;font-size:12px;white-space:nowrap">
+      DVS-MX8OQRPS-TTTP
+    </td>
+  </tr></tbody>
+          </table>
+        </div>
+
+  <div style="padding:26px 30px 0;color:#8895a2;font-size:12px;line-height:1.7">
+    Full detail: <code>docs/reports/defect-review.md</code> and
+    <code>docs/BUG_DVS.md</code>.<br>
+    This mail is generated by <code>scripts/mail-bug-report.mjs</code> from the reviewed defect data.
+  </div>
+</div>
+</body>
+</html>

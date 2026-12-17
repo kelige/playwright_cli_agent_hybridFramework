@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test case results · 92 passed / 4 failed</title>
+<style>
+  :root { color-scheme: light; --green:#16a34a; --red:#dc2626; --amber:#b45309; --line:#dde3ea; --muted:#5d6b7a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:#f4f6f8; color:#1c2430; }
+  main { max-width:1240px; margin:0 auto; padding:36px 24px 56px; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:24px 0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .card span { display:block; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .card strong { display:block; margin-top:6px; font-size:26px; }
+  .card strong.green { color:var(--green); }
+  .card strong.red { color:var(--red); }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; padding:13px 16px; border-bottom:1px solid #eef1f5; font-size:13px; vertical-align:top; }
+  th { background:#f8fafc; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+  tr:last-child td { border-bottom:none; }
+  .icon { width:52px; text-align:center; }
+  .tick { display:inline-block; width:26px; height:26px; line-height:26px; border-radius:7px; background:var(--green); color:#fff; font-weight:800; text-align:center; }
+  .cross { display:inline-block; width:26px; height:26px; line-height:26px; border-radius:7px; background:var(--red); color:#fff; font-weight:800; text-align:center; }
+  .skip { display:inline-block; width:26px; height:26px; line-height:26px; border-radius:7px; background:#94a3b8; color:#fff; font-weight:800; text-align:center; }
+  .status { font-size:11px; font-weight:700; text-transform:uppercase; }
+  .status.passed { color:var(--green); }
+  .status.failed { color:var(--red); }
+  .status.skipped { color:var(--amber); }
+  .title { min-width:320px; font-weight:600; }
+  .file { color:var(--muted); font-size:11px; margin-top:3px; font-family:Consolas,monospace; }
+  .duration { white-space:nowrap; color:var(--muted); }
+  .reason pre { margin:0; white-space:pre-wrap; word-break:break-word; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:10px; font-size:12px; font-family:Consolas,monospace; max-height:220px; overflow:auto; }
+  .banner { margin:18px 0 0; padding:13px 16px; border-radius:10px; font-size:14px; }
+  .banner.ok { background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; }
+  .banner.bad { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; }
+  footer { margin-top:18px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Test case results</h1>
+  <div class="sub">12/16/2026, 10:34:37 AM · suite status passed · 64.2s</div>
+
+  <section class="cards">
+    <div class="card"><span>Passed</span><strong class="green">92</strong></div>
+    <div class="card"><span>Failed</span><strong class="red">4</strong></div>
+    <div class="card"><span>Skipped</span><strong>0</strong></div>
+    <div class="card"><span>Total</span><strong>96</strong></div>
+  </section>
+
+  <div class="banner bad">
+    4 test case(s) failed — reasons are listed below.
+  </div>
+
+  <section class="panel" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Result</th><th>Status</th><th>Test case</th><th>Duration</th><th>Failure reason</th></tr></thead>
+      <tbody><tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Catalog lists only the assigned programme subjects<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Subject filter narrows the catalog to one subject<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Foreign subject id returns no rows or a refusal<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Catalog rows reference only in-programme evaluators<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Nomination with a foreign subject is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Nomination of an evaluator outside the programme is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Registration with an out-of-programme subject is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A non-chief profile cannot be registered<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A non-chief grade value is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The chairman cannot accept a nomination<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Accepting an unknown nomination id is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Non-uuid evaluator id is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Empty subject id in a nomination is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">An evaluator cannot create chairman nominations<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>expect(received).toContain(expected) // indexOf
+
+Expected value: 428
+Received array: [401, 403, 404, 422]
+
+AI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.</pre></td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Wrong-typed nomination payload is refused cleanly<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">Email is normalised and duplicate detection ignores case<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>expect(received).toHaveLength(expected)
+
+Expected length: 1
+Received length: 2
+Received array:  [{&quot;availability&quot;: [], &quot;available_from&quot;: null, &quot;available_to&quot;: null, &quot;chief_id&quot;: null, &quot;chief_name&quot;: null, &quot;custom_fields&quot;: {}, &quot;daily_capacity&quot;: 20, &quot;department&quot;: &quot;CSE&quot;, &quot;designation&quot;: &quot;&quot;, &quot;display_name&quot;: &quot;Pending Chief mxpo0heb&quot;, &quot;email&quot;: &quot;pending.dup.mxpo0heb@example.com&quot;, &quot;employee_id&quot;: &quot;&quot;, &quot;employment_details&quot;: {}, &quot;employment_type&quot;: &quot;permanent&quot;, &quot;evaluator_code&quot;: &quot;EV-500E4DFC&quot;, &quot;expertise&quot;: [{&quot;id&quot;: &quot;957751e2-a6c5-4380-adec-7ee0b628a208&quot;, &quot;level&quot;: 3, &quot;subject_code&quot;: &quot;DVSOQ0SXMS1&quot;, &quot;subject_id&quot;: &quot;799040d2-0726-4e82-9b69-fa0ea74e9016&quot;, &quot;subject_name&quot;: &quot;Scale Subject 1 OQ0SXM&quot;, &quot;verified&quot;: false, &quot;years_experience&quot;: 10}], &quot;face_enrolled&quot;: false, &quot;face_enrolled_at&quot;: null, &quot;face_model_version&quot;: &quot;&quot;, &quot;face_status&quot;: &quot;not_enrolled&quot;, &quot;grade&quot;: &quot;chief&quot;, &quot;id&quot;: &quot;19fee1d6-308d-4161-8d8d-b9c1bbf65e6b&quot;, &quot;institution_name&quot;: &quot;DVS Automation Institute&quot;, &quot;is_system_ai&quot;: false, &quot;last_identity_verified_at&quot;: null, &quot;login_enabled&quot;: false, &quot;mobile&quot;: &quot;&quot;, &quot;qualification&quot;: &quot;&quot;, &quot;status&quot;: &quot;active&quot;, &quot;team_count&quot;: 0, &quot;user_id&quot;: null, &quot;version&quot;: 1, &quot;years_experience&quot;: 10}, {&quot;availability&quot;: [], &quot;available_from&quot;: null, &quot;available_to&quot;: null, &quot;chief_id&quot;: null, &quot;chief_name&quot;: null, &quot;custom_fields&quot;: {}, &quot;daily_capacity&quot;: 20, &quot;department&quot;: &quot;CSE&quot;, &quot;designation&quot;: &quot;&quot;, &quot;display_name&quot;: &quot;Pending Chief mxpo0heb&quot;, &quot;email&quot;: &quot;pending.dup.mxpo0heb@example.com&quot;, &quot;employee_id&quot;: &quot;&quot;, &quot;employment_details&quot;: {}, &quot;employment_type&quot;: &quot;permanent&quot;, &quot;evaluator_code&quot;: &quot;EV-57429165&quot;, &quot;expertise&quot;: [{&quot;id&quot;: &quot;3ba6fc14-db45-4bd0-ac4d-aff6fc852b80&quot;, &quot;level&quot;: 3, &quot;subject_code&quot;: &quot;DVSOQ0SXMS1&quot;, &quot;subject_id&quot;: &quot;799040d2-0726-4e82-9b69-fa0ea74e9016&quot;, &quot;subject_name&quot;: &quot;Scale Subject 1 OQ0SXM&quot;, &quot;verified&quot;: false, &quot;years_experience&quot;: 10}], &quot;face_enrolled&quot;: false, &quot;face_enrolled_at&quot;: null, &quot;face_model_version&quot;: &quot;&quot;, &quot;face_status&quot;: &quot;not_enrolled&quot;, &quot;grade&quot;: &quot;chief&quot;, &quot;id&quot;: &quot;69a8ca74-a59b-4d3d-b4cc-6627c09d8c4b&quot;, &quot;institution_name&quot;: &quot;DVS Automation Institute&quot;, &quot;is_system_ai&quot;: false, &quot;last_identity_verified_at&quot;: null, &quot;login_enabled&quot;: false, &quot;mobile&quot;: &quot;&quot;, &quot;qualification&quot;: &quot;&quot;, &quot;status&quot;: &quot;active&quot;, &quot;team_count&quot;: 0, &quot;user_id&quot;: null, &quot;version&quot;: 1, &quot;years_experience&quot;: 10}]
+
+AI triage: [data, medium confidence, local-rules] The error text points to missing, duplicate or invalid test data. Next step: Verify the case data and target record before rerunning.</pre></td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A nomination burst is bounded and leaves no duplicates<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">Can_nominate flips to false after a nomination<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>expect(received).toBe(expected) // Object.is equality
+
+Expected: &quot;false&quot;
+Received: &quot;true&quot;
+
+AI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.</pre></td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Chief registration responds inside the agreed budget<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Chairman can see moderation reports addressed to it<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Moderation report is forwarded to Admin<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Admin receives the forwarded report<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Chairman history matches its schema<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">History records the run registration and nomination<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">History is append-only from the chairman surface<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Catalog read stays responsive with a large subject list<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Chief cannot open the evaluator marking workspace<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Chief summary returns every documented counter<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Chief summary subject scope equals the accepted nominations exactly<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Accepting the nomination unlocks the chief subject scope<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Allocation is refused when the evaluator has no recorded attendance<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A submitted packet appears ready for allocation<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The examiner batch list contains only this chief's batches<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Subject groups of a foreign chief's batch are refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A foreign moderation operation cannot be decided<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Moderation selection on a foreign batch is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The assignment viewer is scoped to owned assignments<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Chairman-only routes are refused to the chief<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A submitted evaluation appears as a moderation source<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Creating the moderation selection produces an operation<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Approving with the current version completes the operation<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A moderation report is created for the group and evaluator<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Sending the report sets it to submitted and delivers it to the Chairman<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The chief moderation report summary returns the documented counters<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Live monitoring shows help and blocking evidence per evaluator<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Live monitoring is scoped to the chief's own batch<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Live monitoring responds inside the timeout for a large batch<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Chief evaluator history records the actions with actor and time<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Enrollment cannot succeed without a live camera capture<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Marks persist as a draft after Save and exit and reopen<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Submitting through the API before the timer ends is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A duplicate submit of the same evaluation is rejected and creates no second record<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Evaluator cannot read another tenant's script<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The assignment lock prevents a second concurrent marking session<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Device-tagged login body yields a browser-parity session<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioning success status is stable<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Signing out ends the platform session<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Update with an empty body changes nothing<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">University details can be updated<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>expect(received).toBeLessThan(expected)
+
+Expected: &lt; 300
+Received:   422
+
+AI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.</pre></td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Administrator password reset issues a new handover<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Tenant switch changes the active control-plane context<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">No decommission path exists in the documented surface<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">An institution can be created<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Handover administrator id identifies the created user<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Subject papers are limited to the assigned centre<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Scanner cannot create a script for another centre's paper<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Scanner cannot submit another centre's subject group<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Scanner cannot finalize another centre's upload record<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The reports config exposes the five receiving report definitions<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Stored page numbers are contiguous 1..N<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Catalog reads stay inside the agreed latency budget<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The Scanner cannot un-submit or re-open a packet<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A submission is attributable to the operator in an audit record<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Refused escalation attempts leave an auditable trace<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioned tenant row exists exactly once<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">University administrator row is linked to the tenant with the admin role<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">One-time handover password is stored hashed, never plaintext<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioning audit row is appended and immutable<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Chief profile and subject link persist with grade chief<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Nomination lifecycle has one active row per chief and subject<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Report forwarding persists destination and timestamp<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Allocation assigns every group script to one evaluator<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Attendance row appears only after the face step<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Moderation decision and sample reviews persist with version<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Re-saving after a reload does not duplicate rows for the same question<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Submitted evaluation row is stored exactly once<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Marks rows match the workspace totals<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Draft marks persist and are replaced on submit<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Face enrollment row is single per user<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Script row records the configured page count and stored state<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Page rows keep checksum, size and content type<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Packet counters match the script states<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Centre scope prevents foreign paper rows<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Credential row stores a hash and expiry, then clears the temporary flag<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Duplicate email cannot create a second active membership<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioning audit row records actor and target<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr></tbody>
+    </table>
+  </section>
+
+  <footer>Generated by Kelige Vinayak</footer>
+</main>
+</body>
+</html>

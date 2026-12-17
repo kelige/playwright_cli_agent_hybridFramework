@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-02T10:27:03.473Z",
+  "status": "failed",
+  "durationMs": 464144,
+  "totals": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "title": "builds the whole university and returns a result for every script",
+      "file": "tests\\web\\workflow\\complete-workflow.spec.ts",
+      "status": "failed",
+      "duration": 456322,
+      "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"pending\": Array [],\u001b[39m\n\u001b[32m-   \"stored\": 32,\u001b[39m\n\u001b[31m+   \"pending\": Array [\u001b[39m\n\u001b[31m+     \"0640a55e-782a-4988-927d-a9750820e740:scanned\",\u001b[39m\n\u001b[31m+     \"a1088a29-f255-4e83-8f60-0fa18ca610a7:scanned\",\u001b[39m\n\u001b[31m+     \"92d7671c-e6a7-410c-87e8-8d202e3b8c73:scanned\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[31m+   \"stored\": 29,\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 180000ms exceeded while waiting on the predicate",
+      "retry": 0,
+      "tags": [
+        "@master",
+        "@end-to-end"
+      ]
+    }
+  ]
+}

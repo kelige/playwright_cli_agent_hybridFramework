@@ -17,7 +17,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const tenantName = process.env.DVS_TENANT_NAME;
 
 for (const role of DVS_ROLES) {
-  test.describe("@smoke @master @web @role role login matrix", () => {
+  test.describe("@smoke @master @web @role @regression role login matrix", () => {
     test(`${role.label} sees only its own workspace`, async ({
       page,
       loginPage,
@@ -93,7 +93,7 @@ for (const role of DVS_ROLES) {
   });
 }
 
-test("@master @web @role an unauthenticated visitor cannot reach a role workspace", async ({
+test("@master @web @role @regression an unauthenticated visitor cannot reach a role workspace", async ({
   page,
   loginPage,
   shellPage,

@@ -12,16 +12,20 @@ import { Helper } from "../../../utils/helper";
 const writesApproved =
   !!process.env.DVS_ENV && process.env.DVS_ALLOW_WRITES === "true";
 
-test.describe("@master @web @admin @programme Degree / Programme creation", () => {
+test.describe("@master @web @admin @programme @regression Degree / Programme creation", () => {
   test.skip(
     !writesApproved,
     "State-changing spec. Set DVS_ENV and DVS_ALLOW_WRITES=true to run it (DVS-MCP-CONTEXT §5.4).",
   );
 
-  test("creates a Degree / Programme and persists it", async ({ page, loginPage, examConfigurationPage }) => {
+  test("ADM-021/114 creates a labeled Degree / Programme and persists it", async ({ page, loginPage, examConfigurationPage }) => {
     const academic = Helper.getAcademicConfigurationData();
-    // Unique code per run so repeat executions do not collide (DVS-AUTO-BCA stays the base).
-    const uniqueCode = Helper.getDvsTestRunId().replace("DVS-RUN-", "DVS-AUTO-");
+    // Keep unique code within application limit of 24 characters.
+    const uniqueCode = `DVS-${Date.now().toString(36).toUpperCase()}-${Math.random()
+      .toString(36)
+      .slice(2, 6)
+      .toUpperCase()}`;
+    expect(uniqueCode.length).toBeLessThanOrEqual(24);
 
     await test.step("open Exam configuration > Degree / Programme", async () => {
       await ensureAdminSession(page, loginPage);
@@ -53,7 +57,7 @@ test.describe("@master @web @admin @programme Degree / Programme creation", () =
     });
   });
 
-  test("blocks creation when required fields are empty", async ({ page, loginPage, examConfigurationPage }) => {
+  test("ADM-022 blocks creation when programme fields are empty", async ({ page, loginPage, examConfigurationPage }) => {
     await ensureAdminSession(page, loginPage);
     await examConfigurationPage.openDegreeProgrammeTab();
     await examConfigurationPage.addDegreeProgrammeButton.click();

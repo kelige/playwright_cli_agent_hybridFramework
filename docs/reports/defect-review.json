@@ -1,0 +1,1187 @@
+{
+  "generatedAt": "2026-12-16T03:26:37.319Z",
+  "counts": {
+    "needs-verification": 35,
+    "test-issue": 5,
+    "environment": 28,
+    "app-bug": 2
+  },
+  "evidenceCounts": {
+    "files-missing": 51,
+    "none-cited": 17,
+    "visual-present": 2
+  },
+  "defects": [
+    {
+      "id": "DVS-MWN647X2-KME7",
+      "title": "A tenant session can read the control plane",
+      "role": "platform-admin",
+      "testCase": "PAC-17",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The title states the behaviour that was expected rather than the fault that was observed, so the record cannot be understood without the raw log. Rewrite it as what actually went wrong, then re-check it against the evidence.",
+      "basis": "Title states expected behaviour, not the observed failure.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "docs/reports/logs/platform-admin.log",
+        "reports/testcases/platform-admin/index.html"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN6C9DS-02NO",
+      "title": "Paper creation or the pass-marks validation fails",
+      "role": "admin",
+      "testCase": "ADM-30/31",
+      "severity": "S1",
+      "verdict": "test-issue",
+      "confidence": "high",
+      "plainEnglish": "The server rejected the request body because a required field was missing or the wrong shape (HTTP 422). The test built an incomplete or incorrect request. The application validated it correctly, so the fix belongs in the test data, not the product.",
+      "basis": "HTTP 422 unprocessable entity — incomplete or malformed test request.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN6C9LK-P7KE",
+      "title": "The paper cannot be configured, uploaded and submitted",
+      "role": "admin",
+      "testCase": "ADM-32/33/34/35/36",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "high",
+      "plainEnglish": "This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception. Re-run the case so a screenshot or recording is attached before this is filed.",
+      "basis": "Server-side 5xx response. However: no evidence was captured, so it is unproven.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": "app-bug"
+    },
+    {
+      "id": "DVS-MWN6C9PQ-6QEJ",
+      "title": "The marking scheme cannot be created and frozen",
+      "role": "admin",
+      "testCase": "ADM-37/38",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "high",
+      "plainEnglish": "This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception. Re-run the case so a screenshot or recording is attached before this is filed.",
+      "basis": "Server-side 5xx response. However: no evidence was captured, so it is unproven.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": "app-bug"
+    },
+    {
+      "id": "DVS-MWN6CVR0-IJ0R",
+      "title": "Nomination acceptance does not unlock the Chief scope",
+      "role": "chief",
+      "testCase": "CHF-10/11/12/13",
+      "severity": "S1",
+      "verdict": "test-issue",
+      "confidence": "high",
+      "plainEnglish": "The record was already in that state, because the test re-used data from a previous run instead of creating fresh data. The application correctly reported a conflict. Re-running on clean data would pass, so this is not a product bug.",
+      "basis": "Conflict caused by reused test data, not by wrong behaviour.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN6D3X3-CH2U",
+      "title": "Allocation does not enforce attendance or does not assign the packet",
+      "role": "chief",
+      "testCase": "CHF-30/31/32/33/34",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.",
+      "basis": "No single failure signature matched.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN6D73D-T9FB",
+      "title": "The moderation and report chain cannot complete",
+      "role": "chief",
+      "testCase": "CHF-40/41/42/43",
+      "severity": "S1",
+      "verdict": "test-issue",
+      "confidence": "medium",
+      "plainEnglish": "The item the test tried to use was not found. In this suite that almost always means the earlier step that creates it did not run, or a previous test in the chain failed first. Confirm the setup chain before treating this as a product defect.",
+      "basis": "404 / not-found on a record the test expects to exist.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN6CYCA-C1WY",
+      "title": "The User Manager sidebar is wrong",
+      "role": "user-manager",
+      "testCase": "USM-02",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN6D53F-KL52",
+      "title": "Packet submission or its guards fail",
+      "role": "scanner-operator",
+      "testCase": "SCN-30/31/32/33/34",
+      "severity": "S1",
+      "verdict": "test-issue",
+      "confidence": "high",
+      "plainEnglish": "The application refused the action because the previous processing step had not finished yet. That is correct behaviour for a pipeline; the test moved on before the work was done. Add a wait for the real completion signal instead of a fixed delay.",
+      "basis": "Application enforced a processing-order precondition the test ignored.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN6DCEO-U1R2",
+      "title": "The assignment catalog does not list this evaluator's work",
+      "role": "evaluator",
+      "testCase": "EVL-06",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN6DCMQ-EMO6",
+      "title": "An anonymous or foreign assignment request is accepted",
+      "role": "evaluator",
+      "testCase": "EVL-04/07",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN6I49M-10O5",
+      "title": "The secure evaluation check does not open the workspace",
+      "role": "evaluator",
+      "testCase": "EVL-20/21/22/23",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "A dialog or overlay was still covering the control when the test clicked it. This is either a UI defect (the overlay never closed) or a test that moved on before the previous step finished. The recording shows which.",
+      "basis": "Pointer intercepted by an overlay.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN72J5Z-G846",
+      "title": "Marks cannot be entered or the totals are wrong",
+      "role": "evaluator",
+      "testCase": "EVL-30/31/32/33/34/35",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "A dialog or overlay was still covering the control when the test clicked it. This is either a UI defect (the overlay never closed) or a test that moved on before the previous step finished. The recording shows which.",
+      "basis": "Pointer intercepted by an overlay.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN76INL-OAOH",
+      "title": "Out-of-range marks are stored",
+      "role": "evaluator",
+      "testCase": "EVL-36/37/38",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "A dialog or overlay was still covering the control when the test clicked it. This is either a UI defect (the overlay never closed) or a test that moved on before the previous step finished. The recording shows which.",
+      "basis": "Pointer intercepted by an overlay.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN76JOY-RGMT",
+      "title": "The evaluator catalog is slow",
+      "role": "evaluator",
+      "testCase": "EVL-60",
+      "severity": "S3",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN7FETQ-TAWQ",
+      "title": "Empty-credential login request is reset by the server",
+      "role": "platform-admin",
+      "testCase": "PAC-04",
+      "severity": "S3",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "docs/reports/logs/platform-admin.log",
+        "reports/testcases/platform-admin/index.html"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWN7XMIJ-CCVY",
+      "title": "Institution estate list is readable from a tenant session",
+      "role": "platform-admin",
+      "testCase": "PAC-118",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The title states the behaviour that was expected rather than the fault that was observed, so the record cannot be understood without the raw log. Rewrite it as what actually went wrong, then re-check it against the evidence.",
+      "basis": "Title states expected behaviour, not the observed failure.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "tests/api/testcases/platform-admin.spec.ts`"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MWYLXR0R-UVH0",
+      "title": "A semester outside Sem 1 to Sem 8 is accepted",
+      "role": "admin",
+      "testCase": "ADM-030",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "medium",
+      "plainEnglish": "This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The application accepted input that its own rules say should have been refused. This is missing or too-weak server-side validation, which is a real defect. Re-run the case so a screenshot or recording is attached before this is filed.",
+      "basis": "2xx accepted where the documented rule requires a 4xx rejection. However: no evidence was captured, so it is unproven.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": "app-bug"
+    },
+    {
+      "id": "DVS-MWYLYBO2-ZAEA",
+      "title": "Chief registration accepts invalid profiles",
+      "role": "chairman",
+      "testCase": "CHM-13/14/15/17",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "medium",
+      "plainEnglish": "This looks like a real defect, but no evidence was captured, so it cannot be confirmed. The application accepted input that its own rules say should have been refused. This is missing or too-weak server-side validation, which is a real defect. Re-run the case so a screenshot or recording is attached before this is filed.",
+      "basis": "2xx accepted where the documented rule requires a 4xx rejection. However: no evidence was captured, so it is unproven.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": "app-bug"
+    },
+    {
+      "id": "DVS-MWYMCJO8-KITK",
+      "title": "A Chairman sees subjects from another programme",
+      "role": "admin",
+      "testCase": "ADM-106",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.",
+      "basis": "No single failure signature matched.",
+      "evidenceKind": "none-cited",
+      "evidenceFound": [],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX32KJ5M-W176",
+      "title": "Back and forward navigation breaks the platform console",
+      "role": "platform-admin",
+      "testCase": "PAC-022",
+      "severity": "S3",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-022/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX32KJ5W-DDMG",
+      "title": "Platform console title does not identify the control plane",
+      "role": "platform-admin",
+      "testCase": "PAC-023",
+      "severity": "S4",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-023/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX338ZA0-8GNO",
+      "title": "Scanner operating centre does not match its assignment",
+      "role": "scanner-operator",
+      "testCase": "SCN-003",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.",
+      "basis": "No single failure signature matched.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/SCN-003/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX3393QG-AOWG",
+      "title": "Submitted paper is missing or its settings differ",
+      "role": "scanner-operator",
+      "testCase": "SCN-032",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.",
+      "basis": "No single failure signature matched.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/SCN-032/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX3393QL-H7LP",
+      "title": "Subject-script list omits the workflow packet",
+      "role": "scanner-operator",
+      "testCase": "SCN-033",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.",
+      "basis": "No single failure signature matched.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/SCN-033/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33959T-8LGB",
+      "title": "The workflow paper is not selectable for script creation",
+      "role": "scanner-operator",
+      "testCase": "SCN-043",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.",
+      "basis": "No single failure signature matched.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/SCN-043/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JL1B-SHJ6",
+      "title": "Type-confused login payload is accepted",
+      "role": "platform-admin",
+      "testCase": "PAC-055",
+      "severity": "S3",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-055/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JLQ0-6OMI",
+      "title": "Permanent password does not grant the administrator role",
+      "role": "platform-admin",
+      "testCase": "PAC-086",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-086/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JRTB-4FWA",
+      "title": "The platform administrator cannot sign in",
+      "role": "platform-admin",
+      "testCase": "PAC-01",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-01/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JRTT-KX2B",
+      "title": "The tenant list is not readable",
+      "role": "platform-admin",
+      "testCase": "PAC-05",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-05/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JRUX-GUGU",
+      "title": "A wrong platform password is accepted",
+      "role": "platform-admin",
+      "testCase": "PAC-02",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-02/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JRVC-D1CX",
+      "title": "An unknown platform account is disclosed or accepted",
+      "role": "platform-admin",
+      "testCase": "PAC-03",
+      "severity": "S2",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-03/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JRVV-A57N",
+      "title": "Empty credentials reach the authentication layer",
+      "role": "platform-admin",
+      "testCase": "PAC-04",
+      "severity": "S2",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-04/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JRY4-AFDE",
+      "title": "A university can be provisioned without a session",
+      "role": "platform-admin",
+      "testCase": "PAC-16",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-16/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JS2N-4QT0",
+      "title": "A tenant session can read another tenant from the control plane",
+      "role": "platform-admin",
+      "testCase": "PAC-17",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-17/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JS49-P1NM",
+      "title": "Malformed JSON returns a server error",
+      "role": "platform-admin",
+      "testCase": "PAC-29",
+      "severity": "S3",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-29/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JTLB-E2F7",
+      "title": "A wrong password is not refused",
+      "role": "admin",
+      "testCase": "ADM-008",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/ADM-008/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JYKY-ID6M",
+      "title": "Admin cannot sign in with the permanent password",
+      "role": "admin",
+      "testCase": "ADM-01",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/ADM-01/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JYLC-JDS3",
+      "title": "A wrong password is not rejected",
+      "role": "admin",
+      "testCase": "ADM-03",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/ADM-03/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JYLN-RTQX",
+      "title": "An unknown account does not get the same refusal",
+      "role": "admin",
+      "testCase": "ADM-04",
+      "severity": "S2",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/ADM-04/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33JYN8-DKID",
+      "title": "The configuration catalog is readable without a session",
+      "role": "admin",
+      "testCase": "ADM-06",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/ADM-06/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33K4RL-V91R",
+      "title": "User Manager signs in and reaches the User management workspace",
+      "role": "user-manager",
+      "testCase": "USM-001",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-001/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KCIG-9C32",
+      "title": "Sidebar exposes User management only and no foreign role module",
+      "role": "user-manager",
+      "testCase": "USM-002",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-002/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KD62-7772",
+      "title": "Identity endpoint reports the User Manager role",
+      "role": "user-manager",
+      "testCase": "USM-003",
+      "severity": "S2",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-003/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KD6G-9RN9",
+      "title": "User Manager cannot read the exam configuration catalog",
+      "role": "user-manager",
+      "testCase": "USM-083",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-083/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KD7D-LW22",
+      "title": "Sign out revokes access to the user management API",
+      "role": "user-manager",
+      "testCase": "USM-004",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-004/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KD8C-JO1C",
+      "title": "Security catalog is readable by the User Manager with members, centres and role rules",
+      "role": "user-manager",
+      "testCase": "USM-010",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-010/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KD9C-DX11",
+      "title": "User Manager cannot read the scanning and receiving catalogs",
+      "role": "user-manager",
+      "testCase": "USM-084",
+      "severity": "S2",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-084/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KDB3-GH0T",
+      "title": "Catalog reports no policy-management capability for the User Manager",
+      "role": "user-manager",
+      "testCase": "USM-088",
+      "severity": "S2",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-088/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KHYF-B6EY",
+      "title": "The Chairman identity or subject scope is wrong",
+      "role": "chairman",
+      "testCase": "CHM-04/05",
+      "severity": "S2",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/CHM-04-05/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KHZW-JKDD",
+      "title": "The Chairman catalog is readable without a session",
+      "role": "chairman",
+      "testCase": "CHM-07",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/CHM-07/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KI08-YQ9S",
+      "title": "The Chairman can read admin-only governance data",
+      "role": "chairman",
+      "testCase": "CHM-08",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/CHM-08/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KL3X-IKK6",
+      "title": "The Chief grade is not reported",
+      "role": "chief",
+      "testCase": "CHF-04",
+      "severity": "S2",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/CHF-04/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33KL59-EDPA",
+      "title": "The chief summary is readable without a session",
+      "role": "chief",
+      "testCase": "CHF-05",
+      "severity": "S1",
+      "verdict": "environment",
+      "confidence": "high",
+      "plainEnglish": "The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.",
+      "basis": "Connection-level failure (DNS, reset, refused, EACCES) before any response.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/CHF-05/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX33ZMSS-JLAH",
+      "title": "Tenant list contains duplicate ids or codes",
+      "role": "platform-admin",
+      "testCase": "PAC-025",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-025/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX34FD2J-7AF7",
+      "title": "Evaluator registration, nomination or team listing fails",
+      "role": "chief",
+      "testCase": "CHF-20/21/22/23",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.",
+      "basis": "No single failure signature matched.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/CHF-20-21-22-23/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX34FTAI-8KHA",
+      "title": "A page upload intent is missing",
+      "role": "scanner-operator",
+      "testCase": "SCN-049",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/SCN-049/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX34NGO6-JOWB",
+      "title": "A duplicate regulation code is accepted",
+      "role": "admin",
+      "testCase": "ADM-026",
+      "severity": "S3",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/ADM-026/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX36BFEN-U4D4",
+      "title": "Created configuration records are missing from the catalog",
+      "role": "admin",
+      "testCase": "ADM-19",
+      "severity": "S1",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/ADM-19/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX3C2VV6-EMO6",
+      "title": "Email local-part boundary accepts 64 characters and rejects 65",
+      "role": "user-manager",
+      "testCase": "USM-056",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-056/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX3C2W5W-2GCO",
+      "title": "Full email boundary accepts 254 characters and rejects 255",
+      "role": "user-manager",
+      "testCase": "USM-057",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-057/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX3DKB8V-NCOE",
+      "title": "University list cannot be narrowed at scale",
+      "role": "platform-admin",
+      "testCase": "PAC-030",
+      "severity": "S3",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.",
+      "basis": "No single failure signature matched.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-030/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX3DKFLV-JMUP",
+      "title": "A provisioned university appears exactly once in the tenant list",
+      "role": "platform-admin",
+      "testCase": "PAC-026",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/PAC-026/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX62OWJ9-7O8H",
+      "title": "No operational centre creates an exam invigilator without a centre",
+      "role": "user-manager",
+      "testCase": "USM-065",
+      "severity": "S2",
+      "verdict": "test-issue",
+      "confidence": "high",
+      "plainEnglish": "The server rejected the request body because a required field was missing or the wrong shape (HTTP 422). The test built an incomplete or incorrect request. The application validated it correctly, so the fix belongs in the test data, not the product.",
+      "basis": "HTTP 422 unprocessable entity — incomplete or malformed test request.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-065/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX63HUSJ-8S08",
+      "title": "Scanner operator module access offers digitization only",
+      "role": "user-manager",
+      "testCase": "USM-039",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured text does not identify the cause with confidence. Open the attached evidence (screenshot, recording, DOM) and confirm the behaviour on the live screen before filing.",
+      "basis": "No single failure signature matched.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-039/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX63NA80-PH5B",
+      "title": "Role selector offers Exam invigilator as an optional role",
+      "role": "user-manager",
+      "testCase": "USM-041",
+      "severity": "S3",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/USM-041/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX8OQRPS-TTTP",
+      "title": "Unknown-account and wrong-password alerts reveal no account state",
+      "role": "admin",
+      "testCase": "ADM-009",
+      "severity": "S2",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The test compared an observed value with the expected one and they differed. This may be a real defect or a wrong expectation in the test case. Compare the documented expected result with the captured screenshot before deciding.",
+      "basis": "Assertion mismatch; the documented expectation must be confirmed.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/ADM-009/defect.txt"
+      ],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX8OQWLH-OT81",
+      "title": "The paper cannot be configured, uploaded and submitted",
+      "role": "admin",
+      "testCase": "ADM-32/33/34/35/36/044/045/047",
+      "severity": "S1",
+      "verdict": "app-bug",
+      "confidence": "high",
+      "plainEnglish": "The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception.",
+      "basis": "Server-side 5xx response.",
+      "evidenceKind": "visual-present",
+      "evidenceFound": [
+        "test-results/evidence/ADM-32-33-34-35-36-044-045-047/defect.txt",
+        "test-results/evidence/ADM-32-33-34-35-36-044-045-047/ai-triage.json",
+        "test-results/evidence/ADM-32-33-34-35-36-044-045-047/README.md",
+        "test-results/evidence/ADM-32-33-34-35-36-044-045-047/response.html",
+        "test-results/evidence/ADM-32-33-34-35-36-044-045-047/screenshot.png",
+        "test-results/evidence/ADM-32-33-34-35-36-044-045-047/video.webm"
+      ],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MX8OQWP1-UEXV",
+      "title": "The marking scheme cannot be created and frozen",
+      "role": "admin",
+      "testCase": "ADM-37/38/056",
+      "severity": "S1",
+      "verdict": "app-bug",
+      "confidence": "high",
+      "plainEnglish": "The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception.",
+      "basis": "Server-side 5xx response.",
+      "evidenceKind": "visual-present",
+      "evidenceFound": [
+        "test-results/evidence/ADM-37-38-056/defect.txt",
+        "test-results/evidence/ADM-37-38-056/ai-triage.json",
+        "test-results/evidence/ADM-37-38-056/README.md",
+        "test-results/evidence/ADM-37-38-056/response.html",
+        "test-results/evidence/ADM-37-38-056/screenshot.png",
+        "test-results/evidence/ADM-37-38-056/video.webm"
+      ],
+      "evidenceMissing": [],
+      "wouldBeVerdict": null
+    },
+    {
+      "id": "DVS-MXAIANN0-6Y7C",
+      "title": "[DEMO] Sign-in button label differs from the documented wording",
+      "role": "Demo",
+      "testCase": "DEMO-001",
+      "severity": "S3",
+      "verdict": "needs-verification",
+      "confidence": "low",
+      "plainEnglish": "The captured result is only a value, so the record does not show what the screen displayed versus what the case required. The title claims a specific fault, and that claim needs the test case's expected result checked against a fresh screenshot.",
+      "basis": "Value-only actual; the claim in the title is unconfirmed by the evidence.",
+      "evidenceKind": "files-missing",
+      "evidenceFound": [],
+      "evidenceMissing": [
+        "test-results/evidence/DEMO-001/defect.txt",
+        "test-results/evidence/DEMO-001/screenshot.png",
+        "test-results/evidence/DEMO-001/page.html",
+        "test-results/evidence/DEMO-001/trace.zip"
+      ],
+      "wouldBeVerdict": null
+    }
+  ]
+}

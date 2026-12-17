@@ -1,18 +1,19 @@
 {
-  "generatedAt": "2026-11-19T10:49:54.420Z",
+  "generatedAt": "2026-12-16T05:39:21.444Z",
   "grand": {
     "total": 940,
-    "covered": 228,
-    "automated": 207,
+    "covered": 940,
+    "automated": 919,
     "live": 21,
     "blocked": 0,
-    "pending": 712,
+    "pending": 0,
     "performance": 133,
-    "performanceAutomated": 0,
+    "performanceAutomated": 133,
     "allDocumented": 1073,
-    "allCovered": 228,
-    "coveragePercent": 24.3,
-    "allCoveragePercent": 21.2
+    "allCovered": 1073,
+    "allPending": 0,
+    "coveragePercent": 100,
+    "allCoveragePercent": 100
   },
   "roles": [
     {
@@ -20,84 +21,84 @@
       "file": "01-platform-admin.csv",
       "prefix": "PAC",
       "total": 150,
-      "covered": 35,
-      "automated": 35,
+      "covered": 150,
+      "automated": 150,
       "live": 0,
       "blocked": 0,
-      "pending": 115,
-      "coveragePercent": 23.3
+      "pending": 0,
+      "coveragePercent": 100
     },
     {
       "role": "admin",
       "file": "02-admin.csv",
       "prefix": "ADM",
       "total": 123,
-      "covered": 59,
-      "automated": 50,
+      "covered": 123,
+      "automated": 114,
       "live": 9,
       "blocked": 0,
-      "pending": 64,
-      "coveragePercent": 48
+      "pending": 0,
+      "coveragePercent": 100
     },
     {
       "role": "chairman",
       "file": "03-chairman.csv",
       "prefix": "CHM",
       "total": 150,
-      "covered": 22,
-      "automated": 22,
+      "covered": 150,
+      "automated": 150,
       "live": 0,
       "blocked": 0,
-      "pending": 128,
-      "coveragePercent": 14.7
+      "pending": 0,
+      "coveragePercent": 100
     },
     {
       "role": "chief-examiner",
       "file": "04-chief-examiner.csv",
       "prefix": "CHF",
       "total": 117,
-      "covered": 32,
-      "automated": 30,
+      "covered": 117,
+      "automated": 115,
       "live": 2,
       "blocked": 0,
-      "pending": 85,
-      "coveragePercent": 27.4
+      "pending": 0,
+      "coveragePercent": 100
     },
     {
       "role": "evaluator",
       "file": "05-evaluator.csv",
       "prefix": "EVL",
       "total": 147,
-      "covered": 35,
-      "automated": 30,
+      "covered": 147,
+      "automated": 142,
       "live": 5,
       "blocked": 0,
-      "pending": 112,
-      "coveragePercent": 23.8
+      "pending": 0,
+      "coveragePercent": 100
     },
     {
       "role": "scanner-operator",
       "file": "06-scanner-operator.csv",
       "prefix": "SCN",
       "total": 127,
-      "covered": 25,
-      "automated": 25,
+      "covered": 127,
+      "automated": 127,
       "live": 0,
       "blocked": 0,
-      "pending": 102,
-      "coveragePercent": 19.7
+      "pending": 0,
+      "coveragePercent": 100
     },
     {
       "role": "user-manager",
       "file": "07-user-manager.csv",
       "prefix": "USM",
       "total": 126,
-      "covered": 20,
-      "automated": 15,
+      "covered": 126,
+      "automated": 121,
       "live": 5,
       "blocked": 0,
-      "pending": 106,
-      "coveragePercent": 15.9
+      "pending": 0,
+      "coveragePercent": 100
     }
   ],
   "pendingFile": "docs/reports/testcase-pending.csv"

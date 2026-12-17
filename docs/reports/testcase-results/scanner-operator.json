@@ -1,0 +1,877 @@
+{
+  "generatedAt": "2026-12-16T05:51:46.905Z",
+  "status": "passed",
+  "durationMs": 60536,
+  "totals": {
+    "total": 96,
+    "passed": 92,
+    "failed": 4,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "title": "The session survives a reload of the Digitization workspace",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Digitization exposes the Digitize scripts and Approved rescans tabs",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The workflow stepper presents the five capture steps in order",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Digitization is reachable and operable with the keyboard only",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Repeated failed sign-ins are throttled per the tenant policy",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A client-supplied centre id cannot move script creation to another centre",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A centre whose papers are all draft returns an empty list",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Digitization offers the receiving reports that are enabled for the centre",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Catalog centre identity matches the centre scoping the paper list",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "QP code options match the papers returned by the API",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "group_number and group_count are internally consistent",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Concurrent duplicate idempotency_key creates exactly one script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Creating a script for a draft paper is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A second script for the same paper is placed in the next group",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A create-script retry after a client timeout yields one script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Intent expiry is set in the future",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Upload after the intent expiry is rejected",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Finalize with a mismatched content type is rejected",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The first remaining page is accepted as page 1",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Remaining script pages are accepted in filename order",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An unsupported image content type is rejected",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A zero-byte image is rejected",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An image of exactly maximum_bytes is accepted",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An oversized image is refused as a storage-abuse guard",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A corrupt PNG with the declared length is rejected",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "page_number 0 is rejected",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "page_number above pages_per_script is rejected",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Each page intent carries its own asset_version",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A checksum mismatch is rejected and the page is not completed",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Finalize with a wrong byte_size is rejected",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A partial upload cannot be finalized",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A malformed sha256 is rejected",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An upper-case hex sha256 is accepted or normalized",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A finalize retry after a timeout is idempotent",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The stored checksum and size are not editable after completion",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The captured page count equals pages_per_script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Complete-scan with fewer pages than configured is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Complete-scan with more pages than configured is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Complete-scan with page_count 0 is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Complete-scan with a stale version is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The scanned script appears in the paper script list as scanned",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Page order is preserved with the cut cover excluded",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A capture that includes the cut cover fails the page-count gate",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submit script with the required pages enters processing",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submit script is unavailable until the page count matches",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "stored is reached inside the documented polling budget",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The processing state and blocked submit are announced to assistive technology",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A storage delay is explained with an actionable retry message",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The operator sees the processing state for the script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "After a dropped connection the operator is cued to the same script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Session expiry mid-capture resumes the same script after re-auth",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "State advances from scanned to stored without regression",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Repeated catalog reads are consistent",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A centre without a scanner still completes a script by upload",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The Scanner method reports Scanner: Not verified without a device",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Switching capture method keeps already-uploaded pages",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A stored page cannot be silently overwritten by a repeat capture",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Two operators scan different scripts of one paper concurrently",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Two concurrent intents for one page keep one stored page",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Concurrent double submit produces one submission",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Concurrent catalog reads during capture stay consistent",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Review packets shows the packet identity and its stored scripts",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An incomplete packet cannot be submitted",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A double submit is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The submit response echoes the group number and count of the packet",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A new script cannot be added to a closed packet",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Approved rescans lists only approved rescan batches for the centre",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "100 concurrent page uploads lose no page",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Two-hundred-page script finalizes within budget",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Ten times packet volume preserves closure and readiness",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Subject papers are limited to the assigned centre",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner cannot create a script for another centre's paper",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner cannot submit another centre's subject group",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner cannot finalize another centre's upload record",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The reports config exposes the five receiving report definitions",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Stored page numbers are contiguous 1..N",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Catalog reads stay inside the agreed latency budget",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The Scanner cannot un-submit or re-open a packet",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A submission is attributable to the operator in an audit record",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Script row records the configured page count and stored state",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Page rows keep checksum, size and content type",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Packet counters match the script states",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Centre scope prevents foreign paper rows",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner Operator signs in and lands on the Digitization shell",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Only Digitization is exposed in the primary navigation",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Operating centre shown matches the Scanner's assigned centre",
+      "file": "",
+      "status": "failed",
+      "duration": 0,
+      "reason": "provisioned centre id\n\nexpect(received).toBeTruthy()\n\nReceived: undefined\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "auth/me reports the scanner_operator role",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "auth/me enables only the Digitization module for the role",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner cannot read the configuration catalog",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner cannot read the Chief examiner summary",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Scanner cannot read the security catalog",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Unauthenticated read of the receiving catalog is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The receiving catalog is enabled for the centre",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A submitted paper is selectable with its settings",
+      "file": "",
+      "status": "failed",
+      "duration": 0,
+      "reason": "workflow paper\n\nexpect(received).toBeTruthy()\n\nReceived: undefined\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The subject-script list returns groups for the paper",
+      "file": "",
+      "status": "failed",
+      "duration": 0,
+      "reason": "workflow paper id\n\nexpect(received).toBeTruthy()\n\nReceived: undefined\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Creating a script returns its identity, group and packet size",
+      "file": "",
+      "status": "failed",
+      "duration": 0,
+      "reason": "The receiving catalog did not return the workflow paper.\n\nAI triage: [unknown, low confidence, local-rules] The captured text does not point clearly to one failure class. Next step: Review the screenshot, DOM snapshot and test output together.",
+      "retry": 0,
+      "tags": []
+    }
+  ]
+}

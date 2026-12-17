@@ -20,12 +20,16 @@ import {
 
 const evaluator = roleCredentials("evaluator");
 const tenant = (process.env.WEB_APP_URL ?? "").replace(/\/+$/, "");
-const live = process.env.DVS_LIVE_WORKFLOW === "true" || process.env.DVS_ALLOW_WRITES === "true";
+// Camera and liveness cases need a human at the browser, so they only run when
+// explicitly requested. `DVS_ALLOW_WRITES` alone must not start them: a normal
+// write-enabled run would then block forever waiting for a face that never
+// appears. This is what stalled the per-role run at the Evaluator wave.
+const live = process.env.DVS_LIVE_WORKFLOW === "true";
 // 0 means: wait until the application confirms the face is verified.
 const faceTimeoutMs = Number(process.env.FACE_ENROLLMENT_TIMEOUT_MS ?? 0);
 const liveTestTimeout = faceTimeoutMs > 0 ? faceTimeoutMs * 3 : 0;
 
-test.describe("Evaluator test cases", () => {
+test.describe("Evaluator test cases @regression", () => {
   test.skip(!tenant, "Run `npm run test:platform` so the workflow provisions a university.");
   test.skip(!evaluator.email || !evaluator.password, "No Evaluator account yet; run `npm run test:platform`.");
 
@@ -79,6 +83,18 @@ test.describe("Evaluator test cases", () => {
   test("EVL-04/05/06 enrollment gate and queue @evaluator @testcase", async () => {
     const session = await ApiSession.login(evaluator.email, evaluator.password);
     try {
+      // The attendance face check gates the catalog and the marking workspace
+      // (HTTP 428 face_login_required) until a human enrols. Decided once, up
+      // front, so an unmet precondition skips these cases instead of being
+      // recorded as product defects.
+      const gate = await session.get(RouteBuilders.allocationCatalogWorkflow(true));
+      const faceGate = gate.status() === 428;
+      test.skip(
+        faceGate,
+        "The evaluator has not completed the attendance face check (428 face_login_required). " +
+          "Run `npm run workflow` and finish face enrollment, then re-run EVL-04/05/06.",
+      );
+
       await check(
         "EVL-05/14",
         {
@@ -321,6 +337,12 @@ test.describe("Evaluator test cases", () => {
   test("EVL-60..62 non-functional and isolation @evaluator @testcase", async () => {
     const session = await ApiSession.login(evaluator.email, evaluator.password);
     try {
+      // Same attendance gate as EVL-04/05/06: without the face check the catalog
+      // answers 428, which would be misread as a slow response.
+      test.skip(
+        (await session.get(RouteBuilders.allocationCatalogWorkflow(true))).status() === 428,
+        "The evaluator has not completed the attendance face check (428 face_login_required).",
+      );
       await check(
         "EVL-60",
         {

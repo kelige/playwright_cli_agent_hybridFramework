@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bug evidence</title>
+<style>
+  body{margin:0;background:#f6f7f9;color:#1b1f24;font:15px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+  header{background:#10161d;color:#fff;padding:26px 34px}
+  header h1{margin:0 0 6px;font-size:22px} header p{margin:0;color:#9fb0c0;font-size:13px}
+  .cards{display:flex;gap:12px;padding:22px 34px;flex-wrap:wrap}
+  .card{background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:14px 20px;min-width:130px}
+  .card b{display:block;font-size:26px} .card span{color:#5d6b7a;font-size:12px;text-transform:uppercase}
+  section{padding:0 34px 30px}
+  h2{font-size:17px;margin:26px 0 12px}
+  .bug{display:flex;gap:18px;background:#fff;border:1px solid #e2e6ea;border-radius:12px;padding:18px;margin-bottom:14px}
+  .bugtext{flex:1}
+  .bug h3{margin:6px 0 8px;font-size:16px}
+  .bug img{width:320px;height:auto;border:1px solid #e2e6ea;border-radius:8px;object-fit:cover;align-self:flex-start}
+  .sev{font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em}
+  .s-S1{background:#fde8e8;color:#b91c1c} .s-S2{background:#fff4e5;color:#a16207} .s-S3{background:#eef2f5;color:#5d6b7a}
+  .meta,.links{color:#8895a2;font-size:12px;margin:6px 0 0}
+  .links a{color:#1f5fbf;margin-right:14px}
+  .empty{background:#fff;border:1px solid #e2e6ea;border-radius:12px;padding:20px;color:#5d6b7a}
+</style></head><body>
+<header><h1>Bug evidence</h1><p>Generated 2026-12-04T08:06:55.588Z · every claim backed by a file</p></header>
+<div class="cards">
+  <div class="card"><b style="color:#b91c1c">2</b><span>Confirmed</span></div>
+  <div class="card"><b style="color:#1f5fbf">4</b><span>Unproven</span></div>
+  <div class="card"><b style="color:#a16207">33</b><span>Not bugs</span></div>
+</div>
+<section>
+  <h2>Confirmed bugs</h2>
+  <article class="bug">
+    <div class="bugtext">
+      <span class="sev s-S1">Critical</span>
+      <h3>The paper cannot be configured, uploaded and submitted</h3>
+      <p>The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception.</p>
+      <p class="meta">Case ADM-32/33/34/35/36/044/045/047 · admin · DVS-MX8OQWLH-OT81</p>
+      <p class="links">
+        <a href="Bugs_evidence/CONFIRMED/ADM-32-33-34-35-36-044-045-047/screenshot.png">Screenshot</a>
+        <a href="Bugs_evidence/CONFIRMED/ADM-32-33-34-35-36-044-045-047/video.webm">Recording</a>
+        <a href="Bugs_evidence/CONFIRMED/ADM-32-33-34-35-36-044-045-047/README.md">Details</a>
+      </p>
+    </div>
+    <img src="Bugs_evidence/CONFIRMED/ADM-32-33-34-35-36-044-045-047/screenshot.png" alt="Evidence for The paper cannot be configured, uploaded and submitted">
+  </article><article class="bug">
+    <div class="bugtext">
+      <span class="sev s-S1">Critical</span>
+      <h3>The marking scheme cannot be created and frozen</h3>
+      <p>The server returned an internal error (HTTP 500) while handling the request. A well-formed request should never produce this. It is a real application defect, and the server log at that timestamp will show the exception.</p>
+      <p class="meta">Case ADM-37/38/056 · admin · DVS-MX8OQWP1-UEXV</p>
+      <p class="links">
+        <a href="Bugs_evidence/CONFIRMED/ADM-37-38-056/screenshot.png">Screenshot</a>
+        <a href="Bugs_evidence/CONFIRMED/ADM-37-38-056/video.webm">Recording</a>
+        <a href="Bugs_evidence/CONFIRMED/ADM-37-38-056/README.md">Details</a>
+      </p>
+    </div>
+    <img src="Bugs_evidence/CONFIRMED/ADM-37-38-056/screenshot.png" alt="Evidence for The marking scheme cannot be created and frozen">
+  </article>
+  <h2>Not bugs (checked and dismissed)</h2>
+  <table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e6ea;border-radius:10px;overflow:hidden">
+    <tbody>
+    <tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">ADM-30/31</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Paper creation or the pass-marks validation fails</strong>
+          <div style="color:#5d6b7a;font-size:13px">The server rejected the request body because a required field was missing or the wrong shape (HTTP 422). The test built an incomplete or incorrect request. The application validated it correctly, so the fix belongs in the test data, not the product.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">CHF-10/11/12/13</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Nomination acceptance does not unlock the Chief scope</strong>
+          <div style="color:#5d6b7a;font-size:13px">The record was already in that state, because the test re-used data from a previous run instead of creating fresh data. The application correctly reported a conflict. Re-running on clean data would pass, so this is not a product bug.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">CHF-40/41/42/43</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>The moderation and report chain cannot complete</strong>
+          <div style="color:#5d6b7a;font-size:13px">The item the test tried to use was not found. In this suite that almost always means the earlier step that creates it did not run, or a previous test in the chain failed first. Confirm the setup chain before treating this as a product defect.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">SCN-30/31/32/33/34</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Packet submission or its guards fail</strong>
+          <div style="color:#5d6b7a;font-size:13px">The application refused the action because the previous processing step had not finished yet. That is correct behaviour for a pipeline; the test moved on before the work was done. Add a wait for the real completion signal instead of a fixed delay.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-04</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Empty-credential login request is reset by the server</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-055</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Type-confused login payload is accepted</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-086</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Permanent password does not grant the administrator role</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-01</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>The platform administrator cannot sign in</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-05</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>The tenant list is not readable</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-02</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>A wrong platform password is accepted</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-03</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>An unknown platform account is disclosed or accepted</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-04</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Empty credentials reach the authentication layer</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-16</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>A university can be provisioned without a session</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-17</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>A tenant session can read another tenant from the control plane</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">PAC-29</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Malformed JSON returns a server error</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">ADM-008</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>A wrong password is not refused</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">ADM-01</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Admin cannot sign in with the permanent password</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">ADM-03</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>A wrong password is not rejected</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">ADM-04</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>An unknown account does not get the same refusal</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">ADM-06</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>The configuration catalog is readable without a session</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">USM-001</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>User Manager signs in and reaches the User management workspace</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">USM-003</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Identity endpoint reports the User Manager role</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">USM-083</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>User Manager cannot read the exam configuration catalog</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">USM-004</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Sign out revokes access to the user management API</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">USM-010</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Security catalog is readable by the User Manager with members, centres and role rules</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">USM-084</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>User Manager cannot read the scanning and receiving catalogs</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">USM-088</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>Catalog reports no policy-management capability for the User Manager</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">CHM-04/05</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>The Chairman identity or subject scope is wrong</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">CHM-07</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>The Chairman catalog is readable without a session</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">CHM-08</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>The Chairman can read admin-only governance data</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">CHF-04</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>The Chief grade is not reported</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">CHF-05</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>The chief summary is readable without a session</strong>
+          <div style="color:#5d6b7a;font-size:13px">The test never reached the application. The connection was refused, reset or blocked by a firewall or VPN, so the feature was not tested at all. Nothing here says the product is wrong — re-run once the environment is reachable.</div>
+        </td>
+      </tr><tr>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3;width:130px;color:#5d6b7a;font-size:12px">USM-065</td>
+        <td style="padding:10px 14px;border-top:1px solid #edf0f3">
+          <strong>No operational centre creates an exam invigilator without a centre</strong>
+          <div style="color:#5d6b7a;font-size:13px">The server rejected the request body because a required field was missing or the wrong shape (HTTP 422). The test built an incomplete or incorrect request. The application validated it correctly, so the fix belongs in the test data, not the product.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</body></html>

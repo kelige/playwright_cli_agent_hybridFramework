@@ -250,9 +250,9 @@ async function nudgeVerification(page: Page): Promise<void> {
 
   if (await dialog.isVisible().catch(() => false)) {
     const verify = dialog.getByRole("button", { name: /^Verify$/i }).first();
-    // Respond quickly once the app enables Verify, so enrollment does not sit
-    // idle for half a minute after the camera checks finish.
-    if (now - state.verifyAt > 5_000 && (await verify.isEnabled().catch(() => false))) {
+    // Press Verify the moment the app enables it: each second spent after the
+    // camera checks finish is time the evaluator sits idle on a completed gate.
+    if (now - state.verifyAt > 1_000 && (await verify.isEnabled().catch(() => false))) {
       await verify.click({ timeout: 5_000 }).catch(() => {});
       state.verifyAt = now;
       logProgress("face gate: pressed Verify");
@@ -381,12 +381,19 @@ export async function waitForLiveFace(
 
   const deadline = timeoutMs > 0 ? Date.now() + timeoutMs : Number.POSITIVE_INFINITY;
   let lastLog = 0;
+  let shotInFlight = false;
 
   for (;;) {
+    // Check the application's own signal first. The diagnostics below can be
+    // slow on a page that is streaming camera frames, and waiting on them before
+    // this check made the run notice a finished face a minute late.
+    if (await done().catch(() => false)) break;
+
     // Clear any gate that the application itself has enabled (location retry,
-    // face Verify, completed enrollment) before checking for the next surface.
+    // face Verify, completed enrollment) before the next check.
     await advanceLiveGate(page).catch(() => {});
     if (await done().catch(() => false)) break;
+
     if (Date.now() > deadline) {
       throw new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s waiting for: ${label}`);
     }
@@ -395,7 +402,17 @@ export async function waitForLiveFace(
       const screen = await describeScreen(page).catch(() => "");
       const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
       const shot = path.join(process.cwd(), "test-results", `live-wait-${slug}.png`);
-      await page.screenshot({ path: shot }).catch(() => {});
+      // Never block the wait on a screenshot: one slow capture used to stall the
+      // whole poll. One capture at a time, result ignored.
+      if (!shotInFlight) {
+        shotInFlight = true;
+        void page
+          .screenshot({ path: shot, timeout: 5_000 })
+          .catch(() => {})
+          .finally(() => {
+            shotInFlight = false;
+          });
+      }
       console.log(
         `  … still waiting for the application to confirm: ${label}` +
           (screen ? `\n     on screen — ${screen}` : "") +
@@ -403,7 +420,7 @@ export async function waitForLiveFace(
       );
     }
     // Sleeps between checks so the wait never spins; nothing is faked or bypassed.
-    await new Promise((resolve) => setTimeout(resolve, 2_000));
+    await new Promise((resolve) => setTimeout(resolve, 500));
   }
 
   markFaceDone(label);
@@ -485,8 +502,10 @@ export async function openEvaluatorWorkspace(
   );
   logProgress("face-model CORS restated for the evaluator context");
   // This context is created manually, so the config's actionTimeout does not
-  // apply to it. Without these bounds a click covered by a gate waits forever.
-  context.setDefaultTimeout(60_000);
+  // apply to it. Keep the bound short: a busy camera page can stall a single
+  // locator call, and a long default made the face wait miss the app's own
+  // verified signal by a minute or more. Explicit action timeouts stay generous.
+  context.setDefaultTimeout(20_000);
   context.setDefaultNavigationTimeout(60_000);
   // Capture why the face checks stall: console errors, page errors and failed
   // requests (a missing ML model or blocked resource stops the checks silently).
@@ -621,7 +640,7 @@ export async function beginSecureMarking(page: Page, faceTimeoutMs: number): Pro
     await advanceLiveGate(page).catch(() => {});
     try {
       logProgress(`clicking EVALUATE (attempt ${attempt + 1})`);
-      await desk.openAssignedScript(15_000);
+      await desk.openAssignedScript(5_000);
       opened = true;
       logProgress("EVALUATE clicked");
     } catch (error) {
@@ -633,7 +652,7 @@ export async function beginSecureMarking(page: Page, faceTimeoutMs: number): Pro
           error instanceof Error ? error.message.split("\n")[0] : error
         } | ${screen} | ${shot}`,
       );
-      await new Promise((resolve) => setTimeout(resolve, 2_000));
+      await new Promise((resolve) => setTimeout(resolve, 250));
     }
   }
   if (!opened) {
@@ -657,10 +676,10 @@ export async function beginSecureMarking(page: Page, faceTimeoutMs: number): Pro
           (await secureEvaluation.isDialogVisible()) ||
           (await faceEnrollment.isPromptVisible()) ||
           (await identityDialog.isVisible().catch(() => false)) ||
-          (await desk.grandTotal.isVisible().catch(() => false))
+          (await desk.isMarkingWorkspaceOpen())
         );
       },
-      { timeout: 120_000, intervals: [2_000] },
+      { timeout: 30_000, intervals: [250] },
     )
     .toBe(true);
 
@@ -669,28 +688,71 @@ export async function beginSecureMarking(page: Page, faceTimeoutMs: number): Pro
     (await identityDialog.isVisible().catch(() => false));
 
   if (faceGate) {
-    logProgress("second face gate detected; waiting for the human");
-    await waitForLiveFace(
-      page,
-      "Evaluator face check before correction",
-      faceTimeoutMs,
-      async () => {
-        await acceptFaceVerification(page);
-        return (
-          (await secureEvaluation.isDialogVisible()) ||
-          (await desk.grandTotal.isVisible().catch(() => false))
+    // The Admin policy (Access governance → Evaluation security) can turn the
+    // per-script identity check off. The dialog still opens. Closing it and
+    // pressing EVALUATE again is what the app allows when nothing is required;
+    // it is retried a few times, and the real live face check runs below when the
+    // workspace stays shut, so a required gate is never skipped.
+    let openedWithoutFace = false;
+    for (let attempt = 0; attempt < 3 && !openedWithoutFace; attempt += 1) {
+      const closeDialog = page
+        .getByRole("dialog")
+        .getByRole("button", { name: /^(Close|×)$/i })
+        .first();
+      if (await closeDialog.isVisible().catch(() => false)) {
+        logProgress(
+          `identity dialog: closing the optional check (attempt ${attempt + 1})`,
         );
-      },
-    );
+        await closeDialog.click({ timeout: 5_000 }).catch(() => {});
+      }
+      // Closing returns to the desk, so the script has to be opened again.
+      if (
+        (await desk.evaluateButton.isVisible().catch(() => false)) &&
+        !(await desk.isMarkingWorkspaceOpen())
+      ) {
+        await desk.evaluateButton.click({ timeout: 5_000 }).catch(() => {});
+        await desk.acknowledgeMarkingInstructions().catch(() => {});
+      }
+      await expect
+        .poll(
+          async () =>
+            (await desk.isMarkingWorkspaceOpen()) ||
+            (await secureEvaluation.isDialogVisible()),
+          { timeout: 4_000, intervals: [250] },
+        )
+        .toBe(true)
+        .catch(() => undefined);
+      openedWithoutFace =
+        (await desk.isMarkingWorkspaceOpen()) ||
+        (await secureEvaluation.isDialogVisible());
+    }
+
+    if (!openedWithoutFace) {
+      logProgress("second face gate detected; waiting for the human");
+      await waitForLiveFace(
+        page,
+        "Evaluator face check before correction",
+        faceTimeoutMs,
+        async () => {
+          await acceptFaceVerification(page);
+          return (
+            (await secureEvaluation.isDialogVisible()) ||
+            (await desk.isMarkingWorkspaceOpen())
+          );
+        },
+      );
+    }
   }
 
-  if (!(await desk.grandTotal.isVisible().catch(() => false))) {
+  if (!(await desk.isMarkingWorkspaceOpen())) {
     logProgress("running the secure evaluation check");
     await desk.beginSecureEvaluation();
     logProgress("secure evaluation check completed");
   }
 
-  await expect(desk.grandTotal).toBeVisible({ timeout: 120_000 });
+  await expect
+    .poll(async () => desk.isMarkingWorkspaceOpen(), { timeout: 30_000, intervals: [250] })
+    .toBe(true);
   logProgress("marking workspace is open");
 }
 

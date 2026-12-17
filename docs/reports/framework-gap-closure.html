@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Framework gap closure — AI + perf/axe</title>
+<style>
+  :root{
+    --bg:#0a101c; --panel:#111a2e; --panel2:#0e1626; --line:#22304a;
+    --text:#e8eefc; --muted:#8fa3c4; --green:#22c55e; --red:#ef4444;
+    --amber:#f59e0b; --accent:#38bdf8; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; color:var(--text);
+    background:
+      radial-gradient(900px 520px at 12% -8%, #17305c 0%, transparent 60%),
+      radial-gradient(760px 440px at 100% 0%, #123c3a 0%, transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+  main{max-width:1180px; margin:0 auto; padding:44px 24px 72px}
+  h1{margin:0 0 8px; font-size:32px; letter-spacing:-.02em}
+  .sub{color:var(--muted); font-size:14px; line-height:1.6}
+  h2{margin:44px 0 16px; font-size:18px; letter-spacing:.01em}
+  h2 .n{color:var(--accent); font-variant-numeric:tabular-nums; margin-right:10px}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:26px}
+  .card{background:linear-gradient(180deg,#13203a,#0f1729); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+  .card span{display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.09em}
+  .card strong{display:block; margin-top:8px; font-size:26px; letter-spacing:-.01em}
+  .card small{display:block; margin-top:6px; color:var(--muted); font-size:12px}
+  .green{color:var(--green)} .red{color:var(--red)} .amber{color:var(--amber)} .violet{color:var(--violet)}
+
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+  table{width:100%; border-collapse:collapse}
+  th,td{text-align:left; padding:13px 16px; border-bottom:1px solid var(--line); font-size:13.5px; vertical-align:top}
+  th{color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em; background:#0e1728}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#14203a}
+  code{background:#1b2740; padding:1.5px 6px; border-radius:5px; font-size:12.5px; font-family:Consolas,ui-monospace,monospace; color:#cfe0fb}
+
+  .pill{display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.05em; white-space:nowrap}
+  .p-ok{background:#052e1b; color:#4ade80; border:1px solid #166534}
+  .p-gap{background:#3a0b0b; color:#fca5a5; border:1px solid #7f1d1d}
+  .p-new{background:#1e1b4b; color:#c4b5fd; border:1px solid #4c1d95}
+  .p-part{background:#3a2a06; color:#fcd34d; border:1px solid #854d0e}
+
+  .ladder{display:grid; gap:10px; margin-top:6px}
+  .rung{display:grid; grid-template-columns:44px 1fr auto; gap:16px; align-items:center;
+    background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:14px 18px}
+  .rung .num{width:44px; height:44px; border-radius:11px; display:grid; place-items:center;
+    font-weight:800; font-size:17px; background:#1e293b; border:1px solid #334155; color:#e2e8f5}
+  .rung.before{border-left:3px solid var(--red)}
+  .rung.after{border-left:3px solid var(--green)}
+  .rung .t{font-weight:600; font-size:14px}
+  .rung .d{color:var(--muted); font-size:12.5px; margin-top:3px; line-height:1.5}
+
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px}
+  @media (max-width:820px){ .split{grid-template-columns:1fr} }
+  .box{border-radius:14px; padding:18px 20px; border:1px solid var(--line); background:var(--panel2)}
+  .box h3{margin:0 0 10px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .box.before{border-top:3px solid var(--red)}
+  .box.after{border-top:3px solid var(--green)}
+  .box ul{margin:0; padding-left:18px}
+  .box li{font-size:13px; line-height:1.75; color:#d8e3f6}
+  .box li b{color:#fff}
+
+  .fix{border-left:3px solid var(--amber)}
+  .banner{margin-top:20px; padding:14px 18px; border-radius:12px; font-size:13.5px; line-height:1.6}
+  .banner.warn{background:#2a1206; border:1px solid #92400e; color:#fdba74}
+  .banner.ok{background:#052e1b; border:1px solid #166534; color:#86efac}
+  .banner.info{background:#0b2733; border:1px solid #155e75; color:#a5e8f5}
+  footer{margin-top:40px; color:var(--muted); font-size:12px; line-height:1.7}
+  .kbd{font-family:Consolas,monospace; background:#182437; border:1px solid #2b3c58; border-radius:6px; padding:2px 7px; font-size:12px; color:#bfd5f7}
+</style>
+</head>
+<body>
+<main>
+  <h1>What changed, and what it buys you</h1>
+  <div class="sub">
+    Two gaps closed against your 7-rung roadmap: <b>Rung 5 (AI for testing)</b> and the
+    unused <b>perf + accessibility</b> dependencies. Everything is opt-in and verified against the
+    live tenant, not just written.
+  </div>
+
+  <section class="cards">
+    <div class="card"><span>Files added</span><strong class="green">7</strong><small>2 AI scripts, 3 modules, 1 spec, 1 perf driver</small></div>
+    <div class="card"><span>Files touched</span><strong>4</strong><small>defectLog, package.json, README, .env.example</small></div>
+    <div class="card"><span>New commands</span><strong class="violet">3</strong><small>ai:generate · ai:triage · perf</small></div>
+    <div class="card"><span>Typecheck</span><strong class="green">pass</strong><small>tsc --noEmit, exit 0</small></div>
+  </section>
+
+  <h2><span class="n">01</span>Roadmap — before vs after</h2>
+  <div class="ladder">
+    <div class="rung after"><div class="num">1</div><div><div class="t">Testing fundamentals</div><div class="d">1,073 documented cases, severity, defect log — already covered</div></div><span class="pill p-ok">covered</span></div>
+    <div class="rung after"><div class="num">2</div><div><div class="t">Programming language — TypeScript</div><div class="d">Strict TS 7. Note: Python rung (pandas/requests) is absent — TS only</div></div><span class="pill p-ok">covered</span></div>
+    <div class="rung after"><div class="num">3</div><div><div class="t">Browser automation — Playwright</div><div class="d">10 page objects, fixtures, stored auth session</div></div><span class="pill p-ok">covered</span></div>
+    <div class="rung after"><div class="num">4</div><div><div class="t">API &amp; database testing</div><div class="d">AJV schemas, API projects, read-only Postgres/SQLite</div></div><span class="pill p-ok">covered</span></div>
+    <div class="rung before"><div class="num">5</div><div><div class="t">AI for testing</div><div class="d"><b>Was:</b> zero AI code. <b>Now:</b> triage + draft generation</div></div><span class="pill p-new">was missing → added</span></div>
+    <div class="rung after"><div class="num">6</div><div><div class="t">CI integration</div><div class="d">Jenkins + GitHub Actions, provision → test → mail</div></div><span class="pill p-ok">covered</span></div>
+    <div class="rung before"><div class="num">7</div><div><div class="t">Testing portfolio</div><div class="d"><b>Was:</b> reports exist, but axe never ran and 133 perf cases had 0 automation. <b>Now:</b> both real</div></div><span class="pill p-part">was partial → filled</span></div>
+  </div>
+
+  <h2><span class="n">02</span>Rung 5 — AI for testing</h2>
+  <div class="split">
+    <div class="box before">
+      <h3>Before</h3>
+      <ul>
+        <li>No AI anywhere. <code>grep openai|llm|gpt</code> → <b>0 hits</b></li>
+        <li><code>prompts/</code> markdown was read by humans only</li>
+        <li>Failing case → you read the raw error yourself</li>
+        <li>842 pending cases → all manual to write</li>
+      </ul>
+    </div>
+    <div class="box after">
+      <h3>After</h3>
+      <ul>
+        <li><b>Triage</b> — each recorded defect gains an <code>AI triage:</code> line: category, likely cause, next step</li>
+        <li><b>Draft generation</b> — <code>ai:generate</code> writes a spec from pending cases, grounded in real page objects</li>
+        <li><b>Post-run triage</b> — JUnit failures → one table in <code>docs/reports/ai-triage.md</code></li>
+        <li><b>Provider-agnostic</b> — OpenAI, Azure, OpenRouter, Groq, or local Ollama</li>
+      </ul>
+    </div>
+  </div>
+  <div class="banner ok">
+    <b>Safety by design:</b> off unless <code>DVS_AI_API_KEY</code> is set. Every call fails soft — a missing key,
+    network error or bad answer returns empty and the test run continues. AI never changes a pass/fail verdict.
+    Drafts land in <code>tests/generated/</code>, which is excluded from Playwright <i>and</i> tsconfig, so a draft
+    cannot break the build or count as fake coverage.
+  </div>
+
+  <h2><span class="n">03</span>Rung 7 — axe + performance (deps were already installed)</h2>
+  <div class="split">
+    <div class="box before">
+      <h3>Before</h3>
+      <ul>
+        <li><code>@axe-core/playwright</code> in package.json, <b>used nowhere</b></li>
+        <li>133 performance cases documented, <b>0 automated</b></li>
+        <li><code>npm run scale</code> built tenants but measured nothing</li>
+        <li>README claimed accessibility + perf coverage</li>
+      </ul>
+    </div>
+    <div class="box after">
+      <h3>After</h3>
+      <ul>
+        <li><b>Real WCAG 2.1 A/AA scans</b> on documented case IDs PAC-134, ADM-117, CHM-135</li>
+        <li>Violations recorded at matching severity: critical → S1, serious → S2</li>
+        <li><b><code>npm run perf</code></b> — read-only load driver: p50/p95/p99, throughput, error rate</li>
+        <li>Scenarios map to cases: baseline PSL-001, load PSL-002, stress 003, spike 004, soak 005</li>
+        <li>Budgets from the CSV, overridable: <code>DVS_PERF_P95_MS</code> etc.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="n">04</span>Proof — what actually ran</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>Check</th><th>Result</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>axe on authenticated shell</td><td><span class="pill p-gap">2 real defects</span></td><td>S2: 26 color-contrast nodes + 2 label-content-name mismatches in the live app</td></tr>
+        <tr><td>Perf baseline, 1 VU, 3s</td><td><span class="pill p-ok">within budget</span></td><td>12 requests, p95 472 ms, 0% errors</td></tr>
+        <tr><td>AI triage, mocked endpoint</td><td><span class="pill p-ok">end-to-end</span></td><td><code>AI triage: [test-defect, high confidence]</code> written into a defect record</td></tr>
+        <tr><td>Both scripts, no API key</td><td><span class="pill p-ok">fail soft</span></td><td>Exits 0/2, never breaks a suite</td></tr>
+        <tr><td><code>npm run typecheck</code></td><td><span class="pill p-ok">exit 0</span></td><td>No type regressions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="n">05</span>Two real bugs I hit while wiring it</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Load run showed <b>0 requests, 100% errors</b></td>
+          <td>The measurement window started before logins finished, so the deadline had already passed</td>
+          <td>Log in first, then open the measurement window</td>
+        </tr>
+        <tr>
+          <td>Concurrent virtual users would thrash the session</td>
+          <td>Login is per account, not per device — each login ends the previous session</td>
+          <td>One login, shared cookie across all virtual users</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="n">06</span>How you use it</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>You want to…</th><th>Run</th></tr></thead>
+      <tbody>
+        <tr><td>See AI read a failure before you do</td><td><span class="kbd">DVS_AI_TRIAGE=true</span> then <span class="kbd">npm run testcases</span> → check <code>BUG_DVS.md</code></td></tr>
+        <tr><td>Get a first draft for pending cases</td><td><span class="kbd">npm run ai:generate -- --role=chairman --limit=5</span></td></tr>
+        <tr><td>Write that draft to disk for review</td><td><span class="kbd">npm run ai:generate -- --role=chairman --limit=5 --apply</span></td></tr>
+        <tr><td>Triage a finished build</td><td><span class="kbd">npm run ai:triage</span></td></tr>
+        <tr><td>Measure real latency</td><td><span class="kbd">npm run perf -- --scenario=load</span></td></tr>
+        <tr><td>Scan accessibility</td><td><span class="kbd">npx playwright test tests/web/accessibility</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="banner warn">
+    <b>Honest limits.</b> Coverage moved 228 → 231 cases, not 1,073 — the AI drafts are review aids, not automatic coverage.
+    The 133 performance rows still read 0% in the coverage table because that scan only counts Playwright spec references;
+    <code>npm run perf</code> drives those cases at runtime but does not mark them covered.
+    Load scenarios are scaled down for a single staging tenant — run PSL-002/003/005 at full volume against an isolated environment.
+  </div>
+
+  <footer>
+    Generated for <b>D:\Playwright_Framework_opercart</b> · branch <code>master</code> ·
+    portfolio now: 5 rungs solid, 2 rungs closed today.<br>
+    New files: <code>utils/aiClient.ts</code>, <code>utils/aiTriage.ts</code>, <code>utils/accessibility.ts</code>,
+    <code>scripts/ai-generate-specs.mjs</code>, <code>scripts/ai-triage.mjs</code>, <code>scripts/perf-run.mjs</code>,
+    <code>tests/web/accessibility/wcag-scan.spec.ts</code>.
+  </footer>
+</main>
+</body>
+</html>

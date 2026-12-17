@@ -1,0 +1,7 @@
+case: ADM-32/33/34/35/36/044/045/047
+title: The paper cannot be configured, uploaded and submitted
+recorded: 2026-12-04T07:56:19.520Z
+url: https://automation-testing-225.35-200-205-253.sslip.io
+
+assertion:
+paper content: expected 200, got 500 - {"detail": "The server could not process this request. Check the server logs for details."}

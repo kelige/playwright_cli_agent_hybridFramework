@@ -15,10 +15,17 @@ RUN npm ci
 COPY . .
 
 # Create output directories for reports and test artifacts
-RUN mkdir -p /app/reports /app/custom-report /app/allure-results /app/allure-report /app/test-results
+RUN mkdir -p /app/reports /app/custom-report /app/allure-results /app/allure-report \
+    /app/test-results /app/docs/reports
 
 # Enable CI mode — Playwright config uses this to adjust retries, workers, headless
 ENV CI=true
+
+# AI assistance is off unless a key is supplied at run time. Declared here so the
+# scripts read a defined value instead of failing on an unset variable.
+ENV DVS_AI_TRIAGE=false
+ENV DVS_AI_MODEL=gpt-4o-mini
+ENV DVS_AI_BASE_URL=https://api.openai.com/v1
 
 # Point to the Playwright browsers bundled in the base image
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright

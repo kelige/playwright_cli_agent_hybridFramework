@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test case results · 24 passed / 2 failed</title>
+<title>Test case results · 136 passed / 6 failed</title>
 <style>
   :root { color-scheme: light; --green:#16a34a; --red:#dc2626; --amber:#b45309; --line:#dde3ea; --muted:#5d6b7a; }
   * { box-sizing:border-box; }
@@ -43,23 +43,749 @@
 <body>
 <main>
   <h1>Test case results</h1>
-  <div class="sub">11/19/2026, 4:20:16 PM · suite status passed · 21.5s</div>
+  <div class="sub">12/16/2026, 11:11:45 AM · suite status passed · 142.7s</div>
 
   <section class="cards">
-    <div class="card"><span>Passed</span><strong class="green">24</strong></div>
-    <div class="card"><span>Failed</span><strong class="red">2</strong></div>
+    <div class="card"><span>Passed</span><strong class="green">136</strong></div>
+    <div class="card"><span>Failed</span><strong class="red">6</strong></div>
     <div class="card"><span>Skipped</span><strong>0</strong></div>
-    <div class="card"><span>Total</span><strong>26</strong></div>
+    <div class="card"><span>Total</span><strong>142</strong></div>
   </section>
 
   <div class="banner bad">
-    2 test case(s) failed — reasons are listed below.
+    6 test case(s) failed — reasons are listed below.
   </div>
 
   <section class="panel" style="margin-top:16px">
     <table>
       <thead><tr><th>Result</th><th>Status</th><th>Test case</th><th>Duration</th><th>Failure reason</th></tr></thead>
       <tbody><tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Device-tagged login body yields a browser-parity session<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioning success status is stable<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Signing out ends the platform session<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Update with an empty body changes nothing<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">University details can be updated<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>expect(received).toBeLessThan(expected)
+
+Expected: &lt; 300
+Received:   422
+
+AI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.</pre></td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Administrator password reset issues a new handover<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Tenant switch changes the active control-plane context<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">No decommission path exists in the documented surface<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">An institution can be created<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Handover administrator id identifies the created user<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Platform session cookie attributes are safe<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Control-plane session is not reused as a tenant session<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A university is provisioned from the console<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Tenant URL derives from the shared base domain<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Optional subdomain governs the hostname<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Plan is accepted and persisted<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">enabled_modules at creation governs tenant module access<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">data_region is accepted and recorded<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Branding fields are accepted at creation<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Duplicate university code is rejected<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Missing university name is rejected<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Missing administrator email is rejected<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Malformed administrator email is rejected<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Missing university code is rejected<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Missing administrator name is rejected<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Empty strings are treated as missing<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">University code format is validated<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">University code length boundaries<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">University name length boundary<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Administrator email reuse across universities<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Email case and Unicode are handled consistently<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Content type is enforced<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Unicode university name is stored intact<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Anonymous provisioning is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioning completes inside the configured budget<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Concurrent creates with the same code yield one university<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Idempotency-key replay does not duplicate a university<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">An aborted client does not leave an invisible university<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Console recovers from a rejected create<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Oversized create payload is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Each run provisions a distinct university<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Three rapid provisions stay independent<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioning does not mutate existing universities<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Handover delivers email, password and tenant URL<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Copy temporary password copies the exact value<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Open university workspace reaches the new tenant<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Handover is shown once per provisioning<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">One-time password satisfies the tenant password policy<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Consecutive handovers use distinct secrets<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Temporary password is never persisted by automation<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Handover administrator email matches the request<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Handover password is masked until deliberately revealed<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Audit limit accepts only integers<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">An unused handover password expires<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">New administrator signs in with the handover password<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The handover password can be replaced<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The handover password stops working after replacement<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Tenant banner shows the provisioned university name<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Handover password is not bound to the provisioning device<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Invalid plan value is refused on update<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">University update requires a session<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Reset revokes the previous administrator password<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Two consecutive resets leave only the latest password valid<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Codes that differ only by case cannot collide<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Switching to an unauthorised tenant is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Invalid enum values for plan and data_region are rejected<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioning is recorded in the audit trail<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Password reset is recorded without the secret<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Audit entries are ordered newest first<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Audit limit boundaries are handled<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Audit trail is append-only<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Administrator email boundary matrix<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">The console host never resolves to a tenant<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Unknown hostname in domain context<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A new tenant starts with no other tenant data<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Cookies are not shared across tenant hosts<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Session identifier is replaced on sign-in<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A code that would shadow the console hostname is refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Empty enabled_modules list is not silently expanded<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Console sign-in stays inside the expect budget<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioning latency is recorded per run<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A rejected create does not corrupt the console state<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Repeated failed logins behave predictably<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">A long-lived session survives a bulk read<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Rate limiting is explicit rather than silent<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Sign-in and provisioning are keyboard operable<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Focus is visible on console controls<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Validation errors are announced<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Duplicate-code error is specific and actionable<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Console layout holds at supported viewports<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">State is not conveyed by colour alone<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Console is served over HTTPS<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Plain HTTP is redirected or refused<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">New tenant host serves a valid certificate<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Security headers are present on the console<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">25 concurrent university provisions stay isolated<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Tenant list remains usable with 5,000 tenants<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Audit query scales to 500,000 rows<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">Listed universities are unique<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>tenant ids are unique
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 352
+Received: 348
+
+AI triage: [data, medium confidence, local-rules] The error text points to missing, duplicate or invalid test data. Next step: Verify the case data and target record before rerunning.</pre></td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Tenant list rows carry metadata only<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Repeated list reads are stable<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Concurrent list reads never return an error page<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
           <td class="icon"><span class="tick">✓</span></td>
           <td><span class="status passed">passed</span></td>
           <td class="title">Tenant list is readable<div class="file"></div></td>
@@ -101,15 +827,12 @@
           <td class="duration">0.0s</td>
           <td class="reason">—</td>
         </tr>
-<tr class="failed">
-          <td class="icon"><span class="cross">✕</span></td>
-          <td><span class="status failed">failed</span></td>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
           <td class="title">Tenant administrator cannot read the estate list<div class="file"></div></td>
           <td class="duration">0.0s</td>
-          <td class="reason"><pre>expect(received).toContain(expected) // indexOf
-
-Expected value: 200
-Received array: [401, 403, 404]</pre></td>
+          <td class="reason">—</td>
         </tr>
 <tr class="passed">
           <td class="icon"><span class="tick">✓</span></td>
@@ -191,7 +914,131 @@ Received array: [401, 403, 404]</pre></td>
 <tr class="passed">
           <td class="icon"><span class="tick">✓</span></td>
           <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioned tenant row exists exactly once<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">University administrator row is linked to the tenant with the admin role<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">One-time handover password is stored hashed, never plaintext<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Provisioning audit row is appended and immutable<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Platform Universities nav opens the university management view<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Console lands authenticated after sign-in<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Reloading the console keeps the session<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Tenant workspaces are not exposed on the console<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">Back and forward navigation keeps the console usable<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>expect(locator).toBeVisible() failed
+
+Locator: getByText('University management', { exact: true })
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeVisible&quot; getByText('University management', { exact: true }) with timeout 10000ms
+  - waiting for getByText('University management', { exact: true })
+
+
+AI triage: [timing, low confidence, local-rules] The operation did not complete before its timeout. Next step: Check the captured page state to see whether the expected action completed late or never started.</pre></td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">Console document title identifies the control plane<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>expect(received).not.toBe(expected) // Object.is equality
+
+Expected: not &quot;ADMIEZO | Evaluation Operations&quot;
+
+AI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps.</pre></td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">University list can be narrowed at scale<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>No unique university name or code is available for search verification.
+
+AI triage: [unknown, low confidence, local-rules] The captured text does not point clearly to one failure class. Next step: Review the screenshot, DOM snapshot and test output together.</pre></td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
           <td class="title">PAC-01<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="failed">
+          <td class="icon"><span class="cross">✕</span></td>
+          <td><span class="status failed">failed</span></td>
+          <td class="title">A provisioned university appears exactly once<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason"><pre>duplicate university ids: 8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf, 8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf, 8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf, 8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 6
+
+- Array []
++ Array [
++   &quot;8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf&quot;,
++   &quot;8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf&quot;,
++   &quot;8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf&quot;,
++   &quot;8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf&quot;,
++ ]
+
+AI triage: [data, medium confidence, local-rules] The error text points to missing, duplicate or invalid test data. Next step: Verify the case data and target record before rerunning.</pre></td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Row scope fields are present and stable<div class="file"></div></td>
           <td class="duration">0.0s</td>
           <td class="reason">—</td>
         </tr>
@@ -230,15 +1077,19 @@ Received array: [401, 403, 404]</pre></td>
           <td class="duration">0.0s</td>
           <td class="reason">—</td>
         </tr>
-<tr class="failed">
-          <td class="icon"><span class="cross">✕</span></td>
-          <td><span class="status failed">failed</span></td>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
           <td class="title">PAC-17<div class="file"></div></td>
           <td class="duration">0.0s</td>
-          <td class="reason"><pre>expect(received).toContain(expected) // indexOf
-
-Expected value: 200
-Received array: [401, 403, 404]</pre></td>
+          <td class="reason">—</td>
+        </tr>
+<tr class="passed">
+          <td class="icon"><span class="tick">✓</span></td>
+          <td><span class="status passed">passed</span></td>
+          <td class="title">Control plane survives a malformed JSON body<div class="file"></div></td>
+          <td class="duration">0.0s</td>
+          <td class="reason">—</td>
         </tr>
 <tr class="passed">
           <td class="icon"><span class="tick">✓</span></td>
@@ -250,7 +1101,7 @@ Received array: [401, 403, 404]</pre></td>
     </table>
   </section>
 
-  <footer>Generated by CaseResultReporter · 10 project(s)</footer>
+  <footer>Generated by Kelige Vinayak</footer>
 </main>
 </body>
 </html>

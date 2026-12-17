@@ -1,25 +1,22 @@
 {
-  "generatedAt": "2026-11-20T12:50:49.864Z",
+  "generatedAt": "2026-12-17T06:37:14.894Z",
   "status": "passed",
-  "durationMs": 288571,
+  "durationMs": 13975,
   "totals": {
     "total": 1,
-    "passed": 1,
-    "failed": 0,
+    "passed": 0,
+    "failed": 1,
     "skipped": 0
   },
   "results": [
     {
-      "title": "runs Admin -> report receipt as one flow",
-      "file": "tests\\web\\workflow\\complete-workflow.spec.ts",
-      "status": "passed",
-      "duration": 285660,
-      "reason": "",
+      "title": "SMK-004",
+      "file": "",
+      "status": "failed",
+      "duration": 0,
+      "reason": "expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('button', { name: 'Sign in' })\nExpected: \"Log in\"\nReceived: \"Sign in\"\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('button', { name: 'Sign in' }) with timeout 10000ms\n  - waiting for getByRole('button', { name: 'Sign in' })\n    23 × locator resolved to <button class=\"primary-button login-submit\">…</button>\n       - unexpected value \"Sign in\"\n\n\nAI triage: [timing, low confidence, local-rules] The operation did not complete before its timeout. Next step: Check the captured page state to see whether the expected action completed late or never started.",
       "retry": 0,
-      "tags": [
-        "@master",
-        "@end-to-end"
-      ]
+      "tags": []
     }
   ]
 }

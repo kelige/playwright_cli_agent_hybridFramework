@@ -1,0 +1,1003 @@
+{
+  "generatedAt": "2026-12-16T05:52:42.580Z",
+  "status": "passed",
+  "durationMs": 51847,
+  "totals": {
+    "total": 110,
+    "passed": 110,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "title": "Enrollment cannot succeed without a live camera capture",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Marks persist as a draft after Save and exit and reopen",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submitting through the API before the timer ends is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A duplicate submit of the same evaluation is rejected and creates no second record",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Evaluator cannot read another tenant's script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The assignment lock prevents a second concurrent marking session",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Wrong evaluator password is rejected and creates no session",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Expired or already-used temporary password cannot be exchanged for a permanent one",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "First entry shows the Register your face prompt with an Open camera control",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Face enrollment dialog lists its checks and the Enroll action",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Human completes enrollment and the app reports a verified face",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Camera loss during enrollment leaves no partial enrollment and offers recovery",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Face enrollment dialog is fully operable from the keyboard",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Secure evaluation check dialog lists the five policy rows",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A mark entered per question is saved when the field loses focus",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Workspace header shows the script context and progress",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Consolidated marks table groups questions by section with per-question maxima",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Zero is accepted as a real mark and not treated as empty",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A mark exactly equal to the question maximum is accepted",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Fractional or overflowing notation is refused or normalised before storage",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A mark above the question maximum is rejected and not stored",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A negative mark is rejected with an acknowledgement dialog",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Malformed numeric input is rejected and not stored",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A far out-of-range mark is rejected on a low-maximum question",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Non-numeric characters in a mark field are refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A leading-zero mark is normalised before storage",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An untouched marks field leaves the question unanswered and records 0",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Grand Total caps at the paper maximum when every question is awarded full marks",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Page navigation updates the page indicator and respects the page count",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Out-of-range page navigation is refused or clamped",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Grand Total and Final Marks equal the sum of the captured marks",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Each submitted mark is stored against the correct question and round",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The submitted total equals the sum of the submitted marks",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Re-saving the same mark value is idempotent for the current version",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A stale version on a mark save is rejected without overwriting the newer value",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The evaluation timer is displayed and counts down while marking",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submit evaluation is unavailable while time remains on the timer",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submit evaluation becomes available when the timer reaches 00:00:00",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submission is refused until every script page has been displayed",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submission stays unavailable at one second remaining",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Changing the client clock does not affect the timer gate",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submit opens the valuation review and then the confirmation dialog",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Confirming submission records the evaluation as submitted and exits the script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submitting one script does not complete the whole packet",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The next assigned script can be opened after the first is submitted",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Cancelling the confirmation dialog leaves the script in progress with marks intact",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The submission review states which questions are unanswered",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Evaluator cannot submit another evaluator's evaluation",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A submit retried after a network failure does not duplicate the evaluation",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submitting while the last mark save is in flight includes that mark",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submission is blocked while a mark save has failed and the value is unsaved",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Send your report offers report generation and download",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Downloading the report does not send it to the Chief",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Sending the completion report requires confirmation and delivers it to the Chief",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Re-sending an existing completion report does not duplicate it",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Follow up lists rejected and rework items with reasons",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Evaluator cannot send a report for another evaluator's packet",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Pause requires the actor's step-up before the evaluation can resume",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A wrong step-up password is refused and the session stays paused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An expired step-up re-prompts instead of reopening the workspace",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The resume chain re-runs the checks and reopens the workspace",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Marks and totals survive pause and resume",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Save and exit offers the documented reasons and records the chosen one",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Save and exit without a reason is refused and records nothing",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Continue evaluation cancels the exit and records nothing",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Reject Paper without a reason is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The Other reason requires non-empty free text",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Whitespace-only free text for the Other reason is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Very long free-text exit reasons are truncated or refused with a limit",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Reject Paper is refused once the script is submitted",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A tampered tenant header does not return another tenant's data",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Reloading between the secure check and the workspace cannot skip the face gate",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A stale secure-evaluation-session header is refused",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Session expiry mid-marking preserves the draft and forces re-authentication",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The marking workspace loads a full 24-question script inside the configured timeout",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A mark save round-trips within 2 seconds on a stable network",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Script page switching stays responsive across all pages",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A failed mark save reports an error and keeps the typed value for retry",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A transient save failure is retried once without duplicating the mark",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The secure check can be re-run after a failed check without reopening the script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A backgrounded tab keeps the timer and marks correct",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The draft survives a browser reload in the middle of a script",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A dropped connection during marking recovers without losing the evaluation state",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Camera loss mid-session pauses the evaluation under the configured policy",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "A failing headphone or audio check blocks Begin and names the row",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Leaving fullscreen during marking triggers the configured pause or incident",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "An extra display is blocked only while the single-display policy is on",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The workspace renders without clipping at a 1366x768 laptop viewport",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Repeated pause and resume cycles keep the session and marks stable",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The marking flow is completable with the keyboard only",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The secure check dialog traps focus and returns it to EVALUATE on close",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Every marks input is addressable by its accessible label",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Marks inputs expose the per-question maximum to assistive tech",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Blocking mark errors are exposed as an alert dialog for assistive tech",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The exit reason group is operable without a mouse",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The script viewer is keyboard operable",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Zoom and theme controls are keyboard reachable and announce their state",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Saved and unsaved marks are visually distinguishable",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The invalid-mark message identifies the question and the allowed range",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "SOS Help and Remarks are reachable and do not disturb marks",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "The desk workflow guide shows the current stage and the next action",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "100 evaluators submit at the same time",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Twenty-four autosaves in ten seconds lose no mark",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Ten times script volume keeps the workspace responsive",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Re-saving after a reload does not duplicate rows for the same question",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Submitted evaluation row is stored exactly once",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Marks rows match the workspace totals",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Draft marks persist and are replaced on submit",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "Face enrollment row is single per user",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    },
+    {
+      "title": "EVL-03",
+      "file": "",
+      "status": "passed",
+      "duration": 0,
+      "reason": "",
+      "retry": 0,
+      "tags": []
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{"case":"USM-064","title":"Centre that is not activated cannot be selected","status":"passed","reason":""}
+{"case":"USM-075","title":"Expired temporary password is refused","status":"passed","reason":""}
+{"case":"USM-087","title":"Direct navigation does not unlock an Admin module for the User Manager","status":"passed","reason":""}
+{"case":"USM-089","title":"User Manager cannot see another centre users in the catalog","status":"passed","reason":""}
+{"case":"USM-099","title":"One handover credential event exists per created member","status":"passed","reason":""}
+{"case":"USM-102","title":"A newly provisioned user can be found by searching the member list","status":"passed","reason":""}
+{"case":"USM-104","title":"User Manager session ends after the configured inactivity timeout","status":"passed","reason":""}
+{"case":"USM-105","title":"A create interrupted by a reload leaves no partial member","status":"passed","reason":""}
+{"case":"USM-110","title":"Concurrent step-up and create from two tabs keeps the module list consistent","status":"passed","reason":""}
+{"case":"USM-113","title":"Catalog read with five hundred members stays responsive","status":"passed","reason":""}
+{"case":"USM-116","title":"Step-up dialog exposes labels, traps focus and closes with Escape","status":"passed","reason":""}
+{"case":"USM-117","title":"Provisioning fields expose accessible names and errors are announced","status":"passed","reason":""}
+{"case":"USM-119","title":"Handover sheet stays on screen until Done and states the expiry","status":"passed","reason":""}
+{"case":"USM-120","title":"Validation errors name the offending field","status":"passed","reason":""}
+{"case":"USM-125","title":"100 concurrent user creations stay unique","status":"passed","reason":""}
+{"case":"USM-126","title":"Ten-thousand-user catalog stays searchable","status":"passed","reason":""}
+{"case":"USM-127","title":"Ten times centre and user growth preserves scope","status":"passed","reason":""}
+{"case":"USM-100","title":"Refused escalation attempts leave an auditable trace","status":"passed","reason":""}
+{"case":"USM-122","title":"Credential row stores a hash and expiry, then clears the temporary flag","status":"passed","reason":""}
+{"case":"USM-123","title":"Duplicate email cannot create a second active membership","status":"passed","reason":""}
+{"case":"USM-124","title":"Provisioning audit row records actor and target","status":"passed","reason":""}
+{"case":"USM-001","title":"User Manager signs in and reaches the User management workspace","status":"passed","reason":""}
+{"case":"USM-002","title":"Sidebar exposes User management only and no foreign role module","status":"passed","reason":""}
+{"case":"USM-006","title":"Shell banner controls are available to the User Manager","status":"passed","reason":""}
+{"case":"USM-007","title":"User management workspace exposes the Add user action","status":"passed","reason":""}
+{"case":"USM-008","title":"Add university user form exposes the documented fields","status":"passed","reason":""}
+{"case":"USM-039","title":"Module access list offers digitization only for the scanner operator role","status":"failed","reason":"expect(received).toContain(expected) // indexOf\n\nExpected substring: \"checkbox \\\"Digitization\\\"\"\nReceived string:    \"- group \\\"Module access\\\":\n  - text: Module access\n  - checkbox \\\"Evaluation\\\" [checked] [disabled]\n  - text: Evaluation\"\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"USM-041","title":"Role selector offers Exam invigilator as an optional role","status":"failed","reason":"expect(received).toMatch(expected)\n\nExpected pattern: /Exam invigilator/i\nReceived string:  \"- dialog:\n  - heading \\\"Add university user\\\" [level=2]\n  - paragraph: Create sign-in credentials and select the modules this person can access.\n  - button \\\"Close\\\"\n  - text: First name\n  - textbox \\\"First name\\\"\n  - text: Last name\n  - textbox \\\"Last name\\\"\n  - text: Institutional email\n  - textbox \\\"Institutional email\\\"\n  - text: Role\n  - button \\\"Scanner operator\\\" [expanded]\n  - listbox \\\"Role\\\":\n    - option \\\"Scanner operator\\\"\n    - option \\\"Auditor\\\"\n  - text: Operational centre\n  - button \\\"No operational centre\\\"\n  - group \\\"Module access\\\":\n    - text: Module access\n    - checkbox \\\"Evaluation\\\" [checked] [disabled]\n    - text: Evaluation\n  - button \\\"Cancel\\\"\n  - button \\\"Create user\\\" [disabled]\"\n\nAI triage: [test-defect, low confidence, local-rules] The locator evidence suggests the test may target a missing or ambiguous element. Next step: Compare the locator with the captured DOM and confirm the intended control."}
+{"case":"USM-040","title":"Role selector does not offer Examination controller","status":"passed","reason":""}
+{"case":"USM-118","title":"Role and module defaults are visible before Create user","status":"failed","reason":"expect(locator).toBeChecked() failed\n\nLocator: getByRole('dialog').getByRole('group', { name: 'Module access' }).getByRole('checkbox', { name: 'Digitization', exact: true })\nExpected: checked\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeChecked\" getByRole('dialog').getByRole('group', { name: 'Module access' }).getByRole('checkbox', { name: 'Digitization', exact: true }) with timeout 10000ms\n  - waiting for getByRole('dialog').getByRole('group', { name: 'Module access' }).getByRole('checkbox', { name: 'Digitization', exact: true })\n\n\nAI triage: [timing, low confidence, local-rules] The operation did not complete before its timeout. Next step: Check the captured page state to see whether the expected action completed late or never started."}
+{"case":"USM-003","title":"Identity endpoint reports the User Manager role","status":"passed","reason":""}
+{"case":"USM-083","title":"User Manager cannot read the exam configuration catalog","status":"passed","reason":""}
+{"case":"USM-004","title":"Sign out revokes access to the user management API","status":"passed","reason":""}
+{"case":"USM-010","title":"Security catalog is readable by the User Manager with members, centres and role rules","status":"passed","reason":""}
+{"case":"USM-009","title":"Security context endpoint reports the acting User Manager","status":"passed","reason":""}
+{"case":"USM-033","title":"Acting User Manager own member row is visible in the catalog","status":"passed","reason":""}
+{"case":"USM-037","title":"User Manager role defaults to the enterprise and security modules","status":"passed","reason":""}
+{"case":"USM-084","title":"User Manager cannot read the scanning and receiving catalogs","status":"passed","reason":""}
+{"case":"USM-088","title":"Catalog reports no policy-management capability for the User Manager","status":"passed","reason":""}
+{"case":"USM-012","title":"Step-up with the User Manager own password succeeds","status":"passed","reason":""}
+{"case":"USM-021","title":"Handover reports the role, the module list and a temporary password","status":"passed","reason":""}
+{"case":"USM-022","title":"Handover carries an expiry for the temporary password","status":"passed","reason":""}
+{"case":"USM-027","title":"Catalog member row reports onboarding status and active flag","status":"passed","reason":""}
+{"case":"USM-028","title":"Member row reports a pending temporary password before first login","status":"passed","reason":""}
+{"case":"USM-032","title":"Created member is listed exactly once across repeated catalog reads","status":"passed","reason":""}
+{"case":"USM-036","title":"Scanner operator defaults to the digitization module only","status":"passed","reason":""}
+{"case":"USM-096","title":"Catalog reads never expose temporary passwords","status":"passed","reason":""}
+{"case":"USM-076","title":"Temporary password grants only the set-password screen","status":"passed","reason":""}
+{"case":"USM-070","title":"First login shows the Set your password screen with the requirements list","status":"passed","reason":""}
+{"case":"USM-097","title":"Temporary password is not persisted in browser storage or the URL","status":"passed","reason":""}
+{"case":"USM-071","title":"Password confirmation mismatch is rejected","status":"passed","reason":""}
+{"case":"USM-072","title":"Password shorter than twelve characters is rejected","status":"passed","reason":""}
+{"case":"USM-073","title":"Password with repeated or sequential characters is rejected","status":"passed","reason":""}
+{"case":"USM-077","title":"Permanent password lands the provisioned user in the intended role shell","status":"passed","reason":""}
+{"case":"USM-025","title":"Provisioned scanner completes first login and reaches Digitization","status":"passed","reason":""}
+{"case":"USM-074","title":"Temporary password stops working after the permanent password is set","status":"passed","reason":""}
+{"case":"USM-026","title":"Newly provisioned user appears in the security catalog","status":"passed","reason":""}
+{"case":"USM-029","title":"Member row clears the temporary-password flag after first login","status":"passed","reason":""}
+{"case":"USM-030","title":"Created scanner is bound to exactly the selected operational centre","status":"passed","reason":""}
+{"case":"USM-121","title":"Membership row matches the requested role, modules and centre","status":"passed","reason":""}
+{"case":"USM-098","title":"Every provisioning response is traceable to a member, a user and an expiry","status":"passed","reason":""}
+{"case":"USM-020","title":"Scanner operator is created with an active centre and a handover","status":"passed","reason":""}
+{"case":"USM-044","title":"Scanner operator without an operational centre is rejected","status":"passed","reason":""}
+{"case":"USM-045","title":"Duplicate email is rejected and one member row remains","status":"passed","reason":""}
+{"case":"USM-046","title":"Duplicate email differing only by letter case is rejected","status":"passed","reason":""}
+{"case":"USM-047","title":"Duplicate email with surrounding spaces is rejected","status":"passed","reason":""}
+{"case":"USM-048","title":"Missing first name is rejected","status":"passed","reason":""}
+{"case":"USM-049","title":"Missing last name is rejected","status":"passed","reason":""}
+{"case":"USM-050","title":"Whitespace-only first name is rejected","status":"passed","reason":""}
+{"case":"USM-051","title":"Malformed email without an at-sign is rejected","status":"passed","reason":""}
+{"case":"USM-052","title":"Empty email is rejected","status":"passed","reason":""}
+{"case":"USM-053","title":"Email with two at-signs is rejected","status":"passed","reason":""}
+{"case":"USM-054","title":"Email without a domain is rejected","status":"passed","reason":""}
+{"case":"USM-055","title":"Email containing an internal space is rejected","status":"passed","reason":""}
+{"case":"USM-060","title":"Missing role is rejected","status":"passed","reason":""}
+{"case":"USM-061","title":"Empty role string is rejected","status":"passed","reason":""}
+{"case":"USM-062","title":"Unrecognised role value is rejected","status":"passed","reason":""}
+{"case":"USM-063","title":"Unknown operational centre id is rejected","status":"passed","reason":""}
+{"case":"USM-069","title":"Over-long first name fails without a server error","status":"passed","reason":""}
+{"case":"USM-056","title":"Email local part accepts 64 characters and rejects 65","status":"failed","reason":"expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 400\nReceived:    200\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"USM-057","title":"Full email length boundary is enforced at 254 characters","status":"failed","reason":"expect(received).toBeLessThan(expected)\n\nExpected: < 300\nReceived:   500\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"USM-059","title":"Unicode names are stored intact","status":"passed","reason":""}
+{"case":"USM-067","title":"Unknown payload keys are ignored and not applied","status":"passed","reason":""}
+{"case":"USM-068","title":"Second membership for an existing identity is handled explicitly","status":"passed","reason":""}
+{"case":"USM-034","title":"A rejected create leaves the catalog unchanged","status":"passed","reason":""}
+{"case":"USM-011","title":"Membership creation without a step-up is refused","status":"passed","reason":""}
+{"case":"USM-078","title":"User Manager cannot create a university administrator","status":"passed","reason":""}
+{"case":"USM-079","title":"User Manager cannot create a Chairman","status":"passed","reason":""}
+{"case":"USM-082","title":"User Manager cannot save the security policy","status":"passed","reason":""}
+{"case":"USM-101","title":"Fifteen users provisioned in one session all appear in the catalog","status":"passed","reason":""}
+{"case":"USM-112","title":"Bulk provisioning of twenty users finishes inside the run timeout","status":"passed","reason":""}
+{"case":"USM-107","title":"Two parallel creates for different users both succeed with distinct ids","status":"passed","reason":""}
+{"case":"USM-108","title":"Two parallel creates for the same email yield one member","status":"passed","reason":""}
+{"case":"USM-114","title":"Handover creation stays inside the timeout under parallel load","status":"passed","reason":""}
+{"case":"USM-111","title":"Security catalog read stays inside the configured timeout","status":"passed","reason":""}
+{"case":"USM-109","title":"Concurrent sessions are limited by the policy","status":"passed","reason":""}
+{"case":"USM-080","title":"User Manager cannot create an Evaluator through memberships","status":"passed","reason":""}
+{"case":"USM-081","title":"User Manager cannot create a member with role admin","status":"passed","reason":""}
+{"case":"USM-086","title":"User Manager cannot create an operational centre","status":"passed","reason":""}
+{"case":"USM-085","title":"User Manager cannot read the marking workspace","status":"passed","reason":""}
+{"case":"USM-094","title":"Create without the CSRF header is refused","status":"passed","reason":""}
+{"case":"USM-095","title":"Create from a foreign Origin is refused","status":"passed","reason":""}
+{"case":"USM-035","title":"Two consecutive creates return distinct member and user ids","status":"passed","reason":""}
+{"case":"USM-038","title":"Module access selected in the form persists unchanged","status":"passed","reason":""}
+{"case":"USM-043","title":"Intended role is persisted and never silently substituted","status":"passed","reason":""}
+{"case":"USM-090","title":"Wildcard permissions cannot be granted by the client","status":"passed","reason":""}
+{"case":"USM-091","title":"Custom fields cannot overwrite role or active state","status":"passed","reason":""}
+{"case":"USM-092","title":"Modules beyond the role default are refused or dropped","status":"passed","reason":""}
+{"case":"USM-103","title":"Double-submitting Create user creates one membership","status":"passed","reason":""}
+{"case":"USM-106","title":"Retrying a failed create does not duplicate the user","status":"passed","reason":""}
+{"case":"USM-031","title":"Users created for two different active centres keep their own centre","status":"passed","reason":""}
+{"case":"USM-042","title":"Exam invigilator can be provisioned with a centre and appears in the catalog","status":"passed","reason":""}
+{"case":"USM-058","title":"Maximum-length first name is accepted and one over is rejected","status":"passed","reason":""}
+{"case":"USM-065","title":"No operational centre option creates a user without a centre","status":"failed","reason":"create centre-free exam invigilator: expected 200, got 422 - {\"detail\": \"Select an active centre for this operational role\"}\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"USM-066","title":"Scanner created without modules cannot reach Digitization","status":"passed","reason":""}

@@ -1,0 +1,110 @@
+{"case":"EVL-026","title":"Enrollment cannot succeed without a live camera capture","status":"passed","reason":""}
+{"case":"EVL-066","title":"Marks persist as a draft after Save and exit and reopen","status":"passed","reason":""}
+{"case":"EVL-075","title":"Submitting through the API before the timer ends is refused","status":"passed","reason":""}
+{"case":"EVL-083","title":"A duplicate submit of the same evaluation is rejected and creates no second record","status":"passed","reason":""}
+{"case":"EVL-107","title":"Evaluator cannot read another tenant's script","status":"passed","reason":""}
+{"case":"EVL-109","title":"The assignment lock prevents a second concurrent marking session","status":"passed","reason":""}
+{"case":"EVL-008","title":"Wrong evaluator password is rejected and creates no session","status":"passed","reason":""}
+{"case":"EVL-009","title":"Expired or already-used temporary password cannot be exchanged for a permanent one","status":"passed","reason":""}
+{"case":"EVL-017","title":"First entry shows the Register your face prompt with an Open camera control","status":"passed","reason":""}
+{"case":"EVL-018","title":"Face enrollment dialog lists its checks and the Enroll action","status":"passed","reason":""}
+{"case":"EVL-019","title":"Human completes enrollment and the app reports a verified face","status":"passed","reason":""}
+{"case":"EVL-024","title":"Camera loss during enrollment leaves no partial enrollment and offers recovery","status":"passed","reason":""}
+{"case":"EVL-025","title":"Face enrollment dialog is fully operable from the keyboard","status":"passed","reason":""}
+{"case":"EVL-029","title":"Secure evaluation check dialog lists the five policy rows","status":"passed","reason":""}
+{"case":"EVL-044","title":"A mark entered per question is saved when the field loses focus","status":"passed","reason":""}
+{"case":"EVL-045","title":"Workspace header shows the script context and progress","status":"passed","reason":""}
+{"case":"EVL-046","title":"Consolidated marks table groups questions by section with per-question maxima","status":"passed","reason":""}
+{"case":"EVL-047","title":"Zero is accepted as a real mark and not treated as empty","status":"passed","reason":""}
+{"case":"EVL-048","title":"A mark exactly equal to the question maximum is accepted","status":"passed","reason":""}
+{"case":"EVL-049","title":"Fractional or overflowing notation is refused or normalised before storage","status":"passed","reason":""}
+{"case":"EVL-050","title":"A mark above the question maximum is rejected and not stored","status":"passed","reason":""}
+{"case":"EVL-051","title":"A negative mark is rejected with an acknowledgement dialog","status":"passed","reason":""}
+{"case":"EVL-052","title":"Malformed numeric input is rejected and not stored","status":"passed","reason":""}
+{"case":"EVL-053","title":"A far out-of-range mark is rejected on a low-maximum question","status":"passed","reason":""}
+{"case":"EVL-054","title":"Non-numeric characters in a mark field are refused","status":"passed","reason":""}
+{"case":"EVL-055","title":"A leading-zero mark is normalised before storage","status":"passed","reason":""}
+{"case":"EVL-056","title":"An untouched marks field leaves the question unanswered and records 0","status":"passed","reason":""}
+{"case":"EVL-057","title":"Grand Total caps at the paper maximum when every question is awarded full marks","status":"passed","reason":""}
+{"case":"EVL-058","title":"Page navigation updates the page indicator and respects the page count","status":"passed","reason":""}
+{"case":"EVL-059","title":"Out-of-range page navigation is refused or clamped","status":"passed","reason":""}
+{"case":"EVL-063","title":"Grand Total and Final Marks equal the sum of the captured marks","status":"passed","reason":""}
+{"case":"EVL-064","title":"Each submitted mark is stored against the correct question and round","status":"passed","reason":""}
+{"case":"EVL-065","title":"The submitted total equals the sum of the submitted marks","status":"passed","reason":""}
+{"case":"EVL-067","title":"Re-saving the same mark value is idempotent for the current version","status":"passed","reason":""}
+{"case":"EVL-068","title":"A stale version on a mark save is rejected without overwriting the newer value","status":"passed","reason":""}
+{"case":"EVL-070","title":"The evaluation timer is displayed and counts down while marking","status":"passed","reason":""}
+{"case":"EVL-071","title":"Submit evaluation is unavailable while time remains on the timer","status":"passed","reason":""}
+{"case":"EVL-072","title":"Submit evaluation becomes available when the timer reaches 00:00:00","status":"passed","reason":""}
+{"case":"EVL-073","title":"Submission is refused until every script page has been displayed","status":"passed","reason":""}
+{"case":"EVL-074","title":"Submission stays unavailable at one second remaining","status":"passed","reason":""}
+{"case":"EVL-076","title":"Changing the client clock does not affect the timer gate","status":"passed","reason":""}
+{"case":"EVL-077","title":"Submit opens the valuation review and then the confirmation dialog","status":"passed","reason":""}
+{"case":"EVL-078","title":"Confirming submission records the evaluation as submitted and exits the script","status":"passed","reason":""}
+{"case":"EVL-079","title":"Submitting one script does not complete the whole packet","status":"passed","reason":""}
+{"case":"EVL-080","title":"The next assigned script can be opened after the first is submitted","status":"passed","reason":""}
+{"case":"EVL-081","title":"Cancelling the confirmation dialog leaves the script in progress with marks intact","status":"passed","reason":""}
+{"case":"EVL-082","title":"The submission review states which questions are unanswered","status":"passed","reason":""}
+{"case":"EVL-084","title":"Evaluator cannot submit another evaluator's evaluation","status":"passed","reason":""}
+{"case":"EVL-085","title":"A submit retried after a network failure does not duplicate the evaluation","status":"passed","reason":""}
+{"case":"EVL-086","title":"Submitting while the last mark save is in flight includes that mark","status":"passed","reason":""}
+{"case":"EVL-087","title":"Submission is blocked while a mark save has failed and the value is unsaved","status":"passed","reason":""}
+{"case":"EVL-088","title":"Send your report offers report generation and download","status":"passed","reason":""}
+{"case":"EVL-089","title":"Downloading the report does not send it to the Chief","status":"passed","reason":""}
+{"case":"EVL-090","title":"Sending the completion report requires confirmation and delivers it to the Chief","status":"passed","reason":""}
+{"case":"EVL-091","title":"Re-sending an existing completion report does not duplicate it","status":"passed","reason":""}
+{"case":"EVL-092","title":"Follow up lists rejected and rework items with reasons","status":"passed","reason":""}
+{"case":"EVL-093","title":"Evaluator cannot send a report for another evaluator's packet","status":"passed","reason":""}
+{"case":"EVL-094","title":"Pause requires the actor's step-up before the evaluation can resume","status":"passed","reason":""}
+{"case":"EVL-095","title":"A wrong step-up password is refused and the session stays paused","status":"passed","reason":""}
+{"case":"EVL-096","title":"An expired step-up re-prompts instead of reopening the workspace","status":"passed","reason":""}
+{"case":"EVL-097","title":"The resume chain re-runs the checks and reopens the workspace","status":"passed","reason":""}
+{"case":"EVL-098","title":"Marks and totals survive pause and resume","status":"passed","reason":""}
+{"case":"EVL-099","title":"Save and exit offers the documented reasons and records the chosen one","status":"passed","reason":""}
+{"case":"EVL-100","title":"Save and exit without a reason is refused and records nothing","status":"passed","reason":""}
+{"case":"EVL-101","title":"Continue evaluation cancels the exit and records nothing","status":"passed","reason":""}
+{"case":"EVL-102","title":"Reject Paper without a reason is refused","status":"passed","reason":""}
+{"case":"EVL-103","title":"The Other reason requires non-empty free text","status":"passed","reason":""}
+{"case":"EVL-104","title":"Whitespace-only free text for the Other reason is refused","status":"passed","reason":""}
+{"case":"EVL-105","title":"Very long free-text exit reasons are truncated or refused with a limit","status":"passed","reason":""}
+{"case":"EVL-106","title":"Reject Paper is refused once the script is submitted","status":"passed","reason":""}
+{"case":"EVL-108","title":"A tampered tenant header does not return another tenant's data","status":"passed","reason":""}
+{"case":"EVL-110","title":"Reloading between the secure check and the workspace cannot skip the face gate","status":"passed","reason":""}
+{"case":"EVL-111","title":"A stale secure-evaluation-session header is refused","status":"passed","reason":""}
+{"case":"EVL-112","title":"Session expiry mid-marking preserves the draft and forces re-authentication","status":"passed","reason":""}
+{"case":"EVL-113","title":"The marking workspace loads a full 24-question script inside the configured timeout","status":"passed","reason":""}
+{"case":"EVL-115","title":"A mark save round-trips within 2 seconds on a stable network","status":"passed","reason":""}
+{"case":"EVL-116","title":"Script page switching stays responsive across all pages","status":"passed","reason":""}
+{"case":"EVL-117","title":"A failed mark save reports an error and keeps the typed value for retry","status":"passed","reason":""}
+{"case":"EVL-118","title":"A transient save failure is retried once without duplicating the mark","status":"passed","reason":""}
+{"case":"EVL-119","title":"The secure check can be re-run after a failed check without reopening the script","status":"passed","reason":""}
+{"case":"EVL-120","title":"A backgrounded tab keeps the timer and marks correct","status":"passed","reason":""}
+{"case":"EVL-121","title":"The draft survives a browser reload in the middle of a script","status":"passed","reason":""}
+{"case":"EVL-122","title":"A dropped connection during marking recovers without losing the evaluation state","status":"passed","reason":""}
+{"case":"EVL-124","title":"Camera loss mid-session pauses the evaluation under the configured policy","status":"passed","reason":""}
+{"case":"EVL-125","title":"A failing headphone or audio check blocks Begin and names the row","status":"passed","reason":""}
+{"case":"EVL-126","title":"Leaving fullscreen during marking triggers the configured pause or incident","status":"passed","reason":""}
+{"case":"EVL-127","title":"An extra display is blocked only while the single-display policy is on","status":"passed","reason":""}
+{"case":"EVL-128","title":"The workspace renders without clipping at a 1366x768 laptop viewport","status":"passed","reason":""}
+{"case":"EVL-129","title":"Repeated pause and resume cycles keep the session and marks stable","status":"passed","reason":""}
+{"case":"EVL-130","title":"The marking flow is completable with the keyboard only","status":"passed","reason":""}
+{"case":"EVL-131","title":"The secure check dialog traps focus and returns it to EVALUATE on close","status":"passed","reason":""}
+{"case":"EVL-132","title":"Every marks input is addressable by its accessible label","status":"passed","reason":""}
+{"case":"EVL-133","title":"Marks inputs expose the per-question maximum to assistive tech","status":"passed","reason":""}
+{"case":"EVL-134","title":"Blocking mark errors are exposed as an alert dialog for assistive tech","status":"passed","reason":""}
+{"case":"EVL-135","title":"The exit reason group is operable without a mouse","status":"passed","reason":""}
+{"case":"EVL-136","title":"The script viewer is keyboard operable","status":"passed","reason":""}
+{"case":"EVL-137","title":"Zoom and theme controls are keyboard reachable and announce their state","status":"passed","reason":""}
+{"case":"EVL-138","title":"Saved and unsaved marks are visually distinguishable","status":"passed","reason":""}
+{"case":"EVL-139","title":"The invalid-mark message identifies the question and the allowed range","status":"passed","reason":""}
+{"case":"EVL-140","title":"SOS Help and Remarks are reachable and do not disturb marks","status":"passed","reason":""}
+{"case":"EVL-141","title":"The desk workflow guide shows the current stage and the next action","status":"passed","reason":""}
+{"case":"EVL-146","title":"100 evaluators submit at the same time","status":"passed","reason":""}
+{"case":"EVL-147","title":"Twenty-four autosaves in ten seconds lose no mark","status":"passed","reason":""}
+{"case":"EVL-148","title":"Ten times script volume keeps the workspace responsive","status":"passed","reason":""}
+{"case":"EVL-069","title":"Re-saving after a reload does not duplicate rows for the same question","status":"passed","reason":""}
+{"case":"EVL-142","title":"Submitted evaluation row is stored exactly once","status":"passed","reason":""}
+{"case":"EVL-143","title":"Marks rows match the workspace totals","status":"passed","reason":""}
+{"case":"EVL-144","title":"Draft marks persist and are replaced on submit","status":"passed","reason":""}
+{"case":"EVL-145","title":"Face enrollment row is single per user","status":"passed","reason":""}
+{"case":"EVL-03","title":"EVL-03","status":"passed","reason":""}

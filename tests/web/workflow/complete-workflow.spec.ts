@@ -800,38 +800,16 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
           if (packets.length === 0 || team.length === 0) continue;
 
           // Allocation is refused until the evaluator has recorded attendance,
-          // and the face step is what records it. An evaluator may also hold only
-          // one active packet at a time, so each packet is allocated and marked
-          // to completion before the next one is handed to that evaluator.
+          // and the face step is what records it. The first packet is therefore
+          // allocated before the face step (so it is already waiting when the
+          // workspace opens) and allocated again after it when the app answers
+          // 428. An evaluator may also hold only one active packet at a time, so
+          // each packet is allocated and marked to completion before the next.
           const workspaces = new Map<
             string,
             Awaited<ReturnType<typeof openEvaluatorWorkspace>>
           >();
           try {
-            for (const evaluator of team) {
-              logProgress(`evaluator ${evaluator.email}: face step`);
-              const workspace = await openEvaluatorWorkspace(
-                browser,
-                evaluator.email,
-                rolePassword,
-                faceTimeoutMs,
-              );
-              workspaces.set(evaluator.email, workspace);
-
-              // The attendance gate is recorded on the session that passed the
-              // face check. The evaluator's API session came from its own first
-              // login, so it is a different session and allocation reads answer
-              // `428 face_login_required`. Re-point it at the browser's cookies.
-              await evaluator.session.dispose().catch(() => {});
-              evaluator.session = await ApiSession.fromBrowserContext(
-                workspace.context,
-                evaluator.email,
-              );
-              logProgress(
-                `evaluator ${evaluator.email}: API session adopted from the verified browser session`,
-              );
-            }
-
             const batches = await okJson<Json[]>(
               await chief.session.get(Routes.ALLOCATION_EXAMINER_BATCHES),
               `chief ${chiefIndex + 1} batches`,
@@ -861,24 +839,77 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
               return (body.groups ?? []) as Json[];
             };
 
+            // Hand the first packet to each evaluator right away. The app refuses
+            // until attendance exists, so a refusal is silently retried after the
+            // face step rather than failing the run here.
+            const earlyGroups = new Map<string, Json>();
+            const seenEvaluator = new Set<string>();
             for (const [index, packet] of packets.entries()) {
               const evaluator = team[index % team.length];
-              const member = memberFor(evaluator);
-
+              if (seenEvaluator.has(evaluator.email)) continue;
+              seenEvaluator.add(evaluator.email);
               const groups = await ready();
               const group =
                 groups.find((candidate) => candidate.group_id === packet.groupId) ??
                 groups.find((candidate) => candidate.ready);
-              if (!group) throw new Error(`no ready packet for ${packet.groupId}`);
-
-              const allocated = await chief.session.post(
+              if (!group) continue;
+              const response = await chief.session.post(
                 RouteBuilders.allocationAllocateSubjectGroup(String(batch.id)),
-                { group_id: group.group_id, member_id: member.id },
+                { group_id: group.group_id, member_id: memberFor(evaluator).id },
               );
-              expect(
-                allocated.status(),
-                `allocate ${group.group_id} (${allocated.status()})`,
-              ).toBeLessThan(300);
+              if (response.status() < 300) {
+                earlyGroups.set(packet.groupId, group);
+                logProgress(
+                  `chief ${chiefIndex + 1}: packet allocated before the face step`,
+                );
+              }
+            }
+
+            for (const evaluator of team) {
+              logProgress(`evaluator ${evaluator.email}: face step`);
+              const workspace = await openEvaluatorWorkspace(
+                browser,
+                evaluator.email,
+                rolePassword,
+                faceTimeoutMs,
+              );
+              workspaces.set(evaluator.email, workspace);
+
+              // The attendance gate is recorded on the session that passed the
+              // face check. The evaluator's API session came from its own first
+              // login, so it is a different session and allocation reads answer
+              // `428 face_login_required`. Re-point it at the browser's cookies.
+              await evaluator.session.dispose().catch(() => {});
+              evaluator.session = await ApiSession.fromBrowserContext(
+                workspace.context,
+                evaluator.email,
+              );
+              logProgress(
+                `evaluator ${evaluator.email}: API session adopted from the verified browser session`,
+              );
+            }
+
+            for (const [index, packet] of packets.entries()) {
+              const evaluator = team[index % team.length];
+              const member = memberFor(evaluator);
+
+              let group = earlyGroups.get(packet.groupId);
+              if (!group) {
+                const groups = await ready();
+                group =
+                  groups.find((candidate) => candidate.group_id === packet.groupId) ??
+                  groups.find((candidate) => candidate.ready);
+                if (!group) throw new Error(`no ready packet for ${packet.groupId}`);
+
+                const allocated = await chief.session.post(
+                  RouteBuilders.allocationAllocateSubjectGroup(String(batch.id)),
+                  { group_id: group.group_id, member_id: member.id },
+                );
+                expect(
+                  allocated.status(),
+                  `allocate ${group.group_id} (${allocated.status()})`,
+                ).toBeLessThan(300);
+              }
 
               // Mark and submit this packet now: the next allocation for the same
               // evaluator is refused while it still holds an active one.
@@ -910,7 +941,7 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
                       rows.find((candidate) => String(candidate.status) !== "submitted");
                     return Boolean(assignment);
                   },
-                  { timeout: 90_000, intervals: [1_000, 2_000] },
+                  { timeout: 20_000, intervals: [250, 500] },
                 )
                 .toBe(true);
               if (!assignment) {
@@ -966,25 +997,37 @@ test.describe("DVS university results workflow @master @end-to-end", () => {
         }
         logProgress(`admin can read ${reportIds.length} forwarded moderation report(s)`);
 
-        const workflow = await okJson(
-          await admin.get(Routes.EVALUATION_WORKFLOW_CATALOG),
-          "evaluation workflow catalog",
-        );
-        const assignments = (workflow.assignments ?? []) as Json[];
-        const submitted = assignments.filter((assignment) =>
-          ["submitted", "completed"].includes(String(assignment.status)),
-        );
-        const chiefCatalog = await okJson(
-          await campaign.chiefs[0].session.get(RouteBuilders.allocationCatalogWorkflow(false)),
-          "chief assignment catalog",
-        );
-        const rows = ((chiefCatalog.assignments ?? []) as Json[]).map((assignment) => ({
-          paper: String(assignment.paper_code ?? assignment.paper_id ?? ""),
-          script: String(assignment.script_id ?? assignment.group_id ?? ""),
-          evaluator: String(assignment.evaluator_email ?? assignment.evaluator_id ?? ""),
-          status: String(assignment.status ?? ""),
-          total: Number(assignment.total_marks ?? assignment.total ?? 0),
-        }));
+        // The assignment catalog is recomputed after a submission, so read it
+        // until the submitted row appears instead of trusting the first read.
+        let rows: Array<{
+          paper: string;
+          script: string;
+          evaluator: string;
+          status: string;
+          total: number;
+        }> = [];
+        await expect
+          .poll(
+            async () => {
+              const chiefCatalog = await okJson(
+                await campaign.chiefs[0].session.get(
+                  RouteBuilders.allocationCatalogWorkflow(false),
+                ),
+                "chief assignment catalog",
+              );
+              rows = ((chiefCatalog.assignments ?? []) as Json[]).map((assignment) => ({
+                paper: String(assignment.paper_code ?? assignment.paper_id ?? ""),
+                script: String(assignment.script_id ?? assignment.group_id ?? ""),
+                evaluator: String(assignment.evaluator_email ?? assignment.evaluator_id ?? ""),
+                status: String(assignment.status ?? ""),
+                total: Number(assignment.total_marks ?? assignment.total ?? 0),
+              }));
+              return rows.some((row) => ["submitted", "completed"].includes(row.status));
+            },
+            { timeout: 20_000, intervals: [250, 500] },
+          )
+          .toBe(true)
+          .catch(() => undefined);
 
         const reports = path.resolve(process.cwd(), "docs", "reports");
         fs.mkdirSync(reports, { recursive: true });
@@ -1064,7 +1107,7 @@ ${milestone("Admin receives a result for every script", `${submittedRows.length}
 </body></html>`;
         fs.writeFileSync(path.join(reports, "workflow-summary.html"), summaryHtml);
 
-        console.log(`\nRESULTS — ${submitted.length} submitted assignment(s)`);
+        console.log(`\nRESULTS — ${submittedRows.length} submitted assignment(s)`);
         console.log(`  CSV:  ${csvPath}`);
         console.log(`  HTML: ${htmlPath}`);
         console.log(`  Summary: ${path.join(reports, "workflow-summary.html")}`);

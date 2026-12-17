@@ -15,7 +15,7 @@ const admin = roleCredentials("admin");
 const tenant = (process.env.WEB_APP_URL ?? "").replace(/\/+$/, "");
 const runId = Date.now().toString(36).toLowerCase();
 
-test.describe("University Admin API test cases", () => {
+test.describe("University Admin API test cases @regression", () => {
   test.skip(!tenant, "Set WEB_APP_URL to a provisioned tenant.");
   test.skip(!admin.email || !admin.password, "The provisioned Admin credentials are missing.");
 
@@ -74,7 +74,7 @@ test.describe("University Admin API test cases", () => {
     }
   });
 
-  test("ADM-046 paper question content reports both documents and 24 questions @admin @testcase @api", async () => {
+  test("ADM-041/046 paper question content reports both documents and 24 questions @admin @testcase @api", async () => {
     const api = await session();
     try {
       await runCase(

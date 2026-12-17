@@ -1,0 +1,80 @@
+{"case":"ADM-008","title":"A wrong password is refused without rendering an authenticated surface","status":"passed","reason":""}
+{"case":"ADM-026","title":"A duplicate regulation code is rejected","status":"passed","reason":""}
+{"case":"ADM-046","title":"Question content readiness reports both documents ready and 24 total questions","status":"passed","reason":""}
+{"case":"ADM-057","title":"A scheme without a paper is rejected","status":"passed","reason":""}
+{"case":"ADM-075","title":"The security catalog lists members with their role, centre and module scope","status":"passed","reason":""}
+{"case":"ADM-108","title":"The security context records sessions and history events for the actor","status":"passed","reason":""}
+{"case":"ADM-002","title":"Sign-in page exposes the documented controls","status":"passed","reason":""}
+{"case":"ADM-005","title":"Mismatched password confirmation is rejected on Set your password","status":"passed","reason":""}
+{"case":"ADM-042","title":"A module split that does not sum to the question marks is refused","status":"passed","reason":""}
+{"case":"ADM-043","title":"A section attempt count greater than its question count is refused","status":"passed","reason":""}
+{"case":"ADM-048","title":"Submitting with a stale paper version is refused","status":"passed","reason":""}
+{"case":"ADM-049","title":"A non-PDF upload is rejected and existing documents are unchanged","status":"passed","reason":""}
+{"case":"ADM-058","title":"A scheme transition with a stale version is refused","status":"passed","reason":""}
+{"case":"ADM-059","title":"A new scheme version appears in the paper history and is served to evaluators","status":"passed","reason":""}
+{"case":"ADM-069","title":"A partially satisfied readiness check set returns no-go with the failing checks","status":"passed","reason":""}
+{"case":"ADM-083","title":"The handover sheet shows the credential once and does not re-expose it","status":"passed","reason":""}
+{"case":"ADM-084","title":"A step-up expiring between verification and submit leaves no user behind","status":"passed","reason":""}
+{"case":"ADM-086","title":"The Admin workspace exposes only the Admin modules","status":"passed","reason":""}
+{"case":"ADM-087","title":"Direct navigation does not bypass the role check","status":"passed","reason":""}
+{"case":"ADM-089","title":"A User Manager can provision only the roles exposed in Add university user","status":"passed","reason":""}
+{"case":"ADM-096","title":"The Admin policy drives the evaluator secure-evaluation dialog","status":"passed","reason":""}
+{"case":"ADM-097","title":"A zero or negative session timeout is rejected","status":"passed","reason":""}
+{"case":"ADM-100","title":"A failed policy save leaves the previous version intact and the form dirty","status":"passed","reason":""}
+{"case":"ADM-102","title":"The signed-in tenant matches the provisioned university and no foreign records leak","status":"passed","reason":""}
+{"case":"ADM-103","title":"A cross-tenant record read is refused without disclosure","status":"passed","reason":""}
+{"case":"ADM-104","title":"Tenant switching is limited to tenants in the caller's membership list","status":"passed","reason":""}
+{"case":"ADM-105","title":"A client-supplied tenant header cannot widen the data scope","status":"passed","reason":""}
+{"case":"ADM-106","title":"Admin configuration is scoped to the programmes the actor may administer","status":"passed","reason":""}
+{"case":"ADM-107","title":"A second-tenant Admin sees none of the first tenant's configuration","status":"passed","reason":""}
+{"case":"ADM-109","title":"A submitted paper records who submitted it and when","status":"passed","reason":""}
+{"case":"ADM-110","title":"Sensitive actions are discoverable in an audit trail","status":"passed","reason":""}
+{"case":"ADM-111","title":"DLP incidents and security alerts are admin-scoped","status":"passed","reason":""}
+{"case":"ADM-118","title":"Save evaluation policy stays disabled until the form is dirty","status":"passed","reason":""}
+{"case":"ADM-119","title":"Bulk creation keeps the operator in context without a page reload","status":"passed","reason":""}
+{"case":"ADM-124","title":"200 concurrent configuration reads and writes remain consistent","status":"passed","reason":""}
+{"case":"ADM-125","title":"1,000-subject catalog remains usable","status":"passed","reason":""}
+{"case":"ADM-126","title":"Ten times the tenant data preserves read budgets","status":"passed","reason":""}
+{"case":"ADM-120","title":"Academic chain rows keep every foreign key","status":"passed","reason":""}
+{"case":"ADM-121","title":"Paper version, status and both documents persist","status":"passed","reason":""}
+{"case":"ADM-122","title":"Centre readiness and activation persist with one version step","status":"passed","reason":""}
+{"case":"ADM-123","title":"Evaluation policy values persist with one version per save","status":"passed","reason":""}
+{"case":"ADM-01","title":"ADM-01","status":"passed","reason":""}
+{"case":"ADM-03","title":"ADM-03","status":"passed","reason":""}
+{"case":"ADM-04","title":"ADM-04","status":"passed","reason":""}
+{"case":"ADM-009","title":"An unknown account cannot be distinguished from a wrong password","status":"failed","reason":"expect(received).toContain(expected) // indexOf\n\nExpected substring: \"Unable to sign in. Check your email and password, or contact your administrator.\"\nReceived string:    \"A\nAutomation testing -245·\nDedicated, isolated university evaluation workspace·\n🔒 Secure Institutional Workspace · Audited Environment\nWelcome back·\nSign in to the evaluation control room.·\nEmail address\nPassword\nEnter a valid lowercase email address\nSign in\nUse a passkey\"\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"ADM-06","title":"ADM-06","status":"passed","reason":""}
+{"case":"ADM-10","title":"ADM-10","status":"passed","reason":""}
+{"case":"ADM-11/023","title":"ADM-11/023","status":"passed","reason":""}
+{"case":"ADM-12","title":"ADM-12","status":"passed","reason":""}
+{"case":"ADM-13/024","title":"ADM-13/024","status":"passed","reason":""}
+{"case":"ADM-15/16/17/18/027/028/029","title":"ADM-15/16/17/18/027/028/029","status":"passed","reason":""}
+{"case":"ADM-19","title":"ADM-19","status":"passed","reason":""}
+{"case":"ADM-20","title":"ADM-20","status":"passed","reason":""}
+{"case":"ADM-30/31","title":"ADM-30/31","status":"failed","reason":"create paper: expected 200, got 422 - {\"detail\": \"Selected subject does not belong to the exam session programme\"}\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"ADM-32/33/34/35/36/044/045/047","title":"ADM-32/33/34/35/36/044/045/047","status":"failed","reason":"paper content: expected 200, got 500 - {\"detail\": \"The server could not process this request. Check the server logs for details.\"}\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"ADM-37/38/056","title":"ADM-37/38/056","status":"failed","reason":"create scheme: expected 200, got 500 - {\"detail\": \"The server could not process this request. Check the server logs for details.\"}\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"ADM-50/51/52","title":"ADM-50/51/52","status":"passed","reason":""}
+{"case":"ADM-53/54/55","title":"ADM-53/54/55","status":"passed","reason":""}
+{"case":"ADM-082","title":"A membership cannot be created without a step-up","status":"passed","reason":""}
+{"case":"ADM-66","title":"ADM-66","status":"passed","reason":""}
+{"case":"ADM-076","title":"A duplicate user email is rejected","status":"passed","reason":""}
+{"case":"ADM-078","title":"The non-provisionable Examination Controller role cannot be created","status":"passed","reason":""}
+{"case":"ADM-079","title":"A membership payload cannot grant permissions beyond the role's module rules","status":"passed","reason":""}
+{"case":"ADM-60/64","title":"ADM-60/64","status":"passed","reason":""}
+{"case":"ADM-025","title":"A regulation without an applicable programme is rejected","status":"passed","reason":""}
+{"case":"ADM-61/62","title":"ADM-61/62","status":"passed","reason":""}
+{"case":"ADM-077","title":"A Scanner operator without an operational centre is refused","status":"passed","reason":""}
+{"case":"ADM-68","title":"ADM-68","status":"passed","reason":""}
+{"case":"ADM-090","title":"The evaluation security policy is readable with a numeric version","status":"passed","reason":""}
+{"case":"ADM-093","title":"Saving the policy without a step-up is refused","status":"passed","reason":""}
+{"case":"ADM-091","title":"Saving the policy with step-up increments the version exactly once","status":"passed","reason":""}
+{"case":"ADM-101","title":"Policy save including re-authentication completes inside the budget","status":"passed","reason":""}
+{"case":"ADM-092","title":"Saving a stale policy version is refused","status":"passed","reason":""}
+{"case":"ADM-70/71/72/74","title":"ADM-70/71/72/74","status":"passed","reason":""}
+{"case":"ADM-73","title":"ADM-73","status":"passed","reason":""}
+{"case":"ADM-088","title":"Security catalog read stays inside the budget with a large member directory","status":"passed","reason":""}
+{"case":"ADM-085","title":"Concurrent creation of the same email yields exactly one membership","status":"passed","reason":""}
+{"case":"ADM-098","title":"Two concurrent policy saves produce one success and one conflict","status":"passed","reason":""}
+{"case":"ADM-099","title":"Unexpected keys in the policy payload cannot escalate privileges","status":"passed","reason":""}
+{"case":"ADM-80/81","title":"ADM-80/81","status":"passed","reason":""}

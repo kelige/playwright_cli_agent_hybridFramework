@@ -32,7 +32,7 @@ async function signInWithRole(
 }
 
 for (const account of roleAccounts) {
-  test(`@master @web @${account.role.toLowerCase()} can access paper configuration`, async ({ page, loginPage, examConfigurationPage }) => {
+  test(`@master @web @regression @${account.role.toLowerCase()} can access paper configuration`, async ({ page, loginPage, examConfigurationPage }) => {
     if (account.role === "Admin") {
       await ensureAdminSession(page, loginPage);
     } else {
@@ -45,7 +45,7 @@ for (const account of roleAccounts) {
 }
 
 for (const formCase of adminForms) {
-  test(`@master @web @admin ${formCase.tab} marks required controls`, async ({ loginPage, examConfigurationPage }) => {
+  test(`@master @web @admin @regression ${formCase.tab} marks required controls`, async ({ loginPage, examConfigurationPage }) => {
     await ensureAdminSession(examConfigurationPage.page, loginPage);
     await examConfigurationPage.open();
     await examConfigurationPage.openTab(formCase.group, formCase.tab);
@@ -60,17 +60,21 @@ for (const formCase of adminForms) {
   });
 }
 
-test("@master @web @admin marking scheme requires paper and title", async ({ page, loginPage }) => {
+test("@master @web @admin @regression marking scheme requires paper and title", async ({ page, loginPage }) => {
   await ensureAdminSession(page, loginPage);
   await page.getByRole("button", { name: "Marking schemes", exact: true }).click();
   await page.getByRole("button", { name: "New scheme version", exact: true }).click();
 
   expect(await page.getByRole("combobox", { name: "Paper", exact: true }).evaluate((element) => (element as HTMLSelectElement).required)).toBe(true);
   expect(await page.getByRole("textbox", { name: "Title", exact: true }).evaluate((element) => (element as HTMLInputElement).required)).toBe(true);
-  await expect(page.locator('input[type="file"]')).toHaveCount(2);
+  const schemeUpload = page.getByRole("button", { name: /Scheme of evaluation PDF/i });
+  await expect(schemeUpload).toBeVisible();
+  await expect(schemeUpload).toBeDisabled();
+  await page.getByRole("combobox", { name: "Paper", exact: true }).selectOption({ index: 1 });
+  await expect(schemeUpload).toBeEnabled();
 });
 
-test("@master @web @admin adding user requires re-authentication", async ({ page, loginPage }) => {
+test("@master @web @admin @regression adding user requires re-authentication", async ({ page, loginPage }) => {
   await ensureAdminSession(page, loginPage);
   await page.getByRole("button", { name: "Access governance", exact: true }).click();
   await page.getByRole("button", { name: "Access", exact: true }).click();

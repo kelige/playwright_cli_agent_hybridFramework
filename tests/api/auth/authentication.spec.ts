@@ -6,7 +6,7 @@ import { csrfHeaders, loginContext, newApiContext, rel, schemaErrors } from "../
 const email = process.env.DVS_ADMIN_EMAIL ?? "";
 const password = process.env.DVS_ADMIN_PASSWORD ?? "";
 
-test.describe("DVS API - Authentication @master @api", () => {
+test.describe("DVS API - Authentication @master @api @regression", () => {
   test.skip(!process.env.DVS_API_BASE_URL, "Set DVS_API_BASE_URL in .env.");
   test.skip(!email || !password, "Set DVS_ADMIN_EMAIL and DVS_ADMIN_PASSWORD in .env.");
 

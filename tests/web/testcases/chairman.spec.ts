@@ -15,7 +15,7 @@ const tenant = (process.env.WEB_APP_URL ?? "").replace(/\/+$/, "");
 const writes = process.env.DVS_ALLOW_WRITES === "true";
 const runId = Date.now().toString(36).toLowerCase();
 
-test.describe("Chairman test cases", () => {
+test.describe("Chairman test cases @regression", () => {
   test.skip(!tenant, "Run `npm run test:platform` so the workflow provisions a university.");
   test.skip(
     !chairman.email || !chairman.password,

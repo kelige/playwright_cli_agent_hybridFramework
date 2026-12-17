@@ -45,7 +45,7 @@ const REQUIRED_TABLES = [
   "phase4_attendancerecord",
 ] as const;
 
-test.describe("DVS complete DB workflow @smoke @master @db", () => {
+test.describe("DVS complete DB workflow @smoke @master @db @regression", () => {
   test.describe.configure({ mode: "serial" });
 
   let engine: DbEngine;

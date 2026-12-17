@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-02T13:48:05.871Z",
+  "status": "failed",
+  "durationMs": 4480,
+  "totals": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "title": "USM-118 role and module defaults are visible before Create user @user-manager @testcase",
+      "file": "tests\\web\\testcases\\user-manager.spec.ts",
+      "status": "failed",
+      "duration": 3074,
+      "reason": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://automation-testing-225.35-200-205-253.sslip.io/\nCall log:\n\u001b[2m  - navigating to \"https://automation-testing-225.35-200-205-253.sslip.io/\", waiting until \"load\"\u001b[22m\n",
+      "retry": 0,
+      "tags": [
+        "@user-manager",
+        "@testcase"
+      ]
+    }
+  ]
+}

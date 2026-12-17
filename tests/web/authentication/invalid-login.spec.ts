@@ -22,7 +22,7 @@ const unknownAccounts = [
   "dvs.unknown.other@example.invalid",
 ];
 
-test.describe("@master @web @authentication invalid login", () => {
+test.describe("@master @web @authentication @regression invalid login", () => {
   test.beforeEach(async ({ loginPage }) => {
     test.skip(!process.env.WEB_APP_URL, "Set WEB_APP_URL to the approved DVS environment.");
     await loginPage.open();

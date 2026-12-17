@@ -1,0 +1,7 @@
+case: ADM-37/38/056
+title: The marking scheme cannot be created and frozen
+recorded: 2026-12-04T07:56:21.116Z
+url: https://automation-testing-225.35-200-205-253.sslip.io
+
+assertion:
+create scheme: expected 200, got 500 - {"detail": "The server could not process this request. Check the server logs for details."}

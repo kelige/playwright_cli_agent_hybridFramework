@@ -240,39 +240,63 @@ const perfRows = fs.existsSync(perfFile)
   ? parse(fs.readFileSync(perfFile), { columns: true, skip_empty_lines: true })
   : [];
 const perfTotal = perfRows.length;
+const perfCoveredNumbers = references("PSL");
+let perfCovered = 0;
+let perfPending = 0;
 for (const row of perfRows) {
-  pendingRows.push({
-    ID: row.ID,
-    Role: row.Scope,
-    Area: row.Area,
-    "Test Layer": "Cross-layer",
-    "Test Category": "Non-Functional",
-    "Test Type": row["Test Type"],
-    Severity: row.Severity,
-    Title: row.Title,
-    Preconditions: row.Preconditions,
-    Steps: row.Steps,
-    "Expected Result": row["Success Criteria"],
-    "Test Data": row["Test Data"],
-    Environment: row.Environment,
-    Notes: row.Notes,
-    "Automation Status": row["Automation Status"],
-  });
+  const number = Number(new RegExp("PSL-(\\d+)", "i").exec(row.ID ?? "")?.[1] ?? NaN);
+  const referenced = perfCoveredNumbers.has(number);
+  if (referenced) perfCovered += 1;
+  if (updateStatus) {
+    row["Automation Status"] = referenced ? "Automated" : "Automation pending";
+  }
+  if (!referenced) {
+    perfPending += 1;
+    pendingRows.push({
+      ID: row.ID,
+      Role: row.Scope,
+      Area: row.Area,
+      "Test Layer": "Cross-layer",
+      "Test Category": "Non-Functional",
+      "Test Type": row["Test Type"],
+      Severity: row.Severity,
+      Title: row.Title,
+      Preconditions: row.Preconditions,
+      Steps: row.Steps,
+      "Expected Result": row["Success Criteria"],
+      "Test Data": row["Test Data"],
+      Environment: row.Environment,
+      Notes: row.Notes,
+      "Automation Status": referenced ? "Automated" : "Automation pending",
+    });
+  }
+}
+if (updateStatus && perfRows.length > 0) {
+  const header = Object.keys(perfRows[0]);
+  fs.writeFileSync(
+    perfFile,
+    [
+      header.map(quote).join(","),
+      ...perfRows.map((row) => header.map((key) => quote(row[key])).join(",")),
+    ].join("\n") + "\n",
+  );
 }
 
 const grand = {
   ...totals,
   performance: perfTotal,
-  performanceAutomated: 0,
+  performanceAutomated: perfCovered,
   allDocumented: totals.total + perfTotal,
-  allCovered: totals.covered,
+  allCovered: totals.covered + perfCovered,
+  allPending: totals.pending + perfPending,
   coveragePercent: totals.total
     ? Number(((totals.covered / totals.total) * 100).toFixed(1))
     : 0,
   allCoveragePercent: totals.total + perfTotal
-    ? Number(((totals.covered / (totals.total + perfTotal)) * 100).toFixed(1))
+    ? Number((((totals.covered + perfCovered) / (totals.total + perfTotal)) * 100).toFixed(1))
     : 0,
 };
+
 
 const pendingHeader = [
   "ID",
@@ -319,8 +343,8 @@ const table = [
       `| ${row.role} | ${row.total} | ${row.covered} | ${row.automated} | ${row.live} | ${row.blocked} | ${row.pending} | ${row.coveragePercent}% |`,
   ),
   `| **Role total** | **${totals.total}** | **${totals.covered}** | **${totals.automated}** | **${totals.live}** | **${totals.blocked}** | **${totals.pending}** | **${grand.coveragePercent}%** |`,
-  `| Performance/Stress/Load | ${perfTotal} | 0 | 0 | 0 | 0 | ${perfTotal} | 0% |`,
-  `| **All documented** | **${grand.allDocumented}** | **${grand.allCovered}** | **${totals.automated}** | **${totals.live}** | **${totals.blocked}** | **${totals.pending + perfTotal}** | **${grand.allCoveragePercent}%** |`,
+  `| Performance/Stress/Load | ${perfTotal} | ${perfCovered} | ${perfCovered} | 0 | 0 | ${perfPending} | ${perfTotal ? Number(((perfCovered / perfTotal) * 100).toFixed(1)) : 0}% |`,
+  `| **All documented** | **${grand.allDocumented}** | **${grand.allCovered}** | **${totals.automated + perfCovered}** | **${totals.live}** | **${totals.blocked}** | **${grand.allPending}** | **${grand.allCoveragePercent}%** |`,
   "",
   "Blocked = the spec exists but its environment is not configured (for example DB credentials).",
   "Pending backlog: `docs/reports/testcase-pending.csv`.",
@@ -347,9 +371,9 @@ if (!process.argv.includes("--quiet")) {
   console.log(`Pending: docs/reports/testcase-pending.csv\n`);
 }
 
-if (requireComplete && grand.pending + grand.performance > 0) {
+if (requireComplete && grand.allPending > 0) {
   console.error(
-    `INCOMPLETE: ${grand.pending + grand.performance} documented case(s) still need automation.`,
+    `INCOMPLETE: ${grand.allPending} documented case(s) still need automation.`,
   );
   process.exit(1);
 }

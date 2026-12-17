@@ -29,7 +29,7 @@ const adminReads: ReadOnlyCase[] = [
   { name: "ai evaluation catalog (module disabled)", path: Routes.AI_EVALUATION_CATALOG, statuses: [403] },
 ];
 
-test.describe("DVS API - Admin read-only endpoints @master @api", () => {
+test.describe("DVS API - Admin read-only endpoints @master @api @regression", () => {
   test.skip(!process.env.DVS_API_BASE_URL, "Set DVS_API_BASE_URL in .env.");
   test.skip(!email || !password, "Set DVS_ADMIN_EMAIL and DVS_ADMIN_PASSWORD in .env.");
 

@@ -1,0 +1,9 @@
+{
+  "case": "ADM-30/31",
+  "recorded": "2026-12-04T07:56:19.252Z",
+  "category": "product-defect",
+  "likelyCause": "An assertion mismatch was captured; the observed behavior may differ from the documented expectation.",
+  "nextStep": "Verify the expected and actual values against the screenshot and case steps.",
+  "confidence": "low",
+  "model": "local-rules"
+}

@@ -81,7 +81,7 @@ async function createMembership(actor: ApiSession, actorPassword: string, body: 
   return okJson(await actor.post(Routes.SECURITY_MEMBERSHIPS, body), `create ${body.role}`);
 }
 
-test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", () => {
+test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end @regression", () => {
   test.skip(!process.env.DVS_API_BASE_URL, "Set DVS_API_BASE_URL in .env.");
   test.skip(
     !adminEmail || !adminPassword,
@@ -538,7 +538,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
       ctx.emails.chief = email;
     });
 
-    await test.step("6.4) nominate the Chief; credentials are issued", async () => {
+    await test.step("6.4) CHM-041: nominate the Chief; credentials are issued", async () => {
       const catalog = await okJson(
         await chairman.get(RouteBuilders.chairmanCatalog(ctx.ids.subject)),
         "chairman catalog by subject",
@@ -568,7 +568,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
     const email = mail(profile.emailPrefix);
     let evaluatorId = "";
 
-    await test.step("7.1) the nomination is pending and restricted scope is empty", async () => {
+    await test.step("7.1/7.2) CHM-086: Chief sees and accepts the nomination", async () => {
       const before = await okJson(await chief.get(Routes.CHIEF_SUMMARY), "chief summary before");
       expect(before.ready).toBe(false);
       expect(before.subjects).toHaveLength(0);
@@ -587,7 +587,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
       expect(accepted.status).toBe("completed");
     });
 
-    await test.step("7.3) accepted subject scope unlocks", async () => {
+    await test.step("7.3) CHM-087: accepted subject scope unlocks", async () => {
       const after = await okJson(await chief.get(Routes.CHIEF_SUMMARY), "chief summary after");
       expect(after.ready).toBe(true);
       expect(after.subjects.map((s: Json) => s.id)).toContain(ctx.ids.subject);
@@ -677,7 +677,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
       ctx.scanner = await completeFirstLogin(email, handover.temporary_password, rolePassword);
     });
 
-    await test.step("8.3) the Scanner sees its centre and the new paper", async () => {
+    await test.step("8.3) SCN-036: Scanner sees its centre and configured paper settings", async () => {
       const catalog = await okJson(await ctx.scanner!.get(Routes.RECEIVING_GUIDED_CATALOG), "receiving catalog");
       expect(catalog.enabled).toBe(true);
       expect(catalog.centre.id).toBe(ctx.ids.centre);
@@ -693,7 +693,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
     const pages = paperConfig.paper.pagesPerScript as number;
     let script: Json = {};
 
-    await test.step("9.1) register a script under the paper", async () => {
+    await test.step("9.1) SCN-043/044: script identity and packet size match the paper", async () => {
       script = await okJson(
         await scanner.post(Routes.RECEIVING_SUBJECT_SCRIPTS, {
           paper_id: ctx.ids.paper,
@@ -707,7 +707,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
       ctx.ids.group = script.group_id;
     });
 
-    await test.step("9.2) upload and finalize every page", async () => {
+    await test.step("9.2) SCN-053/069/070: upload intent, finalization and checksum", async () => {
       const sha256 = createHash("sha256").update(PAGE_PNG).digest("hex");
       for (let page = 1; page <= pages; page++) {
         const intent = await okJson(
@@ -737,7 +737,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
       }
     });
 
-    await test.step("9.3) complete the scan with the expected page count", async () => {
+    await test.step("9.3) SCN-079: complete the scan with the expected page count", async () => {
       const done = await okJson(
         await scanner.post(RouteBuilders.repositoryScriptCompleteScan(script.script_id), {
           version: script.version,
@@ -748,7 +748,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
       expect(done.state).toBe("scanned");
     });
 
-    await test.step("9.4) processing finishes and the script is stored", async () => {
+    await test.step("9.4) SCN-091: processing finishes and the script is stored", async () => {
       await expect
         .poll(
           async () => {
@@ -763,7 +763,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
         .toBe("stored");
     });
 
-    await test.step("9.5) submit the packet", async () => {
+    await test.step("9.5) SCN-110/111: submit the packet and validate response", async () => {
       const submitted = await okJson(
         await scanner.post(RouteBuilders.receivingSubjectGroupSubmit(script.group_id)),
         "submit packet",
@@ -778,7 +778,7 @@ test.describe.serial("DVS role-based workflow @smoke @master @api @end-to-end", 
     const chief = ctx.chief!;
     let batch: Json = {};
 
-    await test.step("10.1) the packet is ready in the Chief's batch", async () => {
+    await test.step("10.1) SCN-112: the packet is ready in the Chief's batch", async () => {
       const batches = await okJson<Json[]>(await chief.get(Routes.ALLOCATION_EXAMINER_BATCHES), "examiner batches");
       batch = batches.find((b) => b.chief.id === ctx.ids.chiefProfile) as Json;
       expect(batch).toBeTruthy();

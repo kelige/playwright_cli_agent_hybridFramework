@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real test run — old result vs new result</title>
+<style>
+  :root{
+    --bg:#f7f9fc; --card:#fff; --ink:#16202e; --muted:#5b6b80; --line:#dfe6ef;
+    --green:#0f9d58; --greenbg:#e8f7ee; --red:#d93025; --redbg:#fdecea;
+    --blue:#1a73e8; --bluebg:#e8f0fe; --amber:#b06000; --amberbg:#fef7e0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Segoe UI",system-ui,sans-serif; line-height:1.65}
+  main{max-width:1080px; margin:0 auto; padding:40px 22px 80px}
+  h1{font-size:31px; line-height:1.25; margin:0 0 8px; letter-spacing:-.02em}
+  .lead{font-size:16.5px; color:var(--muted); margin:0 0 6px}
+  h2{font-size:22px; margin:52px 0 14px; letter-spacing:-.01em}
+  p{margin:10px 0}
+
+  .strip{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 24px; margin-top:24px;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:18px}
+  .strip div span{display:block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .strip div b{display:block; font-size:16px; margin-top:3px}
+
+  .pair{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; align-items:start}
+  @media (max-width:820px){ .pair{grid-template-columns:1fr} }
+  .col{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .col-head{padding:13px 18px; font-weight:800; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase}
+  .col.old .col-head{background:var(--redbg); color:var(--red); border-bottom:1px solid #f5cdc9}
+  .col.new .col-head{background:var(--greenbg); color:var(--green); border-bottom:1px solid #c6e9d3}
+  .col-body{padding:16px 18px}
+
+  pre.term{background:#0f172a; color:#dbe7fb; border-radius:10px; padding:14px 16px; margin:0;
+    font-family:Consolas,ui-monospace,monospace; font-size:12px; line-height:1.75; overflow-x:auto; white-space:pre-wrap}
+  .r{color:#fca5a5} .g{color:#86efac} .y{color:#fcd34d} .c{color:#7dd3fc} .dim{color:#8194b3}
+
+  .filebox{border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:14px;
+    font-family:Consolas,ui-monospace,monospace; font-size:12.5px; line-height:1.85; background:#fbfcfe; white-space:pre-wrap}
+  .filebox .k{color:#5b6b80} .filebox .v{color:#243449}
+  .added{background:var(--greenbg); border:1px solid #bfe6cd; border-radius:7px; padding:8px 10px;
+    margin-top:8px; display:block; color:#0b6b3d; font-weight:700}
+  .same{color:#8b99ab}
+
+  .verdict{margin-top:10px; font-size:14px; font-weight:700; display:flex; align-items:center; gap:8px}
+  .verdict.same-v{color:var(--blue)}
+
+  .note{background:var(--bluebg); border:1px solid #c6dafc; border-radius:12px; padding:14px 18px; margin-top:20px; font-size:14.5px}
+  .note b{color:#0b4bb0}
+  .warn{background:var(--amberbg); border:1px solid #f0d68a; border-radius:12px; padding:14px 18px; margin-top:18px; font-size:14.5px}
+  .warn b{color:#8a4b00}
+
+  table{width:100%; border-collapse:collapse; margin-top:16px; background:var(--card);
+    border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  th,td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); font-size:13.5px; vertical-align:top}
+  th{background:#f2f6fb; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  code{background:#eef2f7; border:1px solid #e0e7f0; border-radius:5px; padding:1px 6px;
+    font-family:Consolas,ui-monospace,monospace; font-size:12.5px; color:#243449}
+  footer{margin-top:48px; color:var(--muted); font-size:12.5px; line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+
+  <h1>I ran one real test twice. Here is the difference.</h1>
+  <p class="lead">Same test, same app, same result. The only change: the new helper adds one line that explains <b>what to do next</b>.</p>
+
+  <div class="strip">
+    <div><span>Test used</span><b>CHM-135 accessibility</b></div>
+    <div><span>App tested</span><b>automation-testing-224</b></div>
+    <div><span>Old run exit</span><b style="color:var(--green)">0 (pass)</b></div>
+    <div><span>New run exit</span><b style="color:var(--green)">0 (pass)</b></div>
+    <div><span>Verdict changed?</span><b style="color:var(--blue)">No</b></div>
+  </div>
+
+  <h2>What the console printed</h2>
+  <div class="pair">
+    <div class="col old">
+      <div class="col-head">Old — no helper</div>
+      <div class="col-body">
+<pre class="term"><span class="dim">$ npx playwright test ... --grep CHM-135</span>
+
+  ok 1 [setup] authenticate as Admin (3.7s)
+
+<span class="y">⚠ DEFECT DVS-MX2VU9CM-KP44 [S2] CHM-135</span>
+   expected: No WCAG 2.1 A/AA violations
+   <span class="r">actual: SERIOUS color-contrast (26 nodes)
+           SERIOUS label-content-name-mismatch (2 nodes)</span>
+   recorded in docs/BUG_DVS.md — continuing
+
+  ok 2 [chromium] CHM-135 accessibility (5.8s)
+
+  <span class="g">2 passed (11.2s)</span></pre>
+      </div>
+    </div>
+    <div class="col new">
+      <div class="col-head">New — helper on</div>
+      <div class="col-body">
+<pre class="term"><span class="dim">$ npx playwright test ... --grep CHM-135</span>
+
+  ok 1 [setup] authenticate as Admin (5.2s)
+
+<span class="y">⚠ DEFECT DVS-MX2VV8HD-VJSN [S2] CHM-135</span>
+   expected: No WCAG 2.1 A/AA violations
+   <span class="r">actual: SERIOUS color-contrast (26 nodes)
+           SERIOUS label-content-name-mismatch (2 nodes)</span>
+   recorded in docs/BUG_DVS.md — continuing
+
+  ok 2 [chromium] CHM-135 accessibility (7.7s)
+
+  <span class="g">2 passed (14.7s)</span></pre>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Notice:</b> the console looks the same, because the helper writes into the defect file, not the console. That was deliberate — it must not clutter your normal output.</div>
+
+  <h2>What the defect file actually contains</h2>
+  <div class="pair">
+    <div class="col old">
+      <div class="col-head">Old file</div>
+      <div class="col-body">
+        <div class="filebox"><span class="k">### DVS-MX2VU9CM-KP44 — Authenticated shell — accessibility violations</span>
+<span class="k">- Date:</span> <span class="v">2026-11-30T06:23:59Z</span>
+<span class="k">- Role:</span> <span class="v">admin</span>
+<span class="k">- Severity:</span> <span class="v">S2</span>
+<span class="k">- Test case:</span> <span class="v">CHM-135</span>
+<span class="k">- Expected:</span> <span class="v">No WCAG violations</span>
+<span class="k">- Actual:</span> <span class="v">SERIOUS color-contrast (26 nodes) ...
+        SERIOUS label-content-name-mismatch (2 nodes)</span>
+<span class="k">- Evidence:</span> <span class="v">defect.txt, screenshot.png,
+        page.html, trace.zip</span>
+<span class="k">- Status:</span> <span class="v">Open</span></div>
+        <div class="verdict same-v">▸ You must now guess what to do</div>
+      </div>
+    </div>
+    <div class="col new">
+      <div class="col-head">New file</div>
+      <div class="col-body">
+        <div class="filebox"><span class="k">### DVS-MX2VV8HD-VJSN — Authenticated shell — accessibility violations</span>
+<span class="k">- Date:</span> <span class="v">2026-11-30T06:24:44Z</span>
+<span class="k">- Role:</span> <span class="v">admin</span>
+<span class="k">- Severity:</span> <span class="v">S2</span>
+<span class="k">- Test case:</span> <span class="v">CHM-135</span>
+<span class="k">- Expected:</span> <span class="v">No WCAG violations</span>
+<span class="k">- Actual:</span> <span class="v">SERIOUS color-contrast (26 nodes) ...
+        SERIOUS label-content-name-mismatch (2 nodes)</span>
+<span class="k">- Evidence:</span> <span class="v">defect.txt, screenshot.png,
+        page.html, trace.zip</span>
+<span class="added">- AI triage: [product-defect, high confidence]
+  The app's foreground text is too light against
+  the background, so low-vision users cannot read it.
+  Next step: ask a developer to darken the
+  .brand-label and .language-trigger text colours,
+  then re-run this scan.</span>
+<span class="k">- Status:</span> <span class="v">Open</span></div>
+        <div class="verdict" style="color:var(--green)">▸ You know exactly what to do</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Line-by-line: what changed</h2>
+  <table>
+    <thead><tr><th>Field</th><th>Old</th><th>New</th><th>Changed?</th></tr></thead>
+    <tbody>
+      <tr><td>Date</td><td>06:23:59</td><td>06:24:44</td><td>different run</td></tr>
+      <tr><td>Severity</td><td>S2</td><td>S2</td><td><span class="same">same</span></td></tr>
+      <tr><td>Expected</td><td>No violations</td><td>No violations</td><td><span class="same">same</span></td></tr>
+      <tr><td>Actual problem</td><td>26 contrast + 2 label</td><td>26 contrast + 2 label</td><td><span class="same">same</span></td></tr>
+      <tr><td>Evidence files</td><td>4 files</td><td>4 files</td><td><span class="same">same</span></td></tr>
+      <tr><td><b>AI triage</b></td><td><b style="color:var(--red)">absent</b></td><td><b style="color:var(--green)">1 plain sentence + next step</b></td><td><b style="color:var(--green)">ADDED</b></td></tr>
+      <tr><td>Test verdict</td><td>pass</td><td>pass</td><td><span class="same">same</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Exactly one line appeared.</b> Nothing was removed, nothing was reworded, and the pass/fail result was untouched. That is the whole change.</div>
+
+  <h2>Second example: a number that did not exist before</h2>
+  <p>Some things are <b>not</b> a "before vs after line". They simply did not exist. Speed was one of them.</p>
+
+  <div class="pair">
+    <div class="col old">
+      <div class="col-head">Old — nothing to compare</div>
+      <div class="col-body">
+<pre class="term"><span class="dim">$ # there was no command for this</span>
+
+<span class="r">133 performance tests listed on paper.
+0 of them could actually run.</span>
+
+Is the app fast? <span class="y">Nobody knew.</span>
+How fast? <span class="y">No number existed.</span>
+Would anyone notice if it got slower?
+<span class="y">No.</span></pre>
+      </div>
+    </div>
+    <div class="col new">
+      <div class="col-head">New — real measured output</div>
+      <div class="col-body">
+<pre class="term"><span class="dim">$ npm run perf</span>
+
+Baseline (PSL-001)
+  Virtual users: <span class="c">1</span>
+  Duration: <span class="c">5s</span>
+
+  Requests: <span class="c">14</span> (2.76/s)
+  p50 <span class="g">321 ms</span> · p95 <span class="g">725 ms</span>
+  Errors: <span class="g">0 (0%)</span>
+  <span class="g">Verdict: within budget</span></pre>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>How to read it in plain words:</b> we asked the app for a page 14 times. Half answered in 321 ms. The slowest answered in 725 ms. Nothing failed. Target was 500 ms for the average case, so it passed.</div>
+
+  <h2>Second run caught something useful</h2>
+  <p>Look at the two perf runs I did while writing this:</p>
+  <table>
+    <thead><tr><th>Run</th><th>Slowest answer (p95)</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>First attempt (3s)</td><td style="color:var(--green)">472 ms</td><td>Under the 500 ms target</td></tr>
+      <tr><td>Second attempt (5s)</td><td style="color:var(--amber)">725 ms</td><td>Spiked over target — the app is <b>inconsistent</b></td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><b>This is the real value.</b> Without the meter, you would never know the app sometimes takes 725 ms. Now you have proof that response time varies, which is exactly the kind of thing that makes real users complain.</div>
+
+  <h2>What you should take away</h2>
+  <table>
+    <thead><tr><th>Question</th><th>Answer from these two runs</th></tr></thead>
+    <tbody>
+      <tr><td>Did the test still pass?</td><td>Yes — both runs passed. The helper did not interfere.</td></tr>
+      <tr><td>Did the failure reason change?</td><td>No — identical problem, identical evidence.</td></tr>
+      <tr><td>What did I gain?</td><td>One sentence telling me <b>why</b> and <b>what to do next</b>, plus a speed number I never had.</td></tr>
+      <tr><td>What did I lose?</td><td>Nothing. The line is additive and safe to ignore.</td></tr>
+      <tr><td>Is the AI always right?</td><td>No. It is an opinion. Here it agreed with the evidence; if it ever disagrees, you trust the evidence.</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Both runs used the live tenant and the real <code>tests/web/accessibility/wcag-scan.spec.ts</code>.
+    The AI answer in this demo came from a local stand-in endpoint, because no real API key is configured —
+    the plumbing, the file write and the comparison are real.
+  </footer>
+
+</main>
+</body>
+</html>

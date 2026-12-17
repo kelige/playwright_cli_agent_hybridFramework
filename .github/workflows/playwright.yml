@@ -74,6 +74,24 @@ jobs:
         env:
           CI: "1"
 
+      - name: ⏱️ Performance baseline (PSL-001)
+        if: always()
+        run: npm run perf -- --scenario=baseline --duration=10
+        continue-on-error: true
+        env:
+          CI: "1"
+
+      - name: 🤖 AI failure triage
+        if: always()
+        run: npm run ai:triage
+        continue-on-error: true
+        env:
+          CI: "1"
+          DVS_AI_TRIAGE: ${{ vars.DVS_AI_TRIAGE || 'false' }}
+          DVS_AI_API_KEY: ${{ secrets.DVS_AI_API_KEY }}
+          DVS_AI_MODEL: ${{ vars.DVS_AI_MODEL }}
+          DVS_AI_BASE_URL: ${{ vars.DVS_AI_BASE_URL }}
+
       - name: 📊 Upload Playwright HTML Report
         if: always()
         uses: actions/upload-artifact@v4
@@ -89,6 +107,18 @@ jobs:
           name: custom-report
           path: custom-report/
           retention-days: 30
+
+      - name: 📈 Upload AI triage and performance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-and-performance
+          path: |
+            docs/reports/ai-triage.md
+            docs/reports/performance.md
+            docs/reports/performance.json
+          retention-days: 30
+          if-no-files-found: ignore
 
       - name: 📈 Upload Allure Results
         if: always()

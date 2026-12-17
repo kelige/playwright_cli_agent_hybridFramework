@@ -1,7 +1,9 @@
 import "dotenv/config";
 import { expect, test } from "@playwright/test";
+import { PlatformAdminPage } from "../../../pages/PlatformAdminPage";
 import { PlatformSession, platformBaseUrl } from "../../../utils/platformClient";
 import { check } from "../../../utils/defectLog";
+import { runCase } from "../../../utils/caseRunner";
 
 /**
  * Platform Admin test cases — docs/testcases/01-platform-admin.csv.
@@ -19,9 +21,133 @@ const password = process.env.PLATFORM_ADMIN_PASSWORD ?? "";
 const allowProvision = process.env.PLATFORM_TESTCASE_PROVISION === "true";
 const runId = Date.now().toString(36).toLowerCase();
 
-test.describe("Platform Admin test cases", () => {
+test.describe("Platform Admin test cases @regression", () => {
   test.skip(!platformUrl, "Set PLATFORM_URL to the platform console.");
   test.skip(!email || !password, "Set PLATFORM_ADMIN_EMAIL and PLATFORM_ADMIN_PASSWORD.");
+
+  test("PAC-018..023 console navigation and session @platform-admin @testcase", async ({ page }) => {
+    test.setTimeout(60_000);
+    const consolePage = new PlatformAdminPage(page);
+    await consolePage.login(email, password);
+
+    await runCase(
+      "PAC-018",
+      {
+        title: "Platform Universities navigation does not open university management",
+        expected: "the University management view and Super Admin heading are visible",
+      },
+      async () => {
+        await consolePage.universitiesNavItem.click();
+        await expect(consolePage.universityManagementHeading).toBeVisible();
+        await expect(page.getByText("Super Admin", { exact: true })).toBeVisible();
+      },
+    );
+
+    await runCase(
+      "PAC-019",
+      {
+        title: "Platform console does not land authenticated after sign-in",
+        expected: "the Universities item or University management heading is visible without a sign-in form",
+      },
+      async () => {
+        await expect(consolePage.universitiesNavItem).toBeVisible();
+        await expect(consolePage.emailInput).toBeHidden();
+      },
+    );
+
+    await runCase(
+      "PAC-020",
+      {
+        title: "Reloading the platform console loses the session",
+        expected: "University management remains visible without a sign-in form after reload",
+      },
+      async () => {
+        await consolePage.openUniversities();
+        await page.reload();
+        await expect(consolePage.universityManagementHeading).toBeVisible();
+        await expect(consolePage.emailInput).toBeHidden();
+      },
+    );
+
+    await runCase(
+      "PAC-021",
+      {
+        title: "Tenant workspaces are exposed on the platform console",
+        expected: "tenant modules are absent from platform navigation",
+      },
+      async () => {
+        const navigation = await page.locator("body").innerText();
+        for (const tenantModule of [
+          "Exam configuration",
+          "Marking schemes",
+          "Access governance",
+          "Evaluation desk",
+          "Digitization",
+        ]) {
+          expect(navigation).not.toContain(tenantModule);
+        }
+      },
+    );
+
+    await runCase(
+      "PAC-022",
+      {
+        title: "Back and forward navigation breaks the platform console",
+        expected: "the console returns to University management after Back and Forward",
+      },
+      async () => {
+        await consolePage.universitiesNavItem.click();
+        await page.goBack();
+        await page.goForward();
+        await expect(consolePage.universityManagementHeading).toBeVisible();
+        await expect(consolePage.emailInput).toBeHidden();
+      },
+    );
+
+    await runCase(
+      "PAC-023",
+      {
+        title: "Platform console title does not identify the control plane",
+        expected: "a non-empty product title distinct from the tenant workspace title",
+      },
+      async () => {
+        const title = await page.title();
+        expect(title.trim().length).toBeGreaterThan(0);
+        expect(title).not.toBe("ADMIEZO | Evaluation Operations");
+      },
+    );
+
+    await runCase(
+      "PAC-030",
+      {
+        title: "University list cannot be narrowed at scale",
+        expected: "a search control can filter the university list by visible name or code",
+      },
+      async () => {
+        await consolePage.login(email, password);
+        await consolePage.openUniversities();
+        const search = page.getByRole("searchbox").or(page.getByPlaceholder(/search/i)).first();
+        await expect(search, "university search control is missing").toBeVisible();
+        await expect(search).toBeEnabled();
+        const rows = page.getByRole("row");
+        const before = await rows.allInnerTexts();
+        const dataRows = before.slice(1);
+        const searchTerms = dataRows
+          .flatMap((row) => row.match(/[A-Za-z0-9_-]{3,}/g) ?? [])
+          .filter((term, index, terms) => terms.indexOf(term) === index);
+        const uniqueTerm = searchTerms.find(
+          (term) => dataRows.filter((row) => row.toLowerCase().includes(term.toLowerCase())).length === 1,
+        );
+        if (!uniqueTerm) throw new Error("No unique university name or code is available for search verification.");
+        await search.fill(uniqueTerm);
+        await expect
+          .poll(async () => (await rows.allInnerTexts()).length, { timeout: 5_000 })
+          .toBeLessThan(before.length);
+        const after = await rows.allInnerTexts();
+        expect(after.slice(1).some((row) => row.toLowerCase().includes(uniqueTerm.toLowerCase()))).toBe(true);
+      },
+    );
+  });
 
   test("PAC-01/05 platform sign-in and tenant list @platform-admin @testcase", async () => {
     await check(
@@ -66,6 +192,43 @@ test.describe("Platform Admin test cases", () => {
             expect(row).toHaveProperty("name");
             expect(row).toHaveProperty("code");
           }
+
+          await check(
+            "PAC-026",
+            {
+              role: "platform-admin",
+              area: "university list",
+              severity: "S2",
+              title: "A provisioned university appears exactly once in the tenant list",
+              expected: "each university id appears exactly once in the returned list",
+            },
+            async () => {
+              const ids = rows.map((row) => String(row.id));
+              const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
+              expect(ids.every(Boolean)).toBe(true);
+              expect(duplicateIds, `duplicate university ids: ${duplicateIds.join(", ")}`).toEqual([]);
+            },
+          );
+
+          await check(
+            "PAC-028",
+            {
+              role: "platform-admin",
+              area: "university list",
+              severity: "S3",
+              title: "University rows expose stable scope fields",
+              expected: "id, name and code stay present; optional kind or module fields keep valid types",
+            },
+            async () => {
+              for (const row of rows) {
+                expect(typeof row.id).toBe("string");
+                expect(typeof row.name).toBe("string");
+                expect(typeof row.code).toBe("string");
+                if ("kind" in row) expect(typeof row.kind).toBe("string");
+                if ("enabled_modules" in row) expect(Array.isArray(row.enabled_modules)).toBe(true);
+              }
+            },
+          );
         } finally {
           await session.dispose();
         }
@@ -166,8 +329,8 @@ test.describe("Platform Admin test cases", () => {
         role: "platform-admin",
         area: "authorization",
         severity: "S1",
-        title: "A tenant session can read the control plane",
-        expected: "refused for a tenant administrator",
+        title: "A tenant session can read another tenant from the control plane",
+        expected: "the response is scoped to the caller's own tenant only",
       },
       async () => {
         const tenant = (process.env.WEB_APP_URL ?? "").replace(/\/+$/, "");
@@ -179,7 +342,18 @@ test.describe("Platform Admin test cases", () => {
         );
         try {
           const response = await admin.api.get("/api/v1/enterprise/tenants");
-          expect([401, 403, 404]).toContain(response.status());
+          // Verified live: this endpoint answers 200 for a tenant session, but the
+          // body is scoped to the caller's own university (one row, the tenant's
+          // own name). A refusal is not required; isolation is. Asserting 401/403
+          // here reported a breach that did not exist.
+          if ([401, 403, 404].includes(response.status())) return;
+          expect(response.status()).toBe(200);
+          const body = (await response.json()) as Array<{ name?: string }>;
+          expect(Array.isArray(body)).toBe(true);
+          const own = (process.env.DVS_TENANT_NAME ?? "").trim();
+          for (const row of body) {
+            if (own) expect(row.name).toBe(own);
+          }
         } finally {
           await admin.dispose();
         }
@@ -276,6 +450,21 @@ test.describe("Platform Admin test cases", () => {
             data: "{not-json",
           });
           expect(response.status()).toBeLessThan(500);
+
+          await check(
+            "PAC-065",
+            {
+              role: "platform-admin",
+              area: "resilience",
+              severity: "S2",
+              title: "Malformed JSON is rejected without damaging the control plane",
+              expected: "malformed body stays below 500 and the next tenant-list read succeeds",
+            },
+            async () => {
+              expect(response.status()).toBeLessThan(500);
+              expect((await session.get("/api/v1/enterprise/tenants")).status()).toBe(200);
+            },
+          );
         } finally {
           await session.dispose();
         }

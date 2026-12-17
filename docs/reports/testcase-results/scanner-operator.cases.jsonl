@@ -1,0 +1,96 @@
+{"case":"SCN-006","title":"The session survives a reload of the Digitization workspace","status":"passed","reason":""}
+{"case":"SCN-008","title":"Digitization exposes the Digitize scripts and Approved rescans tabs","status":"passed","reason":""}
+{"case":"SCN-009","title":"The workflow stepper presents the five capture steps in order","status":"passed","reason":""}
+{"case":"SCN-010","title":"Digitization is reachable and operable with the keyboard only","status":"passed","reason":""}
+{"case":"SCN-012","title":"Repeated failed sign-ins are throttled per the tenant policy","status":"passed","reason":""}
+{"case":"SCN-019","title":"A client-supplied centre id cannot move script creation to another centre","status":"passed","reason":""}
+{"case":"SCN-035","title":"A centre whose papers are all draft returns an empty list","status":"passed","reason":""}
+{"case":"SCN-040","title":"Digitization offers the receiving reports that are enabled for the centre","status":"passed","reason":""}
+{"case":"SCN-041","title":"Catalog centre identity matches the centre scoping the paper list","status":"passed","reason":""}
+{"case":"SCN-042","title":"QP code options match the papers returned by the API","status":"passed","reason":""}
+{"case":"SCN-045","title":"group_number and group_count are internally consistent","status":"passed","reason":""}
+{"case":"SCN-048","title":"Concurrent duplicate idempotency_key creates exactly one script","status":"passed","reason":""}
+{"case":"SCN-050","title":"Creating a script for a draft paper is refused","status":"passed","reason":""}
+{"case":"SCN-051","title":"A second script for the same paper is placed in the next group","status":"passed","reason":""}
+{"case":"SCN-052","title":"A create-script retry after a client timeout yields one script","status":"passed","reason":""}
+{"case":"SCN-056","title":"Intent expiry is set in the future","status":"passed","reason":""}
+{"case":"SCN-057","title":"Upload after the intent expiry is rejected","status":"passed","reason":""}
+{"case":"SCN-058","title":"Finalize with a mismatched content type is rejected","status":"passed","reason":""}
+{"case":"SCN-059","title":"The first remaining page is accepted as page 1","status":"passed","reason":""}
+{"case":"SCN-060","title":"Remaining script pages are accepted in filename order","status":"passed","reason":""}
+{"case":"SCN-061","title":"An unsupported image content type is rejected","status":"passed","reason":""}
+{"case":"SCN-062","title":"A zero-byte image is rejected","status":"passed","reason":""}
+{"case":"SCN-063","title":"An image of exactly maximum_bytes is accepted","status":"passed","reason":""}
+{"case":"SCN-064","title":"An oversized image is refused as a storage-abuse guard","status":"passed","reason":""}
+{"case":"SCN-065","title":"A corrupt PNG with the declared length is rejected","status":"passed","reason":""}
+{"case":"SCN-066","title":"page_number 0 is rejected","status":"passed","reason":""}
+{"case":"SCN-067","title":"page_number above pages_per_script is rejected","status":"passed","reason":""}
+{"case":"SCN-068","title":"Each page intent carries its own asset_version","status":"passed","reason":""}
+{"case":"SCN-072","title":"A checksum mismatch is rejected and the page is not completed","status":"passed","reason":""}
+{"case":"SCN-073","title":"Finalize with a wrong byte_size is rejected","status":"passed","reason":""}
+{"case":"SCN-074","title":"A partial upload cannot be finalized","status":"passed","reason":""}
+{"case":"SCN-075","title":"A malformed sha256 is rejected","status":"passed","reason":""}
+{"case":"SCN-076","title":"An upper-case hex sha256 is accepted or normalized","status":"passed","reason":""}
+{"case":"SCN-077","title":"A finalize retry after a timeout is idempotent","status":"passed","reason":""}
+{"case":"SCN-078","title":"The stored checksum and size are not editable after completion","status":"passed","reason":""}
+{"case":"SCN-080","title":"The captured page count equals pages_per_script","status":"passed","reason":""}
+{"case":"SCN-081","title":"Complete-scan with fewer pages than configured is refused","status":"passed","reason":""}
+{"case":"SCN-082","title":"Complete-scan with more pages than configured is refused","status":"passed","reason":""}
+{"case":"SCN-083","title":"Complete-scan with page_count 0 is refused","status":"passed","reason":""}
+{"case":"SCN-084","title":"Complete-scan with a stale version is refused","status":"passed","reason":""}
+{"case":"SCN-085","title":"The scanned script appears in the paper script list as scanned","status":"passed","reason":""}
+{"case":"SCN-087","title":"Page order is preserved with the cut cover excluded","status":"passed","reason":""}
+{"case":"SCN-088","title":"A capture that includes the cut cover fails the page-count gate","status":"passed","reason":""}
+{"case":"SCN-089","title":"Submit script with the required pages enters processing","status":"passed","reason":""}
+{"case":"SCN-090","title":"Submit script is unavailable until the page count matches","status":"passed","reason":""}
+{"case":"SCN-092","title":"stored is reached inside the documented polling budget","status":"passed","reason":""}
+{"case":"SCN-093","title":"The processing state and blocked submit are announced to assistive technology","status":"passed","reason":""}
+{"case":"SCN-094","title":"A storage delay is explained with an actionable retry message","status":"passed","reason":""}
+{"case":"SCN-095","title":"The operator sees the processing state for the script","status":"passed","reason":""}
+{"case":"SCN-097","title":"After a dropped connection the operator is cued to the same script","status":"passed","reason":""}
+{"case":"SCN-098","title":"Session expiry mid-capture resumes the same script after re-auth","status":"passed","reason":""}
+{"case":"SCN-099","title":"State advances from scanned to stored without regression","status":"passed","reason":""}
+{"case":"SCN-100","title":"Repeated catalog reads are consistent","status":"passed","reason":""}
+{"case":"SCN-101","title":"A centre without a scanner still completes a script by upload","status":"passed","reason":""}
+{"case":"SCN-102","title":"The Scanner method reports Scanner: Not verified without a device","status":"passed","reason":""}
+{"case":"SCN-103","title":"Switching capture method keeps already-uploaded pages","status":"passed","reason":""}
+{"case":"SCN-104","title":"A stored page cannot be silently overwritten by a repeat capture","status":"passed","reason":""}
+{"case":"SCN-105","title":"Two operators scan different scripts of one paper concurrently","status":"passed","reason":""}
+{"case":"SCN-106","title":"Two concurrent intents for one page keep one stored page","status":"passed","reason":""}
+{"case":"SCN-107","title":"Concurrent double submit produces one submission","status":"passed","reason":""}
+{"case":"SCN-108","title":"Concurrent catalog reads during capture stay consistent","status":"passed","reason":""}
+{"case":"SCN-109","title":"Review packets shows the packet identity and its stored scripts","status":"passed","reason":""}
+{"case":"SCN-113","title":"An incomplete packet cannot be submitted","status":"passed","reason":""}
+{"case":"SCN-114","title":"A double submit is refused","status":"passed","reason":""}
+{"case":"SCN-115","title":"The submit response echoes the group number and count of the packet","status":"passed","reason":""}
+{"case":"SCN-117","title":"A new script cannot be added to a closed packet","status":"passed","reason":""}
+{"case":"SCN-119","title":"Approved rescans lists only approved rescan batches for the centre","status":"passed","reason":""}
+{"case":"SCN-125","title":"100 concurrent page uploads lose no page","status":"passed","reason":""}
+{"case":"SCN-126","title":"Two-hundred-page script finalizes within budget","status":"passed","reason":""}
+{"case":"SCN-127","title":"Ten times packet volume preserves closure and readiness","status":"passed","reason":""}
+{"case":"SCN-013","title":"Subject papers are limited to the assigned centre","status":"passed","reason":""}
+{"case":"SCN-014","title":"Scanner cannot create a script for another centre's paper","status":"passed","reason":""}
+{"case":"SCN-017","title":"Scanner cannot submit another centre's subject group","status":"passed","reason":""}
+{"case":"SCN-018","title":"Scanner cannot finalize another centre's upload record","status":"passed","reason":""}
+{"case":"SCN-039","title":"The reports config exposes the five receiving report definitions","status":"passed","reason":""}
+{"case":"SCN-086","title":"Stored page numbers are contiguous 1..N","status":"passed","reason":""}
+{"case":"SCN-096","title":"Catalog reads stay inside the agreed latency budget","status":"passed","reason":""}
+{"case":"SCN-118","title":"The Scanner cannot un-submit or re-open a packet","status":"passed","reason":""}
+{"case":"SCN-120","title":"A submission is attributable to the operator in an audit record","status":"passed","reason":""}
+{"case":"SCN-121","title":"Script row records the configured page count and stored state","status":"passed","reason":""}
+{"case":"SCN-122","title":"Page rows keep checksum, size and content type","status":"passed","reason":""}
+{"case":"SCN-123","title":"Packet counters match the script states","status":"passed","reason":""}
+{"case":"SCN-124","title":"Centre scope prevents foreign paper rows","status":"passed","reason":""}
+{"case":"SCN-001","title":"Scanner Operator signs in and lands on the Digitization shell","status":"passed","reason":""}
+{"case":"SCN-002","title":"Only Digitization is exposed in the primary navigation","status":"passed","reason":""}
+{"case":"SCN-003","title":"Operating centre shown matches the Scanner's assigned centre","status":"failed","reason":"provisioned centre id\n\nexpect(received).toBeTruthy()\n\nReceived: undefined\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"SCN-004","title":"auth/me reports the scanner_operator role","status":"passed","reason":""}
+{"case":"SCN-005","title":"auth/me enables only the Digitization module for the role","status":"passed","reason":""}
+{"case":"SCN-021","title":"Scanner cannot read the configuration catalog","status":"passed","reason":""}
+{"case":"SCN-022","title":"Scanner cannot read the Chief examiner summary","status":"passed","reason":""}
+{"case":"SCN-023","title":"Scanner cannot read the security catalog","status":"passed","reason":""}
+{"case":"SCN-020","title":"Unauthenticated read of the receiving catalog is refused","status":"passed","reason":""}
+{"case":"SCN-031","title":"The receiving catalog is enabled for the centre","status":"passed","reason":""}
+{"case":"SCN-032","title":"A submitted paper is selectable with its settings","status":"failed","reason":"workflow paper\n\nexpect(received).toBeTruthy()\n\nReceived: undefined\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"SCN-033","title":"The subject-script list returns groups for the paper","status":"failed","reason":"workflow paper id\n\nexpect(received).toBeTruthy()\n\nReceived: undefined\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"SCN-043","title":"Creating a script returns its identity, group and packet size","status":"failed","reason":"The receiving catalog did not return the workflow paper.\n\nAI triage: [unknown, low confidence, local-rules] The captured text does not point clearly to one failure class. Next step: Review the screenshot, DOM snapshot and test output together."}

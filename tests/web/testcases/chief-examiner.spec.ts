@@ -30,7 +30,7 @@ function runState(): { ids: Record<string, string> } {
   }
 }
 
-test.describe("Chief Examiner test cases", () => {
+test.describe("Chief Examiner test cases @regression", () => {
   test.skip(!tenant, "Run `npm run test:platform` so the workflow provisions a university.");
   test.skip(!chief.email || !chief.password, "No Chief account yet; run `npm run test:platform`.");
 
@@ -124,6 +124,21 @@ test.describe("Chief Examiner test cases", () => {
     const state = runState();
     const session = await ApiSession.login(chief.email, chief.password);
     try {
+      // A Chief can only accept a nomination the Chairman has actually created.
+      // Checked up front so a missing nomination skips these cases instead of
+      // being recorded as a product defect.
+      const nominations = await okJson(
+        await session.get(Routes.CHAIRMAN_MY_NOMINATIONS),
+        "my nominations",
+      );
+      const available = ((nominations.items ?? []) as Json[]).some(
+        (item) => item.status === "pending" && item.can_accept,
+      );
+      test.skip(
+        !available,
+        "The Chairman has not nominated this Chief yet. Run the Chairman cases (or `npm run workflow`) first.",
+      );
+
       await check(
         "CHF-10/11/12/13",
         {
@@ -184,6 +199,18 @@ test.describe("Chief Examiner test cases", () => {
 
   test("CHF-20..25 evaluator master and team @chief @testcase", async () => {
     test.skip(!writes, "Set DVS_ALLOW_WRITES=true to register and nominate an evaluator.");
+    // Registering an Evaluator needs an accepted subject scope, which only exists
+    // after the Chief accepts the Chairman's nomination.
+    const scope = await ApiSession.login(chief.email, chief.password);
+    try {
+      const summary = await okJson(await scope.get(Routes.CHIEF_SUMMARY), "chief summary");
+      test.skip(
+        !((summary.subjects ?? []) as Json[]).length,
+        "The Chief has no accepted subject scope yet. Accept the nomination (CHF-10/11/12/13) first.",
+      );
+    } finally {
+      await scope.dispose();
+    }
 
     const state = runState();
     const session = await ApiSession.login(chief.email, chief.password);
@@ -271,6 +298,29 @@ test.describe("Chief Examiner test cases", () => {
     const state = runState();
     const session = await ApiSession.login(chief.email, chief.password);
     try {
+      // Allocation needs a packet the Scanner has submitted and the Chief has
+      // accepted into a batch. Missing either is a precondition, not a defect.
+      const gateBatches = await session.get(Routes.ALLOCATION_EXAMINER_BATCHES);
+      let hasReady = false;
+      if (gateBatches.ok()) {
+        const list = (await gateBatches.json()) as Json[];
+        for (const candidate of Array.isArray(list) ? list : []) {
+          const groupsResponse = await session.get(
+            RouteBuilders.allocationSubjectGroups(String(candidate.id)),
+          );
+          if (!groupsResponse.ok()) continue;
+          const body = (await groupsResponse.json()) as Json;
+          if (((body.groups ?? []) as Json[]).some((row) => row.ready)) {
+            hasReady = true;
+            break;
+          }
+        }
+      }
+      test.skip(
+        !hasReady,
+        "No submitted packet is ready for allocation. Run the Scanner cases (SCN-20..34) first.",
+      );
+
       await check(
         "CHF-30/31/32/33/34",
         {
@@ -339,6 +389,17 @@ test.describe("Chief Examiner test cases", () => {
 
     const session = await ApiSession.login(chief.email, chief.password);
     try {
+      // Moderation needs an evaluation the Evaluator has already submitted.
+      // The source list is what the case itself reads, so it is the honest gate:
+      // batches existing means a packet was allocated, not that it was marked.
+      const catalog = await okJson(
+        await session.get(Routes.PHASE4_ASSESSMENT_CATALOG),
+        "assessment catalog",
+      );
+      test.skip(
+        !((catalog.moderation_sources ?? []) as Json[]).length,
+        "No submitted evaluation to moderate. Run the Evaluator cases first.",
+      );
       await check(
         "CHF-40/41/42/43",
         {

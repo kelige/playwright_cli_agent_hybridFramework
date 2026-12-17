@@ -52,14 +52,27 @@ export class EvaluationDeskPage {
     if (await runChecks.isVisible().catch(() => false)) {
       await runChecks.click();
     }
-    await expect(this.beginButton).toBeEnabled({ timeout: 60_000 });
+    await expect(this.beginButton).toBeEnabled({ timeout: 30_000 });
     await this.beginButton.click();
-    await expect(this.grandTotal).toBeVisible({ timeout: 60_000 });
+    await expect(this.grandTotal).toBeVisible({ timeout: 30_000 });
   }
 
   /** Marks input for a question number, e.g. `Marks for 7`. */
   marksInput(questionNumber: number): Locator {
     return this.page.getByLabel(new RegExp(`^Marks for ${questionNumber}\\b`)).first();
+  }
+
+  /**
+   * True once the marking workspace is actually usable.
+   *
+   * "Grand Total" alone is not a reliable signal: the workspace can be open with
+   * the totals panel collapsed, which left the workflow waiting minutes on a
+   * screen that was ready. Any of the marking controls is proof enough.
+   */
+  async isMarkingWorkspaceOpen(): Promise<boolean> {
+    if (await this.marksInput(1).isVisible().catch(() => false)) return true;
+    if (await this.page.getByLabel("Go to page").isVisible().catch(() => false)) return true;
+    return this.grandTotal.isVisible().catch(() => false);
   }
 
   /**
@@ -72,7 +85,7 @@ export class EvaluationDeskPage {
       await expect(input, `Marks for ${questionNumber}`).toBeVisible();
       await input.fill(String(awarded));
       await input.press("Tab");
-      await this.page.waitForTimeout(80);
+      await this.page.waitForTimeout(20);
     }
   }
 
@@ -95,7 +108,7 @@ export class EvaluationDeskPage {
     // The app marks a page reviewed once its scroll handler fires. A short settle
     // is enough; the previous 1.2s per page made a multi-page script needlessly
     // slow. DVS_PAGE_SETTLE_MS raises it if a slower build needs more time.
-    const settleMs = Number(process.env.DVS_PAGE_SETTLE_MS ?? 400);
+    const settleMs = Number(process.env.DVS_PAGE_SETTLE_MS ?? 150);
     for (let page = 1; page <= total; page += 1) {
       if (page > 1) await next.click();
       await expect(pageInput).toHaveValue(String(page));
@@ -149,13 +162,13 @@ export class EvaluationDeskPage {
     // acknowledged, so retry for a bounded window instead of failing on the
     // first "Marks have not finished saving" alert.
     const saveDeadline =
-      Date.now() + Number(process.env.DVS_MARKS_SAVE_WAIT_MS ?? 20_000);
+      Date.now() + Number(process.env.DVS_MARKS_SAVE_WAIT_MS ?? 8_000);
     let waitedForTimer = false;
 
     for (;;) {
-      await expect(this.submitButton).toBeVisible({ timeout: 30_000 });
-      await expect(this.submitButton).toBeEnabled({ timeout: 30_000 });
-      await this.submitButton.click({ timeout: 20_000 });
+      await expect(this.submitButton).toBeVisible({ timeout: 10_000 });
+      await expect(this.submitButton).toBeEnabled({ timeout: 10_000 });
+      await this.submitButton.click({ timeout: 10_000 });
 
       const surface = await this.waitForSurface(review, alert, "valuation review");
       if (surface === "expected") break;
@@ -201,7 +214,7 @@ export class EvaluationDeskPage {
     await confirm.getByRole("button", { name: /OK, submit and exit/i }).click();
 
     await expect(this.page.getByText(/Evaluation submitted/i).first()).toBeVisible({
-      timeout: 3 * 60_000,
+      timeout: 90_000,
     });
   }
 
@@ -225,7 +238,7 @@ export class EvaluationDeskPage {
             : (await expected.isVisible().catch(() => false))
               ? "expected"
               : "waiting",
-        { timeout: 60_000, intervals: [500] },
+        { timeout: 20_000, intervals: [250] },
       )
       .not.toBe("waiting");
 

@@ -1,0 +1,180 @@
+{
+  "generatedAt": "2026-12-16T03:39:24.022Z",
+  "source": "docs/BUG_DVS.md",
+  "liveRerun": "not run — target server timed out from this machine",
+  "summary": {
+    "realBugs": 9,
+    "lowConfidenceRuleDependent": 2,
+    "needsRerun": 7,
+    "environmentFailures": 28,
+    "testProblemsLogged": 5,
+    "totalDefectRecords": 70
+  },
+  "realBugs": [
+    {
+      "title": "Paper content request returns HTTP 500",
+      "case": "ADM-32/33/34/35/36/044/045/047",
+      "id": "DVS-MX8OQWLH-OT81",
+      "duplicateIds": [
+        "DVS-MWN6C9LK-P7KE"
+      ],
+      "severity": "S1",
+      "proof": "visual",
+      "reason": "A freshly created paper's question-content GET returns HTTP 500 instead of 200, blocking paper upload and submission.",
+      "evidence": "Bugs_evidence/CONFIRMED/ADM-32-33-34-35-36-044-045-047"
+    },
+    {
+      "title": "Marking scheme creation returns HTTP 500",
+      "case": "ADM-37/38/056",
+      "id": "DVS-MX8OQWP1-UEXV",
+      "duplicateIds": [
+        "DVS-MWN6C9PQ-6QEJ"
+      ],
+      "severity": "S1",
+      "proof": "visual",
+      "reason": "A valid create-scheme POST returns HTTP 500 instead of 200, so the scheme can never be frozen.",
+      "evidence": "Bugs_evidence/CONFIRMED/ADM-37-38-056"
+    },
+    {
+      "title": "Chief registration accepts invalid profiles",
+      "case": "CHM-13/14/15/17",
+      "id": "DVS-MWYLYBO2-ZAEA",
+      "severity": "S2",
+      "proof": "recorded-status",
+      "reason": "Three of four invalid payloads (duplicate email, blank name, empty institution, empty subjects) returned HTTP 200."
+    },
+    {
+      "title": "Semester 0 and 9 are accepted",
+      "case": "ADM-030",
+      "id": "DVS-MWYLXR0R-UVH0",
+      "severity": "S2",
+      "proof": "recorded-status",
+      "reason": "The UI offers Sem 1–8, but the API accepted semester 0 and 9. Server-side bounds check missing."
+    },
+    {
+      "title": "Add-user dialog shows wrong default module for Scanner operator",
+      "case": "USM-039",
+      "id": "DVS-MX63HUSJ-8S08",
+      "severity": "S2",
+      "proof": "dom-snapshot",
+      "reason": "Scanner operator shows Evaluation checked/disabled instead of Digitization, contradicting the backend role rule."
+    },
+    {
+      "title": "Role selector omits Exam invigilator",
+      "case": "USM-041",
+      "id": "DVS-MX63NA80-PH5B",
+      "severity": "S3",
+      "proof": "dom-snapshot",
+      "reason": "Role list shows only Scanner operator and Auditor; documented optional role Exam invigilator is absent from UI although backend recognises it."
+    },
+    {
+      "title": "255-character email causes HTTP 500",
+      "case": "USM-057",
+      "id": "DVS-MX3C2W5W-2GCO",
+      "severity": "S2",
+      "proof": "recorded-status",
+      "reason": "255-character email returns HTTP 500 instead of a clean 4xx refusal."
+    },
+    {
+      "title": "65-character email local part is accepted (rule-dependent)",
+      "case": "USM-056",
+      "id": "DVS-MX3C2VV6-EMO6",
+      "severity": "S2",
+      "proof": "recorded-status",
+      "ruleDependent": true,
+      "reason": "65-character local part returned HTTP 200 instead of 4xx. RFC 5321 limit is assumed; confirm product rule."
+    },
+    {
+      "title": "Platform console title is identical to tenant title (cosmetic)",
+      "case": "PAC-023",
+      "id": "DVS-MX32KJ5W-DDMG",
+      "severity": "S4",
+      "proof": "recorded-status",
+      "ruleDependent": true,
+      "reason": "Platform console document.title equals 'ADMIEZO | Evaluation Operations', the tenant workspace title."
+    }
+  ],
+  "needsRerun": [
+    {
+      "case": "PAC-025 / PAC-026",
+      "id": "DVS-MX33ZMSS-JLAH / DVS-MX3DKFLV-JMUP",
+      "reason": "317 tenant rows vs 316 unique ids — possible duplicate id."
+    },
+    {
+      "case": "ADM-106",
+      "id": "DVS-MWYMCJO8-KITK",
+      "reason": "Chairman sees subjects outside its programme — authorization claim, no evidence."
+    },
+    {
+      "case": "ADM-009",
+      "id": "DVS-MX8OQRPS-TTTP",
+      "reason": "Unknown-account/wrong-password alert copy differs — timing or copy bug."
+    },
+    {
+      "case": "SCN-049",
+      "id": "DVS-MX34FTAI-8KHA",
+      "reason": "One upload intent returned instead of two."
+    },
+    {
+      "case": "ADM-019",
+      "id": "DVS-MX36BFEN-U4D4",
+      "reason": "Configuration catalog check hit undefined; likely setup cascade."
+    },
+    {
+      "case": "PAC-022 / PAC-030",
+      "id": "DVS-MX32KJ5M-W176 / DVS-MX3DKB8V-NCOE",
+      "reason": "Navigation/search failures; need URL/DOM capture."
+    },
+    {
+      "case": "USM-056",
+      "id": "DVS-MX3C2VV6-EMO6",
+      "reason": "Email local-part limit rule must be confirmed."
+    }
+  ],
+  "notBugs": {
+    "environment": {
+      "count": 28,
+      "reason": "Connection blocked before reaching server (EACCES/reset/timeout); feature never exercised."
+    },
+    "testProblems": {
+      "count": 5,
+      "ids": [
+        "DVS-MWN6C9DS-02NO",
+        "DVS-MWN6CVR0-IJ0R",
+        "DVS-MWN6D73D-T9FB",
+        "DVS-MWN6D53F-KL52",
+        "DVS-MX62OWJ9-7O8H"
+      ],
+      "reason": "Application correctly returned 422 bad payload, 409 already accepted, 404 missing setup record, 409 processing not finished, 422 centre required."
+    },
+    "testExpectationBugs": [
+      "DVS-MX34NGO6-JOWB (expected 502 in [400,409,422])",
+      "EVL-04/07 expected 428 instead of [400,403,404]"
+    ],
+    "cascades": [
+      "SCN-003/032/033/043",
+      "Evaluator gate/step-up failures"
+    ],
+    "staleExpectations": [
+      "PAC-17",
+      "USM-002"
+    ],
+    "demoDefect": [
+      "DVS-MXAIANN0-6Y7C (deliberately planted demo case)"
+    ]
+  },
+  "platformAdminTestCases": {
+    "source": "docs/testcases/01-platform-admin.csv",
+    "documentedCases": 150,
+    "files": [
+      "bugs/platform-admin-testcases.csv",
+      "bugs/platform-admin-testcases.md"
+    ],
+    "latestRun": {
+      "total": 36,
+      "passed": 33,
+      "failed": 3,
+      "skipped": 0
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{"case":"ADM-091","title":"Saving the policy with step-up increments the version exactly once","status":"passed","reason":""}
+{"case":"ADM-101","title":"Policy save including re-authentication completes inside the budget","status":"passed","reason":""}
+{"case":"ADM-70/71/72/74","title":"ADM-70/71/72/74","status":"passed","reason":""}
+{"case":"ADM-73","title":"ADM-73","status":"passed","reason":""}
+{"case":"ADM-088","title":"Security catalog read stays inside the budget with a large member directory","status":"passed","reason":""}

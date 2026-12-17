@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What these changes do — explained simply</title>
+<style>
+  :root{
+    --bg:#f7f9fc; --card:#ffffff; --ink:#16202e; --muted:#5b6b80;
+    --line:#dfe6ef; --green:#0f9d58; --greenbg:#e8f7ee;
+    --red:#d93025; --redbg:#fdecea; --blue:#1a73e8; --bluebg:#e8f0fe;
+    --amber:#b06000; --amberbg:#fef7e0; --violet:#673ab7; --violetbg:#f1ecfb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Segoe UI",system-ui,sans-serif; line-height:1.65;}
+  main{max-width:960px; margin:0 auto; padding:40px 22px 80px}
+
+  h1{font-size:33px; line-height:1.25; margin:0 0 10px; letter-spacing:-.02em}
+  .lead{font-size:17px; color:var(--muted); margin:0 0 8px}
+  h2{font-size:23px; margin:56px 0 8px; letter-spacing:-.01em}
+  h2 .num{display:inline-grid; place-items:center; width:32px; height:32px; margin-right:12px;
+    border-radius:9px; background:var(--blue); color:#fff; font-size:16px; vertical-align:middle}
+  h3{font-size:16px; margin:0 0 8px}
+  p{margin:10px 0}
+
+  .hero{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px 28px; margin-top:26px}
+  .hero p{margin:0; font-size:16px}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:22px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+  .card .icon{font-size:26px; line-height:1}
+  .card .name{font-weight:700; margin-top:10px; font-size:15px}
+  .card .what{color:var(--muted); font-size:13.5px; margin-top:4px}
+  .card .gain{font-size:13.5px; margin-top:10px; color:var(--green); font-weight:600}
+
+  .compare{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+  @media (max-width:760px){ .compare{grid-template-columns:1fr} }
+  .side{border-radius:14px; padding:18px 20px; border:1px solid var(--line); background:var(--card)}
+  .side.before{border-top:4px solid var(--red)}
+  .side.after{border-top:4px solid var(--green)}
+  .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.09em; padding:3px 9px; border-radius:6px; margin-bottom:10px}
+  .tag.b{background:var(--redbg); color:var(--red)}
+  .tag.a{background:var(--greenbg); color:var(--green)}
+  .side ul{margin:0; padding-left:0; list-style:none}
+  .side li{font-size:14px; padding:7px 0 7px 24px; position:relative}
+  .side li:before{position:absolute; left:0; top:7px; font-size:13px}
+  .side.before li:before{content:"✕"; color:var(--red)}
+  .side.after li:before{content:"✓"; color:var(--green)}
+
+  .screen{background:#0f172a; color:#dbe7fb; border-radius:12px; padding:16px 18px; font-family:Consolas,ui-monospace,monospace;
+    font-size:12.5px; line-height:1.7; margin-top:12px; overflow-x:auto; white-space:pre-wrap}
+  .screen .red{color:#fca5a5} .screen .grn{color:#86efac} .screen .yel{color:#fcd34d} .screen .cy{color:#7dd3fc} .screen .dim{color:#8194b3}
+
+  .caption{font-size:13px; color:var(--muted); margin-top:8px; font-style:italic}
+
+  .why{background:var(--bluebg); border:1px solid #c6dafc; border-radius:12px; padding:14px 18px; margin-top:16px; font-size:14.5px}
+  .why b{color:#0b4bb0}
+
+  .analogy{display:grid; grid-template-columns:56px 1fr; gap:16px; align-items:start;
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:14px}
+  .analogy .big{font-size:34px; line-height:1; text-align:center}
+  .analogy .t{font-weight:700; font-size:15px}
+  .analogy .d{color:var(--muted); font-size:14px; margin-top:2px}
+  .analogy .d b{color:var(--ink)}
+
+  .warn{background:var(--amberbg); border:1px solid #f0d68a; border-radius:12px; padding:16px 20px; margin-top:22px; font-size:14.5px}
+  .warn b{color:#8a4b00}
+
+  .numline{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:18px}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; text-align:center}
+  .stat .v{font-size:26px; font-weight:800; letter-spacing:-.02em}
+  .stat .l{font-size:12px; color:var(--muted); margin-top:4px}
+  .stat.big .v{color:var(--blue)}
+
+  code{background:#eef2f7; border:1px solid #e0e7f0; border-radius:5px; padding:1px 6px;
+    font-family:Consolas,ui-monospace,monospace; font-size:13px; color:#243449}
+  footer{margin-top:56px; color:var(--muted); font-size:13px}
+  .divider{height:1px; background:var(--line); margin:44px 0 0}
+</style>
+</head>
+<body>
+<main>
+
+  <h1>What we added, in plain English</h1>
+  <p class="lead">No jargon. Three small helpers that make your test runs easier to read, easier to trust, and cheaper to grow.</p>
+
+  <div class="hero">
+    <p><b>Think of your test framework as a car.</b> It already drives well. We added three things:
+    a <b>warning light</b> that tells you what is wrong, a <b>speedometer</b> that tells you how fast it really goes,
+    and a <b>spell-checker</b> that catches mistakes people with disabilities would hit.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🤖</div>
+      <div class="name">Helper 1 — Smart triage</div>
+      <div class="what">When a test fails, an AI reads the error and gives you a short opinion.</div>
+      <div class="gain">Saves you from staring at error text</div>
+    </div>
+    <div class="card">
+      <div class="icon">⏱️</div>
+      <div class="name">Helper 2 — Speed meter</div>
+      <div class="what">Measures how fast the app answers when under load.</div>
+      <div class="gain">Tells you if it is slow before users complain</div>
+    </div>
+    <div class="card">
+      <div class="icon">♿</div>
+      <div class="name">Helper 3 — Access check</div>
+      <div class="what">Checks the screens follow accessibility rules.</div>
+      <div class="gain">Finds real problems, found 28 already</div>
+    </div>
+  </div>
+
+  <h2><span class="num">1</span>Helper 1: the AI that reads failures for you</h2>
+
+  <p><b>The problem.</b> Right now, when a test fails, you get a wall of technical text. You have to work out: is this the app's fault, or my test's fault?</p>
+
+  <div class="compare">
+    <div class="side before">
+      <span class="tag b">BEFORE</span>
+      <h3>You get this</h3>
+      <ul>
+        <li>A red cross</li>
+        <li>40 lines of error text</li>
+        <li>You must guess the cause</li>
+        <li>You search the internet</li>
+        <li>You lose 20 minutes</li>
+      </ul>
+    </div>
+    <div class="side after">
+      <span class="tag a">AFTER</span>
+      <h3>You also get this</h3>
+      <ul>
+        <li>The same red cross</li>
+        <li><b>Plus one plain sentence:</b> "this looks like the app's fault"</li>
+        <li><b>Plus the next step to check</b></li>
+        <li>You start fixing right away</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="screen"><span class="dim">Your defect file, before:</span>
+<span class="red">- Actual:</span> expect(received).toBe(expected)
+  Expected: 2
+  Received: 1
+- Status: Open
+
+<span class="dim">Your defect file, after:</span>
+<span class="red">- Actual:</span> expect(received).toBe(expected)
+  Expected: 2
+  Received: 1
+<span class="grn">- AI triage: [test-defect, high confidence] The assertion
+  compares the wrong values. Next step: compare 1 with 1
+  instead.</span>
+- Status: Open</div>
+  <div class="caption">The AI adds one line. It does not change the result. It never decides pass or fail.</div>
+
+  <div class="why"><b>Why this helps you:</b> you still decide. The AI only gives a first opinion, like a colleague looking over your shoulder saying "I think it's X, check Y." If it is wrong, you ignore it.</div>
+
+  <div class="analogy">
+    <div class="big">🩺</div>
+    <div>
+      <div class="t">Like a doctor's first look</div>
+      <div class="d">You go in with a cough. The nurse says "looks like a cold, not the flu" before the doctor arrives. <b>The nurse is not the doctor.</b> But you already know what to prepare for.</div>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <div class="big">✍️</div>
+    <div>
+      <div class="t">Bonus: it can draft new tests</div>
+      <div class="d">You have <b>842 test cases written on paper but not yet built</b>. The AI reads your existing code and writes a <b>first draft</b> for one. You review it, fix it, and keep it. <b>It is a draft, not the answer</b> — it never runs or counts until a human moves it in.</div>
+    </div>
+  </div>
+
+  <h2><span class="num">2</span>Helper 2: the speed meter</h2>
+
+  <p><b>The problem.</b> Your list says 133 performance tests. None of them actually ran. So nobody knows if the app is fast.</p>
+
+  <div class="compare">
+    <div class="side before">
+      <span class="tag b">BEFORE</span>
+      <h3>133 performance tests existed on paper</h3>
+      <ul>
+        <li>Zero actually run</li>
+        <li>You hope it is fast</li>
+        <li>You find out when users complain</li>
+        <li>No numbers to show anyone</li>
+      </ul>
+    </div>
+    <div class="side after">
+      <span class="tag a">AFTER</span>
+      <h3>One command measures it</h3>
+      <ul>
+        <li>It logs in and hammers safe read pages</li>
+        <li>It records every response time</li>
+        <li>It compares against your target</li>
+        <li>It prints a simple verdict</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="screen"><span class="dim">npm run perf  →  real output from your app</span>
+
+Baseline (PSL-001)
+  Virtual users: <span class="cy">1</span>
+  Duration: <span class="cy">3s</span>
+
+  Requests: <span class="cy">12</span> (3.8/s)
+  p50 <span class="grn">204 ms</span> · p95 <span class="grn">472 ms</span> · max <span class="grn">472 ms</span>
+  Errors: <span class="grn">0 (0%)</span>
+  <span class="grn">Verdict: within budget</span></div>
+
+  <div class="caption">"p95 472 ms" means: 95 out of 100 clicks answered in under half a second. Your target was 500 ms. So it passed.</div>
+
+  <div class="why"><b>Why this helps you:</b> you now have <b>a number</b> instead of a feeling. If the app slows down next month, this number goes up and you see it. You can show it to your boss.</div>
+
+  <div class="analogy">
+    <div class="big">🚗</div>
+    <div>
+      <div class="t">Like a car's speedometer</div>
+      <div class="d">Before, you drove with no dashboard — "feels okay, I guess." Now you have a speedometer that <b>also remembers</b> the top speed and says "you stayed under the limit."</div>
+    </div>
+  </div>
+
+  <h2><span class="num">3</span>Helper 3: the accessibility check</h2>
+
+  <p><b>The problem.</b> The tool for this was already installed and paid for — but <b>nobody ever switched it on.</b></p>
+
+  <div class="compare">
+    <div class="side before">
+      <span class="tag b">BEFORE</span>
+      <h3>The tool sat unused</h3>
+      <ul>
+        <li>Installed, never called</li>
+        <li>Nobody knew if screens were readable</li>
+        <li>The README claimed it worked</li>
+      </ul>
+    </div>
+    <div class="side after">
+      <span class="tag a">AFTER</span>
+      <h3>It actually runs now</h3>
+      <ul>
+        <li>It reads the real screens</li>
+        <li>It found <b>28 real problems</b></li>
+        <li>Each is written down with severity</li>
+        <li>You can fix them one by one</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="screen"><span class="dim">Real result from your app:</span>
+
+<span class="yel">⚠ DEFECT [S2] admin / CHM-135: Authenticated shell</span>
+  expected: No accessibility violations
+  <span class="red">actual: SERIOUS color-contrast (26 nodes):
+          text is too light to read easily
+          SERIOUS label-content-name-mismatch (2 nodes):
+          the visible text does not match the name
+          screen readers announce</span></div>
+
+  <div class="caption">28 problems found automatically. These are the kind of issues that stop blind users or low-vision users from using the app.</div>
+
+  <div class="why"><b>Why this helps you:</b> this work is normally slow and easy to forget. Now it happens <b>every run</b>, for free, and gives an exact list. That is also often a legal requirement.</div>
+
+  <div class="analogy">
+    <div class="big">🔤</div>
+    <div>
+      <div class="t">Like spell-check for websites</div>
+      <div class="d">Spell-check does not write your essay. It just underlines the typos so you can fix them. This does the same for accessibility mistakes.</div>
+    </div>
+  </div>
+
+  <h2><span class="num">4</span>The one rule that makes all this safe</h2>
+
+  <p>These helpers <b>cannot break your tests.</b> That was the most important design choice.</p>
+
+  <div class="numline">
+    <div class="stat big"><div class="v">OFF</div><div class="l">by default — no key, no AI calls</div></div>
+    <div class="stat"><div class="v">0</div><div class="l">tests broken by these helpers</div></div>
+    <div class="stat"><div class="v">✓</div><div class="l">test results unchanged</div></div>
+    <div class="stat"><div class="v">safe</div><div class="l">perf only reads, never changes data</div></div>
+  </div>
+
+  <div class="why" style="margin-top:18px">
+    <b>In one sentence:</b> if the AI is down, missing a key, or answers nonsense, the run carries on exactly as before. The helpers add information. They never remove or override a result.
+  </div>
+
+  <h2><span class="num">5</span>What you actually do differently</h2>
+
+  <p>Almost nothing. That is the point. Your normal commands stay the same. You just get more out of them.</p>
+
+  <div class="numline" style="grid-template-columns:1fr">
+    <div class="stat" style="text-align:left; padding:18px 22px">
+      <div style="font-size:14px; color:var(--muted); margin-bottom:6px">You still run, exactly as before:</div>
+      <div><code>npm run testcases</code></div>
+      <div style="font-size:14px; color:var(--muted); margin:14px 0 6px">When you want the new extras, add one:</div>
+      <div style="line-height:2">
+        <code>npm run perf</code> &nbsp;→ see how fast the app is<br>
+        <code>npm run ai:triage</code> &nbsp;→ get a plain-language read of failures<br>
+        <code>npm run ai:generate -- --role=chairman</code> &nbsp;→ get a draft test
+      </div>
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>Honest part — what this is NOT.</b><br>
+    The AI does not magically finish all 842 tests. Today it moved coverage from 228 to 231 cases. It is a
+    <b>helper that saves you typing</b>, not a robot that replaces you. The speed test runs on a small scale on your
+    staging server — real heavy load needs a separate machine. Treat the AI sentence as a <b>hint</b>, and always check
+    it yourself.
+  </div>
+
+  <div class="divider"></div>
+
+  <footer>
+    In short: <b>same framework, three new helpers</b> — one that explains failures, one that measures speed,
+    one that checks accessibility. All off-safe, all optional, all run with a single command.
+  </footer>
+
+</main>
+</body>
+</html>

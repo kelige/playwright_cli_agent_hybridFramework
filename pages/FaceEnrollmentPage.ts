@@ -1,5 +1,8 @@
 import { type Locator, type Page } from "@playwright/test";
 
+/** Last time the Enroll action was pressed, per page, so attempts are throttled. */
+const enrollClickedAt = new WeakMap<Page, number>();
+
 /**
  * Face enrollment surface shown on the Evaluator desk before secure evaluation.
  * Locators are taken from prompts/KTR_WEB_TEST_PROMPTS.md §16.2 and §21.
@@ -21,7 +24,9 @@ export class FaceEnrollmentPage {
     this.openCameraButton = page.getByRole("button", { name: /Open camera/i }).first();
     this.enrollButton = page.getByRole("button", { name: /^Enroll$/i }).first();
     this.successMessage = page
-      .getByText(/face enrolled|enrollment (complete|successful)|face registered|capture complete/i)
+      .getByText(
+        /face enrolled|enrollment (complete|successful)|face registered|capture complete|enrolled:/i,
+      )
       .first();
   }
 
@@ -78,14 +83,31 @@ export class FaceEnrollmentPage {
    * shell can render. Only acts once the success state is visible.
    */
   async finishEnrollment(): Promise<void> {
-    if (!(await this.isEnrollmentComplete())) return;
-    const dialog = this.page.getByRole("dialog").filter({ hasText: /Face enrollment/i });
-    const done = dialog
-      .getByRole("button", { name: /^(Done|Continue|Finish|Close)$/i })
-      .or(this.page.getByRole("button", { name: /^(Done|Continue to|Finish)$/i }))
-      .first();
-    if (await done.isVisible().catch(() => false)) {
-      await done.click({ timeout: 5_000 }).catch(() => {});
+    if (await this.isEnrollmentComplete()) {
+      const dialog = this.page.getByRole("dialog").filter({ hasText: /Face enrollment/i });
+      const done = dialog
+        .getByRole("button", { name: /^(Done|Continue|Finish|Close)$/i })
+        .or(this.page.getByRole("button", { name: /^(Done|Continue to|Finish)$/i }))
+        .first();
+      if (await done.isVisible().catch(() => false)) {
+        await done.click({ timeout: 5_000 }).catch(() => {});
+      }
+      return;
+    }
+
+    // Press the app's own Enroll action the moment it enables: the camera checks
+    // are what enable it, and leaving it unclicked kept the run waiting on a
+    // gate that was already complete. Throttled, because the app rejects rapid
+    // retries (422) while the camera is still settling.
+    const now = Date.now();
+    const last = enrollClickedAt.get(this.page) ?? 0;
+    if (now - last < 15_000) return;
+    if (
+      (await this.enrollButton.isVisible().catch(() => false)) &&
+      (await this.enrollButton.isEnabled().catch(() => false))
+    ) {
+      enrollClickedAt.set(this.page, now);
+      await this.enrollButton.click({ timeout: 5_000 }).catch(() => {});
     }
   }
 }

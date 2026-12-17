@@ -18,6 +18,16 @@ case "$SUITE" in
     echo "==> Running custom command: $*"
     exec "$@"
     ;;
+  perf|ai-triage)
+    echo "==> Running '$SUITE' (args: $*)"
+    shift
+    exec npm run "$SUITE" -- "$@"
+    ;;
+  ai-generate)
+    shift
+    echo "==> Drafting a spec (args: $*)"
+    exec npm run ai:generate -- "$@"
+    ;;
   *)
     echo "Error: Unknown test suite '$SUITE'"
     echo ""
@@ -36,6 +46,9 @@ case "$SUITE" in
     echo "  db          Run database tests     (@db)"
     echo "  workflow    Run the live workflow  (workflow projects)"
     echo "  datadriven  Run data-driven tests  (@datadriven)"
+    echo "  perf        Run the load driver    (npm run perf)"
+    echo "  ai-triage   AI triage of failures  (npm run ai:triage)"
+    echo "  ai-generate AI draft a spec        (npm run ai:generate -- --role=<role>)"
     exit 1
     ;;
 esac

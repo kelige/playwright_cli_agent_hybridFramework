@@ -1,10 +1,112 @@
+{"case":"PAC-006","title":"Device-tagged login body yields a browser-parity session","status":"passed","reason":""}
+{"case":"PAC-036","title":"Provisioning success status is stable","status":"passed","reason":""}
+{"case":"PAC-011","title":"Signing out ends the platform session","status":"passed","reason":""}
+{"case":"PAC-077","title":"Update with an empty body changes nothing","status":"passed","reason":""}
+{"case":"PAC-089","title":"University details can be updated","status":"failed","reason":"expect(received).toBeLessThan(expected)\n\nExpected: < 300\nReceived:   422\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"PAC-094","title":"Administrator password reset issues a new handover","status":"passed","reason":""}
+{"case":"PAC-098","title":"Tenant switch changes the active control-plane context","status":"passed","reason":""}
+{"case":"PAC-101","title":"No decommission path exists in the documented surface","status":"passed","reason":""}
+{"case":"PAC-113","title":"An institution can be created","status":"passed","reason":""}
+{"case":"PAC-079","title":"Handover administrator id identifies the created user","status":"passed","reason":""}
+{"case":"PAC-008","title":"Platform session cookie attributes are safe","status":"passed","reason":""}
+{"case":"PAC-009","title":"Control-plane session is not reused as a tenant session","status":"passed","reason":""}
+{"case":"PAC-033","title":"A university is provisioned from the console","status":"passed","reason":""}
+{"case":"PAC-037","title":"Tenant URL derives from the shared base domain","status":"passed","reason":""}
+{"case":"PAC-038","title":"Optional subdomain governs the hostname","status":"passed","reason":""}
+{"case":"PAC-039","title":"Plan is accepted and persisted","status":"passed","reason":""}
+{"case":"PAC-040","title":"enabled_modules at creation governs tenant module access","status":"passed","reason":""}
+{"case":"PAC-041","title":"data_region is accepted and recorded","status":"passed","reason":""}
+{"case":"PAC-042","title":"Branding fields are accepted at creation","status":"passed","reason":""}
+{"case":"PAC-043","title":"Duplicate university code is rejected","status":"passed","reason":""}
+{"case":"PAC-044","title":"Missing university name is rejected","status":"passed","reason":""}
+{"case":"PAC-045","title":"Missing administrator email is rejected","status":"passed","reason":""}
+{"case":"PAC-046","title":"Malformed administrator email is rejected","status":"passed","reason":""}
+{"case":"PAC-047","title":"Missing university code is rejected","status":"passed","reason":""}
+{"case":"PAC-048","title":"Missing administrator name is rejected","status":"passed","reason":""}
+{"case":"PAC-049","title":"Empty strings are treated as missing","status":"passed","reason":""}
+{"case":"PAC-050","title":"University code format is validated","status":"passed","reason":""}
+{"case":"PAC-051","title":"University code length boundaries","status":"passed","reason":""}
+{"case":"PAC-052","title":"University name length boundary","status":"passed","reason":""}
+{"case":"PAC-053","title":"Administrator email reuse across universities","status":"passed","reason":""}
+{"case":"PAC-054","title":"Email case and Unicode are handled consistently","status":"passed","reason":""}
+{"case":"PAC-056","title":"Content type is enforced","status":"passed","reason":""}
+{"case":"PAC-057","title":"Unicode university name is stored intact","status":"passed","reason":""}
+{"case":"PAC-058","title":"Anonymous provisioning is refused","status":"passed","reason":""}
+{"case":"PAC-060","title":"Provisioning completes inside the configured budget","status":"passed","reason":""}
+{"case":"PAC-061","title":"Concurrent creates with the same code yield one university","status":"passed","reason":""}
+{"case":"PAC-062","title":"Idempotency-key replay does not duplicate a university","status":"passed","reason":""}
+{"case":"PAC-063","title":"An aborted client does not leave an invisible university","status":"passed","reason":""}
+{"case":"PAC-064","title":"Console recovers from a rejected create","status":"passed","reason":""}
+{"case":"PAC-066","title":"Oversized create payload is refused","status":"passed","reason":""}
+{"case":"PAC-067","title":"Each run provisions a distinct university","status":"passed","reason":""}
+{"case":"PAC-068","title":"Three rapid provisions stay independent","status":"passed","reason":""}
+{"case":"PAC-069","title":"Provisioning does not mutate existing universities","status":"passed","reason":""}
+{"case":"PAC-070","title":"Handover delivers email, password and tenant URL","status":"passed","reason":""}
+{"case":"PAC-071","title":"Copy temporary password copies the exact value","status":"passed","reason":""}
+{"case":"PAC-072","title":"Open university workspace reaches the new tenant","status":"passed","reason":""}
+{"case":"PAC-073","title":"Handover is shown once per provisioning","status":"passed","reason":""}
+{"case":"PAC-074","title":"One-time password satisfies the tenant password policy","status":"passed","reason":""}
+{"case":"PAC-075","title":"Consecutive handovers use distinct secrets","status":"passed","reason":""}
+{"case":"PAC-076","title":"Temporary password is never persisted by automation","status":"passed","reason":""}
+{"case":"PAC-078","title":"Handover administrator email matches the request","status":"passed","reason":""}
+{"case":"PAC-080","title":"Handover password is masked until deliberately revealed","status":"passed","reason":""}
+{"case":"PAC-081","title":"Audit limit accepts only integers","status":"passed","reason":""}
+{"case":"PAC-082","title":"An unused handover password expires","status":"passed","reason":""}
+{"case":"PAC-083","title":"New administrator signs in with the handover password","status":"passed","reason":""}
+{"case":"PAC-084","title":"The handover password can be replaced","status":"passed","reason":""}
+{"case":"PAC-085","title":"The handover password stops working after replacement","status":"passed","reason":""}
+{"case":"PAC-087","title":"Tenant banner shows the provisioned university name","status":"passed","reason":""}
+{"case":"PAC-088","title":"Handover password is not bound to the provisioning device","status":"passed","reason":""}
+{"case":"PAC-091","title":"Invalid plan value is refused on update","status":"passed","reason":""}
+{"case":"PAC-092","title":"University update requires a session","status":"passed","reason":""}
+{"case":"PAC-095","title":"Reset revokes the previous administrator password","status":"passed","reason":""}
+{"case":"PAC-096","title":"Two consecutive resets leave only the latest password valid","status":"passed","reason":""}
+{"case":"PAC-097","title":"Codes that differ only by case cannot collide","status":"passed","reason":""}
+{"case":"PAC-099","title":"Switching to an unauthorised tenant is refused","status":"passed","reason":""}
+{"case":"PAC-103","title":"Invalid enum values for plan and data_region are rejected","status":"passed","reason":""}
+{"case":"PAC-106","title":"Provisioning is recorded in the audit trail","status":"passed","reason":""}
+{"case":"PAC-107","title":"Password reset is recorded without the secret","status":"passed","reason":""}
+{"case":"PAC-108","title":"Audit entries are ordered newest first","status":"passed","reason":""}
+{"case":"PAC-109","title":"Audit limit boundaries are handled","status":"passed","reason":""}
+{"case":"PAC-110","title":"Audit trail is append-only","status":"passed","reason":""}
+{"case":"PAC-114","title":"Administrator email boundary matrix","status":"passed","reason":""}
+{"case":"PAC-116","title":"The console host never resolves to a tenant","status":"passed","reason":""}
+{"case":"PAC-117","title":"Unknown hostname in domain context","status":"passed","reason":""}
+{"case":"PAC-121","title":"A new tenant starts with no other tenant data","status":"passed","reason":""}
+{"case":"PAC-122","title":"Cookies are not shared across tenant hosts","status":"passed","reason":""}
+{"case":"PAC-123","title":"Session identifier is replaced on sign-in","status":"passed","reason":""}
+{"case":"PAC-126","title":"A code that would shadow the console hostname is refused","status":"passed","reason":""}
+{"case":"PAC-127","title":"Empty enabled_modules list is not silently expanded","status":"passed","reason":""}
+{"case":"PAC-128","title":"Console sign-in stays inside the expect budget","status":"passed","reason":""}
+{"case":"PAC-129","title":"Provisioning latency is recorded per run","status":"passed","reason":""}
+{"case":"PAC-130","title":"A rejected create does not corrupt the console state","status":"passed","reason":""}
+{"case":"PAC-131","title":"Repeated failed logins behave predictably","status":"passed","reason":""}
+{"case":"PAC-132","title":"A long-lived session survives a bulk read","status":"passed","reason":""}
+{"case":"PAC-133","title":"Rate limiting is explicit rather than silent","status":"passed","reason":""}
+{"case":"PAC-135","title":"Sign-in and provisioning are keyboard operable","status":"passed","reason":""}
+{"case":"PAC-136","title":"Focus is visible on console controls","status":"passed","reason":""}
+{"case":"PAC-137","title":"Validation errors are announced","status":"passed","reason":""}
+{"case":"PAC-138","title":"Duplicate-code error is specific and actionable","status":"passed","reason":""}
+{"case":"PAC-139","title":"Console layout holds at supported viewports","status":"passed","reason":""}
+{"case":"PAC-140","title":"State is not conveyed by colour alone","status":"passed","reason":""}
+{"case":"PAC-141","title":"Console is served over HTTPS","status":"passed","reason":""}
+{"case":"PAC-142","title":"Plain HTTP is redirected or refused","status":"passed","reason":""}
+{"case":"PAC-143","title":"New tenant host serves a valid certificate","status":"passed","reason":""}
+{"case":"PAC-144","title":"Security headers are present on the console","status":"passed","reason":""}
+{"case":"PAC-149","title":"25 concurrent university provisions stay isolated","status":"passed","reason":""}
+{"case":"PAC-150","title":"Tenant list remains usable with 5,000 tenants","status":"passed","reason":""}
+{"case":"PAC-151","title":"Audit query scales to 500,000 rows","status":"passed","reason":""}
+{"case":"PAC-025","title":"Listed universities are unique","status":"failed","reason":"tenant ids are unique\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 352\nReceived: 348\n\nAI triage: [data, medium confidence, local-rules] The error text points to missing, duplicate or invalid test data. Next step: Verify the case data and target record before rerunning."}
+{"case":"PAC-027","title":"Tenant list rows carry metadata only","status":"passed","reason":""}
+{"case":"PAC-031","title":"Repeated list reads are stable","status":"passed","reason":""}
+{"case":"PAC-032","title":"Concurrent list reads never return an error page","status":"passed","reason":""}
 {"case":"PAC-024","title":"Tenant list is readable","status":"passed","reason":""}
 {"case":"PAC-055","title":"Type-confused login payload is refused","status":"passed","reason":""}
 {"case":"PAC-059","title":"Tenant administrator cannot provision a university","status":"passed","reason":""}
 {"case":"PAC-100","title":"Tenant administrator cannot call the switch route","status":"passed","reason":""}
 {"case":"PAC-104","title":"Overview is not readable from a tenant session","status":"passed","reason":""}
 {"case":"PAC-111","title":"Audit trail is not readable from a tenant session","status":"passed","reason":""}
-{"case":"PAC-118","title":"Tenant administrator cannot read the estate list","status":"failed","reason":"expect(received).toContain(expected) // indexOf\n\nExpected value: 200\nReceived array: [401, 403, 404]"}
+{"case":"PAC-118","title":"Tenant administrator cannot read the estate list","status":"passed","reason":""}
 {"case":"PAC-119","title":"Tenant session cannot mutate another tenant","status":"passed","reason":""}
 {"case":"PAC-086","title":"The permanent password grants the administrator role","status":"passed","reason":""}
 {"case":"PAC-090","title":"Unknown tenant id is refused on update","status":"passed","reason":""}
@@ -16,11 +118,25 @@
 {"case":"PAC-125","title":"Tenant list ignores unknown query parameters","status":"passed","reason":""}
 {"case":"PAC-120","title":"Platform session cannot read tenant workspace APIs","status":"passed","reason":""}
 {"case":"PAC-124","title":"A revoked session cannot be replayed","status":"passed","reason":""}
+{"case":"PAC-145","title":"Provisioned tenant row exists exactly once","status":"passed","reason":""}
+{"case":"PAC-146","title":"University administrator row is linked to the tenant with the admin role","status":"passed","reason":""}
+{"case":"PAC-147","title":"One-time handover password is stored hashed, never plaintext","status":"passed","reason":""}
+{"case":"PAC-148","title":"Provisioning audit row is appended and immutable","status":"passed","reason":""}
+{"case":"PAC-018","title":"Platform Universities nav opens the university management view","status":"passed","reason":""}
+{"case":"PAC-019","title":"Console lands authenticated after sign-in","status":"passed","reason":""}
+{"case":"PAC-020","title":"Reloading the console keeps the session","status":"passed","reason":""}
+{"case":"PAC-021","title":"Tenant workspaces are not exposed on the console","status":"passed","reason":""}
+{"case":"PAC-022","title":"Back and forward navigation keeps the console usable","status":"failed","reason":"expect(locator).toBeVisible() failed\n\nLocator: getByText('University management', { exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('University management', { exact: true }) with timeout 10000ms\n  - waiting for getByText('University management', { exact: true })\n\n\nAI triage: [timing, low confidence, local-rules] The operation did not complete before its timeout. Next step: Check the captured page state to see whether the expected action completed late or never started."}
+{"case":"PAC-023","title":"Console document title identifies the control plane","status":"failed","reason":"expect(received).not.toBe(expected) // Object.is equality\n\nExpected: not \"ADMIEZO | Evaluation Operations\"\n\nAI triage: [product-defect, low confidence, local-rules] An assertion mismatch was captured; the observed behavior may differ from the documented expectation. Next step: Verify the expected and actual values against the screenshot and case steps."}
+{"case":"PAC-030","title":"University list can be narrowed at scale","status":"failed","reason":"No unique university name or code is available for search verification.\n\nAI triage: [unknown, low confidence, local-rules] The captured text does not point clearly to one failure class. Next step: Review the screenshot, DOM snapshot and test output together."}
 {"case":"PAC-01","title":"PAC-01","status":"passed","reason":""}
+{"case":"PAC-026","title":"A provisioned university appears exactly once","status":"failed","reason":"duplicate university ids: 8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf, 8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf, 8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf, 8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 6\n\n- Array []\n+ Array [\n+   \"8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf\",\n+   \"8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf\",\n+   \"8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf\",\n+   \"8384c5ec-bbfd-4ce1-a430-6fb67b5f3ddf\",\n+ ]\n\nAI triage: [data, medium confidence, local-rules] The error text points to missing, duplicate or invalid test data. Next step: Verify the case data and target record before rerunning."}
+{"case":"PAC-028","title":"Row scope fields are present and stable","status":"passed","reason":""}
 {"case":"PAC-05","title":"PAC-05","status":"passed","reason":""}
 {"case":"PAC-02","title":"PAC-02","status":"passed","reason":""}
 {"case":"PAC-03","title":"PAC-03","status":"passed","reason":""}
 {"case":"PAC-04","title":"PAC-04","status":"passed","reason":""}
 {"case":"PAC-16","title":"PAC-16","status":"passed","reason":""}
-{"case":"PAC-17","title":"PAC-17","status":"failed","reason":"expect(received).toContain(expected) // indexOf\n\nExpected value: 200\nReceived array: [401, 403, 404]"}
+{"case":"PAC-17","title":"PAC-17","status":"passed","reason":""}
+{"case":"PAC-065","title":"Control plane survives a malformed JSON body","status":"passed","reason":""}
 {"case":"PAC-29","title":"PAC-29","status":"passed","reason":""}
