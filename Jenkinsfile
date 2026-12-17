@@ -104,7 +104,7 @@ pipeline {
     )
     string(
       name: 'TEAM_LEAD_TO',
-      defaultValue: 'nikita.s.0804@gmail.com',
+      defaultValue: 'bharath899090@gmail.com',
       description: 'Team lead recipient. Always notified alongside NOTIFY_TO (blank disables email)'
     )
     booleanParam(
