@@ -207,6 +207,11 @@ Fix one of these, then rebuild:
           // may not. Preflight requires it, so add the harmless default instead
           // of failing every build with a missing-key error.
           powershell 'if (-not (Select-String -Path .env -Pattern "^DVS_ENV=.+" -Quiet)) { Add-Content -Path .env -Value "`nDVS_ENV=staging" }'
+
+          // Keep the non-secret platform endpoints in sync with the current host.
+          // This overrides stale URL fields carried by an older Jenkins credential;
+          // the credential still supplies the admin email, password and role password.
+          powershell 'node scripts/ci-apply-platform.mjs'
         }
         // Fails now, before any test starts, if the required values are missing.
         // `test:db` reads the database only, so it needs no platform or tenant keys.
