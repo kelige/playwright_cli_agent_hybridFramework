@@ -56,27 +56,40 @@ export class PlatformSession {
     const base = platformBaseUrl();
     if (!base) throw new Error("Set PLATFORM_URL (or PLATFORM_API_BASE_URL) to the platform console.");
 
-    const api = await request.newContext({
-      baseURL: `${base}/`,
-      ignoreHTTPSErrors: true,
-      extraHTTPHeaders: {
-        Accept: "application/json",
-        Origin: base,
-        Referer: `${base}/`,
-      },
-    });
+    const transient = /ENOTFOUND|EAI_AGAIN|ETIMEDOUT|ECONNRESET|ECONNREFUSED|socket hang up|fetch failed/i;
+    let lastError: unknown;
+    for (let attempt = 1; attempt <= 4; attempt += 1) {
+      const api = await request.newContext({
+        baseURL: `${base}/`,
+        ignoreHTTPSErrors: true,
+        extraHTTPHeaders: {
+          Accept: "application/json",
+          Origin: base,
+          Referer: `${base}/`,
+        },
+      });
 
-    const response = await api.post(rel(PlatformRoutes.AUTH_LOGIN), {
-      data: {
-        email,
-        password,
-        device_id: randomUUID(),
-        device_label: "Win32 · Platform Bootstrap",
-        platform: "Win32",
-        browser: "Playwright Platform Bootstrap",
-      },
-    });
-    return new PlatformSession(api, response);
+      try {
+        const response = await api.post(rel(PlatformRoutes.AUTH_LOGIN), {
+          data: {
+            email,
+            password,
+            device_id: randomUUID(),
+            device_label: "Win32 · Platform Bootstrap",
+            platform: "Win32",
+            browser: "Playwright Platform Bootstrap",
+          },
+        });
+        return new PlatformSession(api, response);
+      } catch (error) {
+        await api.dispose().catch(() => undefined);
+        lastError = error;
+        const message = error instanceof Error ? error.message : String(error);
+        if (attempt === 4 || !transient.test(message)) throw error;
+        await new Promise((resolve) => setTimeout(resolve, attempt * 3_000));
+      }
+    }
+    throw lastError;
   }
 
   /** Header carrying the `csrftoken` cookie value; required on every write. */

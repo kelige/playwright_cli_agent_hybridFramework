@@ -604,34 +604,38 @@ Fix one of these, then rebuild:
         // The Extended E-mail Notification config kept reverting to SSL on the
         // STARTTLS port, so mail failed silently; the plain mailer is configured
         // correctly and its test e-mail delivers.
-        mail(
-          to: recipients,
-          from: 'vinayjenkins1@gmail.com',
-          replyTo: recipients,
-          subject: "Jenkins: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult} - ${passed} passed / ${failed} failed",
-          mimeType: 'text/html',
-          body: """
-              <h2>Playwright Test Execution Report</h2>
-              <p><b>Verdict:</b> <span style="color:${colour};font-weight:700">${verdict}</span></p>
-              <table cellpadding="6" cellspacing="0" style="border-collapse:collapse;border:1px solid #dde3ea">
-                <tr><td><b>Job</b></td><td>${env.JOB_NAME}</td></tr>
-                <tr><td><b>Build</b></td><td>#${env.BUILD_NUMBER}</td></tr>
-                <tr><td><b>Status</b></td><td>${currentBuild.currentResult}</td></tr>
-                <tr><td><b>Test Suite</b></td><td>${params.TEST_SUITE}</td></tr>
-                <tr><td><b>Browser</b></td><td>${params.BROWSER}</td></tr>
-                <tr><td><b>Total cases</b></td><td>${total}</td></tr>
-                <tr><td><b>Passed</b></td><td style="color:#15803d;font-weight:700">${passed}</td></tr>
-                <tr><td><b>Failed</b></td><td style="color:${failed > 0 ? '#b91c1c' : '#5d6b7a'};font-weight:700">${failed}</td></tr>
-                <tr><td><b>Skipped</b></td><td>${skipped}</td></tr>
-              </table>
-              <p style="margin-top:18px">
-                <a href="${env.BUILD_URL}">Open Jenkins Build</a> |
-                <a href="${env.BUILD_URL}Playwright_20HTML_20Report">Playwright HTML Report</a> |
-                <a href="${env.BUILD_URL}Custom_20Test_20Report">Custom Report</a> |
-                <a href="${env.BUILD_URL}Workflow_20Milestones">Workflow Milestones</a>
-              </p>
-          """
-        )
+        try {
+          mail(
+            to: recipients,
+            from: 'vinayjenkins1@gmail.com',
+            replyTo: recipients,
+            subject: "Jenkins: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult} - ${passed} passed / ${failed} failed",
+            mimeType: 'text/html',
+            body: """
+                <h2>Playwright Test Execution Report</h2>
+                <p><b>Verdict:</b> <span style="color:${colour};font-weight:700">${verdict}</span></p>
+                <table cellpadding="6" cellspacing="0" style="border-collapse:collapse;border:1px solid #dde3ea">
+                  <tr><td><b>Job</b></td><td>${env.JOB_NAME}</td></tr>
+                  <tr><td><b>Build</b></td><td>#${env.BUILD_NUMBER}</td></tr>
+                  <tr><td><b>Status</b></td><td>${currentBuild.currentResult}</td></tr>
+                  <tr><td><b>Test Suite</b></td><td>${params.TEST_SUITE}</td></tr>
+                  <tr><td><b>Browser</b></td><td>${params.BROWSER}</td></tr>
+                  <tr><td><b>Total cases</b></td><td>${total}</td></tr>
+                  <tr><td><b>Passed</b></td><td style="color:#15803d;font-weight:700">${passed}</td></tr>
+                  <tr><td><b>Failed</b></td><td style="color:${failed > 0 ? '#b91c1c' : '#5d6b7a'};font-weight:700">${failed}</td></tr>
+                  <tr><td><b>Skipped</b></td><td>${skipped}</td></tr>
+                </table>
+                <p style="margin-top:18px">
+                  <a href="${env.BUILD_URL}">Open Jenkins Build</a> |
+                  <a href="${env.BUILD_URL}Playwright_20HTML_20Report">Playwright HTML Report</a> |
+                  <a href="${env.BUILD_URL}Custom_20Test_20Report">Custom Report</a> |
+                  <a href="${env.BUILD_URL}Workflow_20Milestones">Workflow Milestones</a>
+                </p>
+            """
+          )
+        } catch (err) {
+          echo "Build summary email failed (not failing the build): ${err.message}"
+        }
       }
     }
   }
